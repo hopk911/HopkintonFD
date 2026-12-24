@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Pump Card — Hopkinton Fire Department</title>
+		<link rel="stylesheet" href="styles.css" />
+	<link rel="stylesheet" href="pump-card.css">
+</head>
+	<body>
+<div id="header-placeholder" data-src="/HopkintonFD/partials/header.html"></div>
+
+		<!-- Main Content -->
+		<main class="container pump">
+<h1 class="section-title">Pump Card</h1>
+<nav class="pc-jump" aria-label="Jump to section"><a href="#friction">Friction loss</a><a href="#nozzles">Nozzles</a><a href="#supply">Water supply</a><a href="#pump">Pump</a></nav>
+<h2 id="friction">Friction loss</h2>
+<div class="pc-grid">
+<section class="pc"><h3>1 ½”</h3><table><thead><tr><th>Flow</th><th>Loss per 100’</th></tr></thead><tbody><tr><th scope="row">50 GPM</th><td>10 PSI</td></tr><tr><th scope="row">80 GPM</th><td>20 PSI</td></tr><tr><th scope="row">100 GPM</th><td>30 PSI</td></tr><tr><th scope="row">125 GPM</th><td>50 PSI</td></tr></tbody></table></section>
+<section class="pc"><h3>1 ¾”</h3><table><thead><tr><th>Flow</th><th>Loss per 100’</th></tr></thead><tbody><tr><th scope="row">100 GPM</th><td>15 PSI</td></tr><tr><th scope="row">125 GPM</th><td>25 PSI</td></tr><tr><th scope="row">150 GPM</th><td>30 PSI</td></tr><tr><th scope="row">180 GPM</th><td>40 PSI</td></tr><tr><th scope="row">200 GPM</th><td>60 PSI</td></tr></tbody></table></section>
+<section class="pc"><h3>2”</h3><table><thead><tr><th>Flow</th><th>Loss per 100’</th></tr></thead><tbody><tr><th scope="row">125 GPM</th><td>10 PSI</td></tr><tr><th scope="row">150 GPM</th><td>15 PSI</td></tr><tr><th scope="row">200 GPM</th><td>25 PSI</td></tr><tr><th scope="row">250 GPM</th><td>40 PSI</td></tr><tr><th scope="row">300 GPM</th><td>55 PSI</td></tr></tbody></table></section>
+<section class="pc"><h3>4”</h3><table><thead><tr><th>Flow</th><th>Loss per 100’</th></tr></thead><tbody><tr><th scope="row">500 GPM</th><td>5 PSI</td></tr><tr><th scope="row">700 GPM</th><td>10 PSI</td></tr><tr><th scope="row">750 GPM</th><td>12 PSI</td></tr><tr><th scope="row">1000 GPM</th><td>20 PSI</td></tr><tr><th scope="row">1250 GPM</th><td>30 PSI</td></tr></tbody></table></section>
+<section class="pc"><h3>2 ½”</h3><p>Drop the last digit of the flow and subtract 10.</p><p><b>250 GPM: 25 − 10 = 15 PSI per 100’</b></p><p>Above 399 GPM, just drop the “0”.</p></section>
+<section class="pc"><h3>3”</h3><p>Take the flow in hundreds of GPM and square the first digit.</p><p><b>300 GPM: 3 × 3 = 9 PSI per 100’</b></p></section>
+<section class="pc"><h3>Two 2 ½” lines (parallel)</h3><p>Divide total flow in half, then calculate the flow on one line.</p></section>
+<section class="pc"><h3>One 2 ½” and one 3” line</h3><p>Divide total flow in half, drop the last digit and subtract 15.</p><p><b>500 GPM: 250, then 25 − 15 = 10 PSI</b></p></section>
+</div>
+<h2 id="nozzles">Nozzles and tips</h2>
+<div class="pc-grid">
+<section class="pc"><h3>Hand line nozzle pressure</h3><table><tbody><tr><th scope="row">Solid stream</th><td>50 PSI</td></tr><tr><th scope="row">Combination</th><td>100 PSI</td></tr></tbody></table></section>
+<section class="pc"><h3>Master stream pressure</h3><table><tbody><tr><th scope="row">Solid stream</th><td>80 PSI</td></tr><tr><th scope="row">Combination</th><td>100 PSI</td></tr><tr><th scope="row">Master stream AFL</th><td>25 PSI</td></tr></tbody></table></section>
+<section class="pc"><h3>Solid stream tips, hand lines</h3><table><thead><tr><th>Tip size</th><th>Flow</th></tr></thead><tbody><tr><th scope="row">7/8”</th><td>150 GPM</td></tr><tr><th scope="row">15/16”</th><td>180 GPM</td></tr><tr><th scope="row">1”</th><td>200 GPM</td></tr><tr><th scope="row">1 1/8”</th><td>250 GPM</td></tr><tr><th scope="row">1 1/4”</th><td>300 GPM</td></tr></tbody></table></section>
+<section class="pc"><h3>Master stream appliance tips</h3><table><thead><tr><th>Tip size</th><th>Flow</th></tr></thead><tbody><tr><th scope="row">1 1/4”</th><td>400 GPM</td></tr><tr><th scope="row">1 3/8”</th><td>500 GPM</td></tr><tr><th scope="row">1 1/2”</th><td>600 GPM</td></tr><tr><th scope="row">1 3/4”</th><td>800 GPM</td></tr><tr><th scope="row">2”</th><td>1000 GPM</td></tr></tbody></table></section>
+<section class="pc"><h3>Appliance losses</h3><table><tbody><tr><th scope="row">Heavy stream, start at</th><td>+10 PSI</td></tr><tr><th scope="row">Wyes</th><td>+5 PSI</td></tr><tr><th scope="row">Siamese</th><td>+5 PSI</td></tr></tbody></table></section>
+<section class="pc"><h3>Elevation</h3><table><tbody><tr><th scope="row">Forward pressure</th><td>−5 PSI per 10’</td></tr><tr><th scope="row">Back pressure</th><td>+5 PSI per 10’</td></tr></tbody></table></section>
+</div>
+<h2 id="supply">Water supply</h2>
+<div class="pc-grid">
+<section class="pc"><h3>Static pressure</h3><p>Pressure on the compound gauge with no water flowing.</p></section>
+<section class="pc"><h3>Residual pressure</h3><p>Pressure on the compound gauge with water flowing: the remaining water available.</p><p><b>Always keep at least 20 PSI residual.</b></p></section>
+<section class="pc"><h3>Static / residual rule</h3><table><thead><tr><th>Pressure drop</th><th>Flow still available</th></tr></thead><tbody><tr><th scope="row">0 to 10%</th><td>3 times the present flow</td></tr><tr><th scope="row">11 to 15%</th><td>2 times the present flow</td></tr><tr><th scope="row">16 to 25%</th><td>1 times the present flow</td></tr><tr><th scope="row">More than 25%</th><td>Minimal</td></tr></tbody></table></section>
+</div>
+<h2 id="pump">Pump and hose</h2>
+<div class="pc-grid">
+<section class="pc"><h3>Efficient carrying capacity</h3><table><thead><tr><th>Hose size</th><th>Flow</th></tr></thead><tbody><tr><th scope="row">1 ½”</th><td>100 GPM</td></tr><tr><th scope="row">1 ¾”</th><td>150 GPM</td></tr><tr><th scope="row">2”</th><td>200 GPM</td></tr><tr><th scope="row">2 ½”</th><td>300 GPM</td></tr><tr><th scope="row">3”</th><td>500 GPM</td></tr><tr><th scope="row">4”</th><td>1000 GPM</td></tr><tr><th scope="row">5”</th><td>2000 GPM</td></tr></tbody></table></section>
+<section class="pc"><h3>Pump rating at draft</h3><table><thead><tr><th>Capacity</th><th>Pressure</th></tr></thead><tbody><tr><th scope="row">100%</th><td>150 PSI</td></tr><tr><th scope="row">70%</th><td>200 PSI</td></tr><tr><th scope="row">50%</th><td>250 PSI</td></tr></tbody></table></section>
+<section class="pc"><h3>Fire department connection (FDC)</h3><p><b>Pump at 150 PSI</b></p></section>
+</div>
+</main>
+
+		<!-- Footer -->
+		<footer class="site-footer">
+			<div class="container">
+				<p><strong>© Hopkinton Fire Department</strong></p>
+			</div>
+		</footer>
+	  <script src="js/include-header.js"></script>
+</body>
+</html>
