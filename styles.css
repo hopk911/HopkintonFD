@@ -1,0 +1,731 @@
+/* ========== Base layout ========== */
+* { box-sizing: border-box; }
+html, body { 
+  margin: 0; 
+  padding: 0; 
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji"; 
+  color: #111; 
+  background: #fff; 
+}
+img { max-width: 100%; height: auto; display: block; }
+
+.container { width: min(1100px, 92%); margin: 0 auto; }
+
+/* ========== Header / Nav (stacked, no submenus) ========== */
+.site-header {
+  background: #000;
+  color: #fff;
+  position: relative;
+  z-index: 1000;
+}
+
+.nav {
+  align-items: center;
+  display: flex;
+  flex-direction: column;   /* stack brand and links */
+  
+  gap: 8px;
+  padding: 8px 0;
+}
+
+.nav__brand {
+  display: block;
+  font-weight: 800;
+  font-size: 1.7rem;
+  color: #fff;
+  text-decoration: none;
+  margin: 0;
+  padding-bottom: 6px;
+  border-bottom: 2px solid #fff; /* underline */
+
+  text-align: center;
+}
+
+.nav__links {
+  justify-content: center;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  
+  align-items: center;
+}
+
+/* Neutralize legacy dropdown remnants (scoped) */
+.site-header .dropdown,
+.site-header .dropdown-content,
+.site-header .dropdown-submenu,
+.site-header .submenu,
+.site-header .submenu-btn { all: unset; }
+
+.site-header .submenu,
+.site-header .dropdown-content { display: none !important; }
+
+
+.nav__links > li > a {
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  padding: .4rem .6rem;
+  display: inline-block;
+  border-radius: 8px;
+  transition: background .15s ease;
+}
+
+.nav__links > li > a.active { text-decoration: underline; }
+
+.nav__links > li > a:hover {
+  background: rgba(255,255,255,0.12);
+}
+
+/* Neutralize legacy dropdown remnants */
+
+
+  .nav__links { justify-content: center; }
+
+
+/* ========== Hero/* ========== Hero ========== */
+.hero__image { 
+  width: 100%; 
+  height: clamp(120px, 24vw, 240px); /* smaller overall than original */
+  object-fit: cover; 
+}
+
+/* ========== Section Divider ========== */
+.section-divider { 
+  border: none; 
+  border-top: 2px solid #000; 
+  margin: 12px auto 24px; 
+  width: 100%; 
+}
+
+/* ========== Compartment navigation ========== */
+.compartment-nav { margin: 16px 0 6px; }
+.comp-links { 
+  display: flex; flex-wrap: wrap; gap: .5rem 1rem; list-style: none; 
+  padding: 0; margin: 0; align-items: center; justify-content: center; 
+}
+.comp-link, .comp-btn { 
+  background: transparent; border: none; color: #000; 
+  font-weight: 700; cursor: pointer; text-decoration: none; 
+  padding: .4rem .6rem; 
+}
+.comp-link.active, .comp-menu a.current { text-decoration: underline; }
+
+/* Dropdown groups */
+.comp-dropdown { position: relative; }
+.comp-menu {
+  position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
+  min-width: 240px; background: #f1f1f1; border: 1px solid #ddd; border-radius: 8px;
+  display: none; list-style: none; margin: .25rem 0 0; padding: .35rem;
+}
+.comp-dropdown.open .comp-menu { display: block; }
+.comp-menu a { 
+  display: block; padding: .5rem .6rem; color: #000; 
+  text-decoration: none; border-radius: 6px; font-weight: 700; text-align: center; 
+}
+.comp-menu a:hover { background: #e7e7e7; }
+
+/* ========== Compartment sections ========== */
+.comp-section { margin: 10px 0 40px; }
+
+.comp-layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;   /* photo col fixed, table gets the space */
+  grid-auto-rows: auto;
+  gap: 20px;
+  align-items: start;
+}
+
+/* Let the title and table participate directly in the parent grid */
+.comp-content { display: contents; }
+
+/* Placement-only rule so the title sits above the table */
+.comp-content > .section-title {
+  grid-column: 2;        
+  justify-self: center;  
+}
+
+/* Table: row 2, column 2 */
+.comp-content > .info-table { grid-column: 2; }
+
+/* Photo: row 2, column 1 â€” aligns with top of the table */
+.comp-photo {
+  margin-top: 0;
+  grid-column: 1;
+  grid-row: auto;
+  align-self: start;
+  margin: 6px 0 0;       /* small top margin for balance */
+  text-align: center;
+}
+.comp-photo img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,.1);
+}
+.comp-photo figcaption {
+  font-size: .9rem;
+  color: #444;
+  margin-top: .4rem;
+}
+
+/* Mobile: stack everything naturally */
+@media (max-width: 900px) {
+  .comp-content { display: block; }
+  .comp-content > .section-title,
+  .comp-content > .info-table,
+  .comp-photo { grid-column: 1 / -1; grid-row: auto; }
+}
+
+/* ========== Tables ========== */
+.info-table { width: 100%; border-collapse: collapse; }
+.info-table td, .info-table th { padding: 8px 10px; border-bottom: 1px solid #eee; vertical-align: middle; }
+.info-table tr:nth-child(even) td { background: #fafafa; }
+.img-cell { width: 140px; text-align: right; }
+.img-cell img { width: 120px; height: 80px; object-fit: contain; cursor: zoom-in; border-radius: 6px; }
+
+
+
+
+/* ========== Footer ========== */
+.site-footer { background: #000; color: #fff; margin-top: 30px; }
+.site-footer p { margin: 0; padding: 16px 0; text-align: center; }
+
+
+/* ========== Titles ========== */
+.section-title {
+  text-align: center;
+  margin: 12px 0 12px;
+  font-size: 1.6rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  padding-bottom: 6px;
+}
+
+/* Subheadings placed as table captions */
+.info-table caption.subheading {
+  caption-side: top;
+  text-align: left;
+  font-size: 1.2rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  padding-bottom: 6px;
+}
+
+/* Allow inline compartment photos to align with their corresponding tables */
+.comp-content > .comp-photo { grid-column: 1; align-self: start; }
+
+/* Override for inline photos so they don't force row 2 */
+.comp-content > .comp-photo { grid-row: auto; }
+
+/* Legacy single figure stays aligned under the title */
+.comp-layout > .comp-photo { grid-column: 1; grid-row: 2; align-self: start; }
+
+
+
+/* Normalize Driver's/Officer's dropdown button text to match other items (Top, Cab, etc.) */
+.comp-btn { font-size: 1rem; }
+
+/* Mobile: let header dropdowns wrap instead of stretching horizontally */
+  .dropdown { position: static; }
+  .dropdown-content {
+    position: static;              /* stack under the button */
+    display: grid;                 /* wrap items neatly */
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 8px;
+    width: 100%;
+    max-width: 100%;
+    box-shadow: none;              /* avoid giant overlay shadow on mobile */
+    background: transparent;       /* blend into header on mobile */
+    padding: 8px 0;
+  }
+  .dropdown-content > li,
+  .dropdown-content > a {
+    margin: 0;
+    white-space: normal;           /* allow text to wrap */
+  }
+  .dropbtn,
+  .submenu-btn {
+    display: block;
+    width: 100%;
+    font-size: 1rem;               /* match other items */
+    line-height: 1.25;
+    padding: 8px 10px;
+    white-space: normal;
+  }
+  /* Submenu lists also wrap/stack cleanly */
+  .dropdown-submenu { position: static; width: 100%; }
+  .dropdown-submenu .submenu {
+    position: static;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding-left: 8px;
+    background: transparent;
+    box-shadow: none;
+  }
+
+
+
+
+/* ===== D2 second image alignment (top aligned with "Rear" title) ===== */
+#D2 .comp-photo img:nth-of-type(2) {
+  grid-column: 1;
+  grid-row: 6;        /* ensures it aligns with the first row, same as Rear title */
+  align-self: start;  /* align photo top to the row top */
+  margin-top: 0;      /* remove extra spacing */
+}
+
+/* === D2 Front alignment: match photo and caption top === */
+#D2 .comp-photo { margin-top: 0; }
+#D2 .info-table caption { margin-top: 0; }
+
+/* === O5 alignment fixes === */
+#O5 .comp-photo {
+  margin-top: 0;   /* remove gap above Chimney Bucket */
+}
+#O5 .section-title {
+  margin-bottom: 0.25rem; /* tighten spacing under the title */
+}
+
+/* === O5: tighten vertical spacing above "Chimney Bucket" === */
+#O5 .comp-layout { row-gap: 8px; }             /* reduce default gap (was 20px) */
+#O5 .info-table { margin-top: 0; }             /* ensure tables donâ€™t add extra top margin */
+#O5 .comp-photo { margin-top: 0; }             /* already zeroed, keep explicit */
+
+/* === O5 section title spacing fix === */
+#O5 .section-title {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.town-card {
+  display: flex;
+  flex-direction: column;
+  background: #f7f7f7;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  cursor: pointer;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.town-card:hover { transform: translateY(-2px); box-shadow: 0 8px 16px rgba(0,0,0,0.10); }
+
+.town-card__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: #e9eef3;
+  overflow: hidden;
+}
+.town-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.town-card__label {
+  padding: 14px 16px;
+  font-weight: 700;
+  color: #222;
+  text-align: center;
+}
+
+/* Modal */
+
+
+
+
+/* ==== Run Cards helpers ==== */
+.rc-images {
+  max-width: 900px;
+  margin: 20px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.rc-images img {
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.rc-link {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 40px auto 20px;
+  text-align: center;
+}
+.rc-link a {
+  font-weight: 700;
+  text-decoration: none;
+  color: #0f172a;
+}
+.rc-link a:hover { text-decoration: underline; }
+
+/* ==== Run Cards mobile optimizations (shrink images, center link) ==== */
+  .rc-link a {
+    font-size: 1rem;
+    text-align: center;
+  }
+  .rc-images {
+    width: auto;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0;
+  }
+  .rc-images img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+
+
+.map-card {
+  display: block;
+  background: #f7f7f7;
+  border-radius: 12px;
+  overflow: hidden;
+  text-decoration: none;
+  border: 2px solid #ccc;
+  box-shadow: 0 2px 10px rgba(0,0,0,.12);
+  transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease;
+  color: inherit;
+}
+
+.map-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0,0,0,.16);
+  border-color: #bbb;
+}
+
+.map-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+}
+
+.map-card h3 {
+  margin: 0;
+  padding: 12px 14px;
+  text-align: center;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #111;
+  background: #fff;
+}
+
+
+.page-title {
+  text-align: center;
+  margin: 20px 0;
+}
+
+/* Focus visibility for accessibility */
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid #000;
+  outline-offset: 2px;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
+
+
+/* ===== Footer lock (final wins) ===== */
+footer, .site-footer {
+  background: #000 !important;
+  color: #fff !important;
+}
+footer a, .site-footer a {
+  color: #fff !important;
+  text-decoration: none;
+}
+
+
+/* Make all grid/tile/card images scale and crop nicely */
+.grid img, [class*="grid"] img, .tile img, .card img {
+  width: 100%;
+  height: auto;            /* fallback if aspect-ratio not supported */
+  aspect-ratio: 4 / 3;     /* consistent thumb shape */
+  object-fit: cover;       /* crop instead of stretching */
+  display: block;
+}
+
+/* 2-up grid on small screens so tiles aren't gigantic */
+@media (max-width: 600px) {
+  .grid { 
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+/* ========== 2026 refresh (overrides the rules above) ========== */
+:root { --red:#b3141b; --ink:#17191d; --line:#d9dce1; --bg:#f3f4f6; }
+html, body { background:var(--bg); color:var(--ink); }
+body { min-height:100vh; display:flex; flex-direction:column; }
+body > main { flex:1; width:min(1100px,92%); margin:0 auto; }
+a:focus-visible, button:focus-visible { outline:3px solid #f2b705; outline-offset:2px; }
+
+.site-header { background:var(--ink); border-bottom:6px solid var(--red); }
+.site-header .nav { flex-direction:row; flex-wrap:wrap; justify-content:space-between; padding:10px 0; }
+.site-header .nav__brand { font-size:1.35rem; border:0; padding:0; }
+.site-header .nav__links { gap:2px; }
+.site-header .nav__links > li > a { font-size:.92rem; font-weight:600; border-radius:4px; }
+.site-header .nav__links > li > a[aria-current="page"] { background:var(--red); }
+.nav__toggle { display:none; flex-direction:column; justify-content:center; gap:6px; width:44px; height:44px; padding:8px; border:0; background:none; color:#fff; cursor:pointer; }
+.nav__toggle-bar { display:block; height:2px; width:100%; background:currentColor; }
+@media (max-width:900px) {
+  .nav__toggle { display:flex; }
+  .site-header .nav__links { display:none; width:100%; flex-direction:column; align-items:stretch; }
+  .site-header.menu-open .nav__links { display:flex; }
+  .site-header .nav__links > li > a { display:block; padding:.75rem; font-size:1rem; }
+}
+
+.section-title { text-decoration:none; font-size:1.7rem; margin:24px 0 16px; }
+.info-table { background:#fff; }
+.info-table caption.subheading { text-decoration:none; border-bottom:3px solid var(--red); }
+
+.town-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:16px; margin-bottom:28px; }
+.town-card { background:#fff; border:1px solid var(--line); border-radius:6px; box-shadow:none; text-decoration:none; color:var(--ink); }
+.town-card:hover { transform:none; border-color:var(--red); box-shadow:0 0 0 1px var(--red); }
+.town-card__label { border-top:4px solid var(--red); color:var(--ink); font-size:1.05rem; }
+@media (max-width:560px) {
+  .town-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .town-card__label { padding:10px 6px; font-size:.95rem; }
+}
+.home-heading { font-size:1.2rem; margin:24px 0 12px; }
+.site-footer { background:var(--ink); }
+
+/* ========== Compartment bar ========== */
+.compartment-nav { position:sticky; top:0; z-index:5; background:var(--bg); padding:10px 0; margin:0; border-bottom:1px solid var(--line); }
+.cn-tabs { display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:4px; background:var(--ink); padding:4px; border-radius:8px; }
+.cn-tabs button { border:0; border-radius:5px; background:none; color:#fff; font:600 .95rem system-ui,sans-serif; min-height:44px; cursor:pointer; }
+.cn-tabs button[aria-pressed="true"] { background:var(--red); }
+.cn-row { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:8px; }
+.cn-row[hidden] { display:none; }
+.cn-row a { min-width:64px; min-height:44px; display:flex; align-items:center; justify-content:center; padding:0 14px; background:#fff; border:1px solid var(--line); border-radius:6px; color:var(--ink); font-weight:700; text-decoration:none; }
+.cn-row a.active { background:var(--ink); border-color:var(--ink); color:#fff; }
+@media (max-width:560px) { .cn-tabs { grid-auto-flow:row; grid-template-columns:1fr 1fr; } }
+.compartment-nav + .section-divider { display:none; }
+
+/* ========== Equipment image popup ========== */
+#imgModal { display:none; position:fixed; inset:0; z-index:2000; padding:16px; background:rgba(0,0,0,.88); cursor:zoom-out; }
+#imgModal .modal-content-wrapper { height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; }
+#modalImage { width:100%; max-width:1000px; min-height:0; max-height:calc(100% - 40px); object-fit:contain; }
+#imgModal #caption { color:#fff; font-weight:600; text-align:center; }
+.comp-photo img { cursor:zoom-in; }
+#imgModal .close { color:#fff; font-size:2rem; align-self:flex-end; line-height:1; }
+
+/* ========== iPhone and other small screens ========== */
+html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+button, a { touch-action:manipulation; }
+@media (max-width:600px) {
+  body > main, .container { width:auto; margin-left:0; margin-right:0; padding-left:12px; padding-right:12px; }
+  .site-header .container { width:100%; }
+  .section-title, .page-title { font-size:1.35rem; margin:14px 0 10px; }
+
+  /* Tables fit the screen */
+  .info-table { table-layout:auto; }
+  .info-table td, .info-table th { padding:6px 4px; font-size:.82rem; overflow-wrap:anywhere; }
+  .img-cell { width:92px; }
+  .img-cell img { width:84px; height:64px; }
+
+  /* Shorter compartment bar */
+  .compartment-nav { padding:6px 0; }
+  .cn-tabs { grid-auto-flow:column; grid-template-columns:none; }
+  .cn-tabs button { font-size:.78rem; line-height:1.15; padding:4px 2px; }
+  .cn-row { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; margin-top:6px; }
+  .cn-row[hidden] { display:none; }
+  .cn-row a { min-width:0; padding:0 4px; font-size:.9rem; text-align:center; line-height:1.15; }
+
+  /* Map search: 16px text stops the iPhone zooming in when you tap a box */
+  input, select, textarea { font-size:16px !important; }
+  .map-search { display:flex !important; flex-wrap:wrap; gap:8px; width:100%; }
+  .map-search input { min-width:0; flex:1 1 40%; }
+  .map-search #mapSearchStreet { flex-basis:100%; }
+  .map-search button { min-height:44px; }
+}
+
+.info-table th { overflow-wrap:normal; }
+@media (max-width:600px) { .info-table th { font-size:.74rem; padding-left:2px; padding-right:2px; } }
+.cn-row a.active { text-decoration:none; }
+
+/* ========== Checks and chores ========== */
+:is(#modal-checks-chores,#modal-phone-tree) { border:0; padding:0; background:var(--bg); color:var(--ink); width:min(1100px,96vw); max-height:92vh; border-radius:10px; overflow:auto; }
+:is(#modal-checks-chores,#modal-phone-tree)::backdrop { background:rgba(0,0,0,.7); }
+:is(#modal-checks-chores,#modal-phone-tree) .modal__dialog, :is(#modal-checks-chores,#modal-phone-tree) .modal__body { display:block; width:auto; height:auto; max-height:none; margin:0; padding:0; overflow:visible; background:none; box-shadow:none; border-radius:0; }
+:is(#modal-checks-chores,#modal-phone-tree) .modal__bar { position:sticky; top:0; z-index:2; display:flex; justify-content:space-between; align-items:center; padding:10px 14px; background:var(--ink); color:#fff; border-bottom:5px solid var(--red); }
+:is(#modal-checks-chores,#modal-phone-tree) .modal__title { font-size:1.2rem; font-weight:800; }
+:is(#modal-checks-chores,#modal-phone-tree) .modal__close { min-height:40px; padding:0 14px; border:0; border-radius:6px; background:var(--red); color:#fff; font-weight:700; cursor:pointer; }
+.chores-doc { padding:12px; }
+.chores-note { margin:0 0 12px; padding:10px; text-align:center; font-weight:800; background:#ffd54a; color:#17191d; border-radius:6px; }
+.week { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:10px; }
+.day { background:#fff; border:1px solid var(--line); border-radius:8px; overflow:hidden; scroll-margin-top:70px; }
+.day h3 { margin:0; padding:10px 12px; background:var(--ink); color:#fff; font-size:1.05rem; }
+.day h4 { margin:10px 12px 4px; font-size:.85rem; color:var(--red); }
+.day ul { margin:0 12px 10px; padding:0; list-style:none; }
+.day li { padding:6px 0; border-bottom:1px solid var(--line); line-height:1.3; }
+.day p { margin:0 12px 10px; color:#666; }
+.day.today { border:3px solid var(--red); }
+.day.today h3 { background:var(--red); }
+.day.today h3::after { content:"Today"; float:right; }
+:is(#modal-checks-chores,#modal-phone-tree)[open] { display:block !important; margin:auto; }
+:is(#modal-checks-chores,#modal-phone-tree) .modal__dialog { display:block !important; margin:0 !important; max-height:none !important; overflow:visible !important; }
+:is(#modal-checks-chores,#modal-phone-tree) .modal__body { overflow:visible !important; }
+:is(#modal-checks-chores,#modal-phone-tree) .modal__dialog { width:100% !important; max-width:none !important; }
+
+/* ========== Equipment pages on phones: smaller photos, bar scrolls away ========== */
+.to-top { display:none; }
+@media (max-width:600px) {
+  .compartment-nav { position:static; }
+  .comp-photo img { width:auto; max-width:100%; max-height:220px; margin:0 auto 6px !important; object-fit:contain; }
+  .to-top.show { display:block; position:fixed; z-index:20; right:14px; bottom:calc(14px + env(safe-area-inset-bottom, 0px)); min-height:48px; padding:0 18px; border:0; border-radius:24px; background:var(--red); color:#fff; font:700 1rem system-ui,sans-serif; box-shadow:0 3px 10px rgba(0,0,0,.35); cursor:pointer; }
+  body:has(.compartment-nav) .site-footer { padding-bottom:72px; }
+}
+
+/* ========== Compartment header: one light panel ========== */
+.compartment-nav { width:min(720px,100%); margin:12px auto; padding:0 10px 10px; box-sizing:border-box; background:#fff; border:1px solid var(--line); border-radius:10px; }
+.cn-tabs { background:none; padding:0; gap:0; border-radius:0; border-bottom:1px solid var(--line); }
+.cn-tabs button { color:#555b66; border-radius:0; border-bottom:4px solid transparent; }
+.cn-tabs button[aria-pressed="true"] { background:none; color:var(--ink); border-bottom-color:var(--red); }
+.cn-row { margin-top:10px; }
+.cn-row a { background:var(--bg); border-color:transparent; }
+.cn-row a:hover { border-color:var(--ink); }
+.comp-layout > h2, .comp-section > h2 { grid-column:1 / -1; text-align:center; }
+
+/* ========== Home page layout ========== */
+.home .home-heading { border-bottom:3px solid var(--red); padding-bottom:6px; }
+.home .town-grid.response-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.town-card--seal .town-card__media { background:#fff; }
+.town-card--seal .town-card__media img { object-fit:contain; box-sizing:border-box; padding:8px; }
+.quick-links { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-bottom:24px; }
+.quick-links a { display:flex; align-items:center; justify-content:center; min-height:52px; padding:8px; text-align:center; background:#fff; border:1px solid var(--line); border-radius:6px; color:var(--ink); font-weight:700; text-decoration:none; }
+.quick-links a:hover { border-color:var(--red); box-shadow:0 0 0 1px var(--red); }
+@media (max-width:700px) { .quick-links { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:600px) {
+  .home .town-grid.response-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+  .home .town-grid.response-grid .town-card__media { height:72px; min-height:0; aspect-ratio:auto; }
+  .home .town-grid.response-grid .town-card__media img { width:100%; height:100%; }
+  .home .town-grid.response-grid .town-card__label { font-size:.82rem; padding:8px 2px; }
+}
+.back-btn { display:inline-flex; align-items:center; align-self:flex-start; min-height:40px; margin:10px 0 0 12px; padding:0 14px; background:#fff; border:1px solid var(--line); border-radius:6px; color:var(--ink); font-weight:700; text-decoration:none; }
+.back-btn:hover { border-color:var(--red); }
+@media (min-width:601px) { .home .response-grid .town-card__media { height:150px; min-height:0; aspect-ratio:auto; } .home .response-grid .town-card__media img { width:100%; height:100%; } }
+.see-all { margin:-14px 0 24px; text-align:right; }
+.see-all a { display:inline-block; padding:10px 0; color:var(--red); font-weight:700; }
+.see-all { margin:-14px 0 24px; text-align:right; }
+.see-all a { display:inline-block; padding:10px 0; color:var(--red); font-weight:700; }
+@media (min-width:900px) { .home .town-grid.response-grid { grid-template-columns:repeat(6,minmax(0,1fr)); gap:12px; } .home .response-grid .town-card__label { font-size:.92rem; padding:10px 4px; } }
+
+/* ========== SOPs and SOGs ========== */
+.docs { max-width:820px; }
+#doc-search { width:100%; box-sizing:border-box; min-height:48px; padding:0 14px; font-size:16px; border:2px solid var(--ink); border-radius:8px; }
+.doc-jump { display:grid; grid-template-columns:repeat(8,1fr); gap:6px; margin:10px 0 16px; }
+.doc-jump a { padding:10px 0; text-align:center; background:var(--ink); color:#fff; border-radius:6px; font-weight:700; text-decoration:none; }
+.doc-section { margin-bottom:10px; background:#fff; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+.doc-section summary { padding:14px; font-weight:800; font-size:1.05rem; cursor:pointer; border-left:6px solid var(--red); }
+.doc-section[open] summary { background:var(--ink); color:#fff; }
+.doc-num { color:var(--red); margin-right:6px; }
+.doc-section[open] .doc-num { color:#fff; }
+.doc-section ul { list-style:none; margin:0; padding:0; }
+.doc-section li > a, .doc-section li > div { display:flex; align-items:center; gap:10px; min-height:48px; padding:6px 14px; border-top:1px solid var(--line); color:var(--ink); text-decoration:none; }
+.doc-section li > a:hover { background:var(--bg); }
+.doc-code { flex:0 0 108px; font-size:.78rem; font-weight:800; color:var(--red); }
+.doc-title { flex:1; }
+.doc-go { font-size:1.4rem; color:var(--red); }
+.doc-section li > div { color:#6b7078; }
+.doc-none { font-size:.75rem; }
+.doc-folder { display:block; padding:10px 14px; font-weight:700; color:var(--red); }
+@media (max-width:600px) { .doc-jump { grid-template-columns:repeat(4,1fr); } .doc-code { flex-basis:68px; } }
+body:has(.docs) .to-top.show { display:block; position:fixed; z-index:20; right:14px; bottom:calc(14px + env(safe-area-inset-bottom, 0px)); min-height:48px; padding:0 18px; border:0; border-radius:24px; background:var(--red); color:#fff; font:700 1rem system-ui,sans-serif; box-shadow:0 3px 10px rgba(0,0,0,.35); cursor:pointer; }
+body:has(.docs) .site-footer { padding-bottom:72px; }
+
+/* ========== Phone tree ========== */
+.phone-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:10px; align-items:start; }
+.phone-grid li { display:flex; justify-content:space-between; align-items:center; gap:10px; min-height:30px; }
+.phone-grid b { font-size:1.2rem; font-variant-numeric:tabular-nums; }
+.phone-grid em { color:#666; font-size:.85rem; }
+.phone-grid a { color:var(--ink); font-weight:600; overflow-wrap:anywhere; }
+.phone-grid ul { padding-top:4px; }
+
+/* ========== Small cards on phones: Administrative and CRR ========== */
+@media (max-width:600px) {
+  body:has(#modal-checks-chores, [data-href="file-of-life.html"]) main .town-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+  body:has(#modal-checks-chores, [data-href="file-of-life.html"]) main .town-card__media { height:72px; min-height:0; aspect-ratio:auto; }
+  body:has(#modal-checks-chores, [data-href="file-of-life.html"]) main .town-card__media img { width:100%; height:100%; object-fit:cover; }
+  body:has(#modal-checks-chores, [data-href="file-of-life.html"]) main .town-card__label { font-size:.82rem; line-height:1.2; padding:8px 2px; overflow-wrap:anywhere; }
+}
+
+/* ========== Keep equipment pages inside the phone screen ========== */
+@media (max-width:900px) {
+  .compartment-nav ~ * .comp-layout, .comp-layout { grid-template-columns:minmax(0,1fr) !important; column-gap:0; }
+  main:has(.compartment-nav), main:has(.compartment-nav) .container, .comp-section, .comp-layout, .comp-content { box-sizing:border-box; min-width:0; max-width:100%; }
+  .comp-layout > *, .comp-content > * { grid-column:1 !important; min-width:0; max-width:100%; box-sizing:border-box; margin-left:0; margin-right:0; }
+  .comp-layout > .comp-photo { grid-row:auto !important; }
+  .comp-content > .info-table, .comp-layout .info-table { width:100%; table-layout:fixed; }
+  .comp-layout .info-table td { overflow-wrap:anywhere; }
+  .comp-layout .info-table .img-cell, .comp-layout .info-table td:last-child:not(:first-child) { width:96px; }
+  .comp-layout .info-table img { max-width:100%; object-fit:contain; }
+}
+
+/* ========== Specification and hose pages: cards ========== */
+.page-specifications main, .page-hose main { max-width:900px; }
+.page-specifications .info-table, .page-specifications .info-table tbody, .page-hose .info-table, .page-hose .info-table tbody { display:block; width:100%; background:none; border:0; box-shadow:none; }
+
+.page-specifications .info-table tbody { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; margin-bottom:24px; }
+.page-specifications .info-table tr { display:flex; flex-direction:column; gap:4px; padding:12px; background:#fff; border:1px solid var(--line); border-top:4px solid var(--red); border-radius:8px; }
+.page-specifications .info-table td { display:block; width:auto; padding:0; border:0; text-align:left; font-size:1.15rem; font-weight:800; line-height:1.25; }
+.page-specifications .info-table td:first-child, .page-specifications .info-table td:first-child strong { font-size:.8rem; font-weight:600; color:#5b616b; }
+
+.page-hose .info-table thead { display:none; }
+.page-hose .info-table tbody { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:10px; margin-bottom:24px; }
+.page-hose .info-table tr { display:grid; grid-template-columns:repeat(3,1fr); align-content:start; background:#fff; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+.page-hose .info-table td { display:block; width:auto; padding:10px 6px; border:0; text-align:center; font-size:1.15rem; font-weight:800; }
+.page-hose .info-table td::before { display:block; font-size:.72rem; font-weight:600; color:#5b616b; }
+.page-hose .info-table td:nth-child(1) { grid-column:1 / -1; order:-2; text-align:left; padding:10px 12px; background:var(--ink); color:#fff; font-size:1.05rem; }
+.page-hose .info-table td:nth-child(2)::before { content:"Size"; }
+.page-hose .info-table td:nth-child(3)::before { content:"Length"; }
+.page-hose .info-table td:nth-child(5)::before { content:"Flow"; }
+.page-hose .info-table td:nth-child(4) { grid-column:1 / -1; order:1; border-top:1px solid var(--line); text-align:left; padding:10px 12px; font-size:.95rem; font-weight:600; }
+.page-hose .info-table td:nth-child(4)::before { content:"Nozzle"; }
+.page-specifications .info-table td, .page-specifications .info-table td strong, .page-hose .info-table td:not(:first-child) { background:none !important; }
+
+/* ========== No flash of the old compartment bar ========== */
+.compartment-nav:not(.cn-ready) { visibility:hidden; animation:cn-fallback 0s 4s forwards; }
+@keyframes cn-fallback { to { visibility:visible; } }
+
+/* ========== Top button on every screen size ========== */
+.to-top.show { display:block; position:fixed; z-index:20; right:14px; bottom:calc(14px + env(safe-area-inset-bottom, 0px)); min-height:48px; padding:0 18px; border:0; border-radius:24px; background:var(--red); color:#fff; font:700 1rem system-ui,sans-serif; box-shadow:0 3px 10px rgba(0,0,0,.35); cursor:pointer; }
+.site-footer { padding-bottom:72px; }
+
+/* ========== Popup description always visible ========== */
+#modalImage { max-height:calc(100% - 90px); flex:0 1 auto; }
+#imgModal #caption { flex:none; max-width:100%; }
+
+/* ========== Hose card headers match the hose color ==========
+   Add data-hose="..." to a row in the hose page to color its header. */
+.page-hose .info-table tr[data-hose="blue"] td:first-child { background:#1556c0; color:#fff; }
+.page-hose .info-table tr[data-hose="yellow"] td:first-child { background:#ffd60a; color:#17191d; }
+.page-hose .info-table tr[data-hose="lime"] td:first-child { background:#a6e22e; color:#17191d; }
+.page-hose .info-table tr[data-hose="red"] td:first-child { background:#b3141b; color:#fff; }
+.page-hose .info-table tr[data-hose="orange"] td:first-child { background:#f97316; color:#17191d; }
+.page-hose .info-table tr[data-hose="green"] td:first-child { background:#166534; color:#fff; }
+.page-hose .info-table tr[data-hose="white"] td:first-child { background:#fff; color:#17191d; border-bottom:1px solid var(--line); }
+
+/* ========== No banner images at the top of pages ========== */
+.hero, .hero__image { display:none !important; }
+
+/* ========== Compartment bar stays put instead of following the scroll ========== */
+.compartment-nav { position:static; }

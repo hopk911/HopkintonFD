@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		
+		<meta http-equiv="Content-Security-Policy"
+      content="default-src 'self';
+               img-src 'self' data: https://drive.google.com https://lh3.googleusercontent.com;
+               script-src 'self' https://script.google.com https://www.google.com;
+               connect-src 'self';
+               style-src 'self' 'unsafe-inline';">
+
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Home — Hopkinton Fire Department</title>
+		
+		
+
+		<!-- Styles -->
+		<link rel="stylesheet" href="styles.css" type="text/css" />
+		<link rel="stylesheet" href="grid.css" type="text/css" />
+		<link rel="stylesheet" href="mobile.css" type="text/css" />
+		<link rel="stylesheet" href="search.css" type="text/css" />
+	</head>
+<body>
+<div id="header-placeholder" data-src="/HopkintonFD/partials/header.html"></div>
+<main class="container home">
+    <input id="site-search" type="search" placeholder="Search equipment, SOPs and pages" aria-label="Search the site" autocomplete="off">
+    <div id="search-results" aria-live="polite"></div>
+    <h2 class="home-heading">Emergency Response</h2>
+    <div class="town-grid response-grid">
+      <a class="town-card" href="apparatus.html"><div class="town-card__media"><img src="images/apparatus.jpg" alt=""></div><div class="town-card__label">Apparatus</div></a>
+      <a class="town-card" href="run-cards.html"><div class="town-card__media"><img src="images/run-cards.jpg" alt=""></div><div class="town-card__label">Run Cards</div></a>
+      <a class="town-card" href="https://hopk911.github.io/preplan/"><div class="town-card__media"><img src="images/preplans.jpg" alt=""></div><div class="town-card__label">Pre-Fire Plans</div></a>
+      <a class="town-card" href="maps.html"><div class="town-card__media"><img src="images/maps.jpg" alt=""></div><div class="town-card__label">Maps</div></a>
+      <a class="town-card" href="erg.html"><div class="town-card__media"><img src="images/erg.jpg" alt=""></div><div class="town-card__label">ERG</div></a>
+      <a class="town-card town-card--seal" href="ems.html"><div class="town-card__media"><img src="images/ems/stp.jpg" alt=""></div><div class="town-card__label">EMS</div></a>
+    </div>
+    <h2 class="home-heading">Administrative</h2>
+    <div class="town-grid response-grid">
+      <a class="town-card" href="administrative.html#modal-checks-chores"><div class="town-card__media"><img src="images/admin/checks-chores.jpg" alt=""></div><div class="town-card__label">Checks &amp; Chores</div></a>
+      <a class="town-card" href="https://docs.google.com/a/hopkintonma.gov/forms/d/e/1FAIpQLSca22_Ou2xyFxLpLRGcEwS-3KuCErNxfVe7ciRcDvtfJausaA/viewform" target="_blank" rel="noopener"><div class="town-card__media"><img src="images/admin/time-off.jpg" alt=""></div><div class="town-card__label">Time Off Request</div></a>
+      <a class="town-card" href="administrative.html#modal-phone-tree"><div class="town-card__media"><img src="images/admin/phone-tree.jpg" alt=""></div><div class="town-card__label">Phone Tree</div></a>
+      <a class="town-card" href="https://calendar.google.com/calendar?authuser=1" target="_blank" rel="noopener"><div class="town-card__media"><img src="images/admin/calendar.jpg" alt=""></div><div class="town-card__label">HFD Calendar</div></a>
+      <a class="town-card" href="sops.html"><div class="town-card__media"><img src="images/admin/sopsog.jpg" alt=""></div><div class="town-card__label">SOPs &amp; SOGs</div></a>
+      <a class="town-card" href="contract.html"><div class="town-card__media"><img src="images/contract/contract.jpg" alt=""></div><div class="town-card__label">Contract</div></a>
+    </div>
+    <p class="see-all"><a href="administrative.html">All administrative →</a></p>
+    <h2 class="home-heading">Community Risk Reduction</h2>
+    <div class="town-grid response-grid">
+      <a class="town-card" href="home-safety-visit.html"><div class="town-card__media"><img src="images/crr/home-safety.jpg" alt=""></div><div class="town-card__label">Home Safety Visit</div></a>
+      <a class="town-card" href="smoke-co-installation.html"><div class="town-card__media"><img src="images/crr/smoke-co.jpg" alt=""></div><div class="town-card__label">Smoke / CO Installation</div></a>
+      <a class="town-card" href="car-seat-safety.html"><div class="town-card__media"><img src="images/crr/car-seat.jpg" alt=""></div><div class="town-card__label">Car Seat Safety</div></a>
+      <a class="town-card" href="community-cpr.html"><div class="town-card__media"><img src="images/crr/community-cpr.jpg" alt=""></div><div class="town-card__label">Community CPR</div></a>
+      <a class="town-card" href="file-of-life.html"><div class="town-card__media"><img src="images/crr/file-of-life.jpg" alt=""></div><div class="town-card__label">File of Life</div></a>
+      <a class="town-card" href="fall-prevention.html"><div class="town-card__media"><img src="images/crr/fall-prevention.jpg" alt=""></div><div class="town-card__label">Fall Prevention</div></a>
+    </div>
+    <p class="see-all"><a href="crr.html">All CRR programs →</a></p>
+  </main>
+
+		<footer class="site-footer">
+			<p><strong>© Hopkinton Fire Department</strong></p>
+		</footer>
+
+		<script src="js/include-header.js"></script>
+		<script src="js/site-search.js"></script>
+	</body>
+</html>

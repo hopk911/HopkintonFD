@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Hydrant Map</title>
+<!-- Site styles -->
+<link href="styles.css" rel="stylesheet"/>
+<link href="maps-shared.css" rel="stylesheet"/>
+<!-- Leaflet CSS (no integrity to avoid SRI blocks) -->
+<link crossorigin="" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet"/><link href="grid.css" rel="stylesheet"/><link href="mobile.css" rel="stylesheet"/>
+</head>
+<body>
+<div id="header-placeholder" data-src="/HopkintonFD/partials/header.html"></div>
+<main class="container">
+<h1 class="page-title">Hydrant Map</h1>
+<div class="map-section">
+<div class="map-toolbar" role="search">
+<form autocomplete="off" class="map-search" id="mapSearchForm">
+<input aria-label="Street address" id="mapSearchStreet" placeholder="Street address" type="search"/>
+<input aria-label="City" id="mapSearchCity" placeholder="City" type="search" value="Hopkinton"/>
+<button title="Search" type="submit">Search</button>
+</form>
+</div>
+<div class="map-wrapper"><div class="map-card">
+<div aria-label="Hydrant map" class="map-viewport" id="map"></div>
+</div>
+</div>
+</div></main>
+<!-- Keep your existing script tags as-is, in the same order as cistern -->
+<footer class="site-footer">
+<div class="container"><p>Â© Hopkinton Fire Department</p></div>
+</footer>
+<!-- Leaflet JS must load BEFORE your map scripts -->
+<script crossorigin="" src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<!-- Your scripts -->
+<script defer="" src="maps-boot.js"></script>
+<script defer="" src="hydrant-map.js"></script>
+<script src="js/include-header.js"></script>
+</body>
+</html>

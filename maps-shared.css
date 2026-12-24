@@ -1,0 +1,253 @@
+/* maps-shared.css — v3: stronger mobile defaults */
+
+/* Ensure the map host element is a real block with height */
+#map,
+.map-viewport {
+  position: relative;
+  display: block;
+  width: 100%;
+  /* Use small-viewport units when available, otherwise vh */
+  height: 70vh;
+  min-height: 420px;
+  overflow: visible; /* allow popups outside container */
+}
+
+@supports (height: 100svh) {
+  #map,
+  .map-viewport { height: 70svh; }
+}
+
+/* Leaflet container should fill host height */
+.leaflet-container {
+  height: 100%;
+  touch-action: pan-x pan-y;
+}
+
+/* Popups stay within small screens */
+.leaflet-popup-content {
+  max-width: min(92vw, 420px);
+  max-height: 70vh;
+  overflow: auto;
+}
+
+/* Toolbar pinned within the map box */
+#mapToolbar {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255,255,255,0.95);
+  padding: 6px 10px;
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  z-index: 1000;
+}
+
+/* Search controls */
+#mapSearchForm { display: flex; gap: 6px; }
+#mapSearchInput {
+  flex: 1;
+  padding: 4px 6px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+}
+#mapSearchForm button {
+  padding: 4px 10px;
+  background: #2563eb;
+  border: none;
+  color: #fff;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+}
+#mapSearchForm button:hover { background: #1e40af; }
+
+/* Custom markers */
+.leaflet-div-icon { background: transparent; border: 0; }
+.hydrant-pin svg, .cistern-pin svg, .lz-pin svg { display: block; }
+.leaflet-marker-icon { z-index: 500; }
+.leaflet-popup { z-index: 600; }
+
+/* --- HFD map card & layout unification — append to end of maps-shared.css --- */
+
+/* Page section wrapper */
+.map-section{
+  display:block;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* Page title */
+.map-section .page-title{
+  text-align:center;
+  margin: 16px 0 10px 0;
+  font-weight: 700;
+}
+
+/* Toolbar spacing */
+.map-section .map-toolbar{
+  margin-top: 12px; /* ensure breathing room below header */
+}
+
+/* Card that wraps the map viewport */
+.map-section .map-card{
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(0,0,0,.08);
+  padding: 10px;
+  margin: 10px auto 0 auto;
+  overflow: hidden;
+}
+
+/* Map viewport box */
+.map-section #map{
+  width: 100%;
+  /* A sane, responsive height: 60vh on desktop, but never too small or too huge */
+  height: clamp(360px, 60vh, 720px);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* Legend card (standardized across pages) */
+.map-section .map-legend{
+  margin: 14px auto 0 auto;
+  background: #fff;
+  border: 1px solid #e3e3e3;
+  border-radius: 10px;
+  padding: 10px 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,.07);
+  max-width: 900px;
+}
+.map-section .map-legend .legend-title{
+  font-size: 14px;
+  margin: 0 0 6px 0;
+  font-weight: 600;
+}
+.map-section .map-legend ul{
+  margin: 0;
+  padding-left: 18px;
+}
+.map-section .map-legend li{
+  margin: 4px 0;
+  line-height: 1.25;
+}
+
+/* Small-screen/safari guard: make sure map repaints when container changes */
+@supports (height: clamp(1px, 2px, 3px)){
+  .map-section #map {
+    contain: layout paint;
+  }
+}
+
+/* Align toolbar, map, and legend widths across all maps */
+.map-section .map-toolbar,
+.map-section .map-card,
+.map-section .map-legend {
+  max-width: 900px;   /* consistent width */
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+/* --- HFD width alignment override (captures pages where .map-card isn't nested under .map-section)
+   and neutralizes inline 760px cap on Out-of-Hydrant --- */
+.map-section { max-width: 900px !important; }
+
+/* Ensure toolbar, map card, and legend all share the exact same centered width */
+.map-toolbar,
+.map-card,
+.map-legend {
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Map search (single-input style) */
+.map-toolbar {
+  display: flex;
+  justify-content: center;
+  margin: 0 0 12px;
+}
+
+.map-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.map-search--single {
+  width: min(800px, 96%);
+  background: #fff;
+  border: 1px solid #e5e7eb;         /* light gray */
+  border-radius: 999px;               /* pill */
+  padding: 8px 10px;
+  box-shadow: 0 1px 2px rgba(0,0,0,.05);
+}
+
+.map-search--single input[type="search"] {
+  flex: 1 1 auto;
+  border: 0;
+  outline: none;
+  font-size: 16px;
+  padding: 6px 10px;
+  min-width: 0;                       /* prevent overflow on narrow screens */
+}
+
+.map-search--single button[type="submit"] {
+  border: 0;
+  outline: none;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #ef4444;                /* red */
+  color: #fff;
+}
+
+.map-search--single button[type="submit"]:hover {
+  filter: brightness(0.95);
+}
+
+
+
+
+/* === Unified Map Search Toolbar (applied across all maps) === */
+.map-toolbar {
+  display: flex;
+  justify-content: center;
+  margin: 16px auto 12px;
+  max-width: 900px;
+}
+.map-search {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  max-width: 900px;
+}
+#mapSearchStreet,
+#mapSearchCity {
+  flex: 1;
+  min-width: 120px;
+  border: 1px solid #cfcfcf;
+  border-radius: 9999px;
+  padding: 10px 14px;
+  outline: none;
+  background: #fff;
+  box-shadow: 0 3px 10px rgba(0,0,0,.12);
+}
+#mapSearchStreet { flex: 2; }
+#mapSearchCity   { flex: 1; }
+.map-search button {
+  padding: 10px 16px;
+  border-radius: 9999px;
+  border: 1px solid #cfcfcf;
+  background: #2d6cdf;
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(0,0,0,.12);
+}
+.map-search button:hover { background: #1e40af; }
+/* Match toolbar, map card, legend widths */
+.map-toolbar, .map-card, .map-legend { max-width: 900px; margin-left:auto; margin-right:auto; }

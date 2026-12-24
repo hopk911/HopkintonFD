@@ -1,0 +1,6 @@
+/* Home page search */
+#site-search { display:block; width:100%; box-sizing:border-box; min-height:52px; margin:16px 0; padding:0 16px; font-size:17px; border:2px solid var(--ink,#17191d); border-radius:10px; background:#fff; color:#17191d; }
+body.searching .home > :not(#site-search):not(#search-results) { display:none; }
+#search-results h3 { margin:18px 0 8px; font-size:1.05rem; }
+#search-results a { display:flex; justify-content:space-between; align-items:center; gap:12px; min-height:50px; margin-bottom:6px; padding:6px 14px; background:#fff; border:1px solid #d9dce1; border-left:5px solid #b3141b; border-radius:8px; color:#17191d; text-decoration:none; }
+#search-results b { flex:none; font-size:.82rem; color:#b3141b; text-align:right; }
