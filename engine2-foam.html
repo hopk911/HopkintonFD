@@ -3,31 +3,71 @@
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<title>Engine 1 Foam Operations — Hopkinton Fire Department | Hopkinton Fire Department</title>
+		<title>Engine 2 Foam Operations — Hopkinton Fire Department</title>
 		<link rel="stylesheet" href="styles.css" />
-	  <link rel="stylesheet" href="assets/css/styles.css">
-</head>
+		<link rel="stylesheet" href="foam.css" />
+	</head>
 	<body>
 <div id="header-placeholder" data-src="/HopkintonFD/partials/header.html"></div>
 
-		<main>
-			<section class="hero">
-				<img src="images/engine2/foam-operations.jpg" alt="Engine 1 Foam Operations" class="hero__image" />
-			</section>
+		<main class="container foam">
+  <h1 class="section-title">Engine 2 Foam Operations</h1>
+  <nav class="foam-jump" aria-label="Jump to section"><a href="#start">Start</a><a href="#settings">Settings</a><a href="#runtime">Run time</a><a href="#flush">Flush</a></nav>
 
-			<section class="container">
-				<h1>Engine 1 Foam Operations</h1>
-				<p>Foam Operations content goes here. Replace with foam proportioning, deployment, and training materials.</p>
-			</section>
-		</main>
+  <div class="foam-tiles">
+    <div><span>Foam system</span><strong>Husky 3</strong></div>
+    <div><span>Foam tank</span><strong>20 gal</strong></div>
+    <div><span>Water tank</span><strong>730 gal</strong></div>
+  </div>
 
-		
-	  <script src="assets/js/site.js"></script>
-<footer class="site-footer">
-    <div class="container">
-      <p><strong>© 2025 Hopkinton Fire Department</strong></p>
-    </div>
-  </footer>
-  <script src="js/include-header.js"></script>
+  <h2 id="start">Start foam</h2>
+  <!-- Replace each "To be added" with your department's step -->
+  <ol class="foam-steps"><li><b>Step 1</b><span class="tba">To be added</span></li><li><b>Step 2</b><span class="tba">To be added</span></li><li><b>Step 3</b><span class="tba">To be added</span></li><li><b>Step 4</b><span class="tba">To be added</span></li></ol>
+
+  <h2 id="settings">Mix settings</h2>
+  <div class="foam-tiles">
+    <div><span>Class A fire</span><strong class="tba">To be added</strong></div>
+    <div><span>Class B, hydrocarbon</span><strong class="tba">To be added</strong></div>
+    <div><span>Class B, alcohol or ethanol</span><strong class="tba">To be added</strong></div>
+  </div>
+
+  <h2 id="runtime">Foam run time</h2>
+  <div class="foam-calc">
+    <label>Hose line
+      <select id="foam-flow">
+        <option value="160">Crosslay, 160 GPM</option>
+        <option value="150">Bumper jumpline, 150 GPM</option>
+        <option value="300">2 1/2&quot; rear, 300 GPM</option>
+        <option value="40">Booster line, 40 GPM</option>
+      </select>
+    </label>
+    <label>Foam percentage
+      <input id="foam-pct" type="number" inputmode="decimal" min="0.1" max="10" step="0.1" placeholder="Enter %">
+    </label>
+    <p id="foam-out" aria-live="polite">Enter a percentage to see how long the foam lasts.</p>
+    <p class="foam-note">An estimate for one line flowing, with a full 20 gallon foam tank. Water must be kept supplied: the 730 gallon tank alone lasts <b id="foam-water"></b>. Whether the foam system can proportion at a given flow and percentage is set by the manufacturer.</p>
+  </div>
+
+  <h2 id="flush">Shut down and flush</h2>
+  <ol class="foam-steps"><li><b>Step 1</b><span class="tba">To be added</span></li><li><b>Step 2</b><span class="tba">To be added</span></li><li><b>Step 3</b><span class="tba">To be added</span></li></ol>
+
+  <h2>Refill</h2>
+  <div class="foam-tiles">
+    <div><span>Concentrate to use</span><strong class="tba">To be added</strong></div>
+    <div><span>Where it is stored</span><strong class="tba">To be added</strong></div>
+  </div>
+
+  <h2>Troubleshooting</h2>
+  <details class="foam-help"><summary>No foam at the nozzle</summary><p class="tba">To be added</p></details>
+  <details class="foam-help"><summary>Warning light or error on the controller</summary><p class="tba">To be added</p></details>
+</main>
+
+		<footer class="site-footer">
+			<div class="container">
+				<p><strong>© Hopkinton Fire Department</strong></p>
+			</div>
+		</footer>
+	  <script src="js/include-header.js"></script>
+  <script src="js/foam.js"></script>
 </body>
 </html>
