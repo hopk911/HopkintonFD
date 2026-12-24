@@ -43,7 +43,6 @@
 
   function index() {
     if (loading) return loading;
-    add('Pages', 'Pump Card: friction loss and nozzle pressures', '', 'pump-card.html');
     document.querySelectorAll('.home .town-card').forEach(card => {
       add('Pages', clean(card.textContent), '', card.getAttribute('href'));
     });
