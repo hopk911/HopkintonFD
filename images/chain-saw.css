@@ -1,0 +1,44 @@
+/* Chain Saw training page (also uses standpipe.css and iv-pump.css) */
+.cs-jump{grid-template-columns:repeat(3,1fr)}
+.cs-n{display:inline-grid;place-items:center;min-width:1.55em;height:1.55em;border-radius:50%;background:#c9ccd1;color:#17191d;font-size:.82em;font-weight:700;vertical-align:1px}
+.cs-check{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 14px}
+.cs-check h3{display:flex;align-items:center;gap:12px;margin:0 0 12px;font-size:1.2rem}
+.cs-check h3>span{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:#fff}
+.cs-check h4{margin:14px 0 8px;font-size:1rem}
+.cs-check>:last-child,.cs-body>:last-child{margin-bottom:0}
+.cs-row{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;align-items:start}
+.cs-row figure,.cs-pics figure{margin:0}
+.cs-check img,.cs-pics img,.cs-parts img{display:block;width:100%;height:auto}
+.cs-figs{display:grid;gap:14px}
+.cs figcaption{font-size:.88rem;color:#555b66;margin-top:6px;text-align:center}
+.cs-body p{margin:0 0 10px}
+.cs-ol{margin:0 0 12px;padding-left:1.5em;display:grid;gap:8px}
+.cs-ol li::marker{font-weight:700;color:var(--red)}
+.cs-pf{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.cs-pf div{border:1px solid var(--line);border-top:4px solid #1f6f43;border-radius:10px;padding:10px 12px}
+.cs-pf .bad{border-top-color:var(--red)}
+.cs-pf b{display:block;color:#1f6f43}.cs-pf .bad b{color:var(--red)}
+.cs-photo{display:block;width:100%;max-width:534px;height:auto;margin:0 auto 14px;border-radius:12px}
+.cs-parts{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 14px}
+.cs-parts img{max-width:760px;margin:0 auto 12px}
+.cs-parts ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}
+.cs-parts li{display:grid;grid-template-columns:28px 1fr;gap:8px;align-items:start}
+.cs-parts li b{display:block}
+.cs-table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cs-table th,.cs-table td{padding:10px 12px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
+.cs-table tr:first-child>*{border-top:0}
+.cs-table th{width:34%}
+.cs-pics{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 14px}
+.cs-pics section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
+.cs-pics h3{margin:0 0 8px}.cs-pics p{margin:10px 0 0}
+.cs-pics img{height:210px;object-fit:contain}
+.cs h2{margin-top:34px}
+@media (max-width:700px){
+.cs-jump{grid-template-columns:repeat(3,1fr)}
+.cs-row,.cs-pics,.cs-parts ul{grid-template-columns:minmax(0,1fr)}
+.cs-row figure{max-width:320px;width:100%;margin:0 auto}
+.cs-check,.cs-parts{padding:14px 12px}
+.cs-pics img{height:auto}
+}
+.ip-warn.cs-stop{border-left-color:var(--red)}
+.cs-parts .cs-n{width:1.9em;height:1.9em;margin-top:1px}
