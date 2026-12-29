@@ -729,3 +729,6 @@ body:has(.docs) .site-footer { padding-bottom:72px; }
 
 /* ========== Compartment bar stays put instead of following the scroll ========== */
 .compartment-nav { position:static; }
+
+/* Home: Training groups */
+.home .home-subheading { font-size:1rem; margin:0 0 8px; color:var(--red); }
