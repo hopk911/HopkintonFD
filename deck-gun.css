@@ -23,3 +23,5 @@
 }
 .dg-lever{margin:0 0 12px}
 .ip-fig.dg-lever img{max-width:620px;border-radius:8px}
+.dg-panel{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:14px;align-items:center}
+@media (max-width:700px){.dg-panel{grid-template-columns:minmax(0,1fr)}}
