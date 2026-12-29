@@ -1,0 +1,23 @@
+/* Deck Gun training page (also uses standpipe.css and iv-pump.css) */
+.dg-jump{grid-template-columns:repeat(3,1fr)}
+.dg-split{background:#e9eef3;grid-template-columns:minmax(0,270px) 1fr}
+.dg-gun{position:relative}
+.dg-gun span{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#1b1f2a;color:#fff;border:2px solid #fff;font-weight:700}
+.dg-gap{margin-top:14px}
+.dg-who span{display:block;text-transform:uppercase;font-size:.75rem;font-weight:700;letter-spacing:.06em;color:var(--red)}
+.dg-sum{display:flex;gap:10px;align-items:center}
+.dg-sum div{flex:1;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 6px;text-align:center;font-size:.9rem}
+.dg-sum b{display:block;font-size:2rem;line-height:1.1}
+.dg-sum i{font-style:normal;font-weight:700;font-size:1.5rem}
+.dg-sum .dg-total{background:var(--red);border-color:var(--red);color:#fff}
+.dg-table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.dg-table th,.dg-table td{padding:12px;text-align:left;border-top:1px solid var(--line)}
+.dg-table thead th{background:#1b1f2a;color:#fff;border-top:0}
+.dg-table tbody th{white-space:nowrap}
+.dg-table tbody th,.dg-table td b{font-size:1.15rem}
+@media (max-width:700px){
+.dg-jump{grid-template-columns:repeat(3,1fr)}
+.dg-split{grid-template-columns:minmax(0,1fr)}
+.dg-sum{gap:5px}
+.dg-table th,.dg-table td{padding:10px 7px;font-size:.92rem}
+}

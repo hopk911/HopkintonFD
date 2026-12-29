@@ -6,14 +6,56 @@
 <title>Deck Gun — Hopkinton Fire Department</title>
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="mobile.css">
+<link rel="stylesheet" href="standpipe.css">
+<link rel="stylesheet" href="iv-pump.css">
+<link rel="stylesheet" href="deck-gun.css">
 </head>
 <body>
 <div id="header-placeholder" data-src="/HopkintonFD/partials/header.html"></div>
-<main class="container">
+<main class="container sp ip">
 <h1 class="section-title">Deck Gun</h1>
-<p>Fire training · Apollo Hi-Riser Deck Gun</p>
-<!-- Add training material below this line -->
-<p>Training material coming soon.</p>
+<nav class="sp-jump dg-jump" aria-label="Jump to section"><a href="#raise">1. Raise the gun</a><a href="#flow">2. Flow water</a><a href="#gpm">3. GPM and pressure</a></nav>
+<p class="ip-source">Akron Apollo Hi-Riser, Engine 1 and Engine 2. Raising and aiming steps come from the <a href="https://media.idexcorp.com/m/3c221b8de1891b74/original/Style-3431-3433-Installation-Operating-and-Maintenance-Instructions.pdf" target="_blank" rel="noopener">Akron operating manual</a>. Pressures come from the <a href="pump-card.html">HFD pump card</a>.</p>
+
+<h2 id="raise">1. Raise the gun</h2>
+<div class="ip-split dg-split">
+<figure class="dg-gun"><img src="images/training/deck-gun.jpg" alt="Apollo Hi-Riser deck gun with four numbered parts, listed beside the picture" width="427" height="927"><span style="left:79%;top:21%">1</span><span style="left:20%;top:46%">2</span><span style="left:8%;top:65%">3</span><span style="left:54%;top:91%">4</span></figure>
+<div><h3>Know the parts</h3>
+<ol class="ip-parts"><li><b>Stacked tips</b> Smallest at the end, 2" at the base.</li><li><b>Pressure gauge</b></li><li><b>Brake knob</b> Locks side-to-side movement. Turn counterclockwise to release, clockwise to lock.</li><li><b>Hand wheel</b> Aims the stream up and down.</li></ol>
+<p><b>Two release pins</b> on the elevating arm, each with a pull ring. The <b>top pin</b> lets the gun rise. The <b>bottom pin</b> lets it back down.</p></div>
+</div>
+<p class="ip-warn dg-gap"><b>Never raise or lower the gun with water flowing.</b></p>
+<ol class="ip-steps">
+<li><b>Check that no water is flowing.</b></li>
+<li><b>Pull the ring on the top release pin</b> with one hand.</li>
+<li><b>Grab the outlet end</b> with your other hand and pull up.</li>
+<li><b>Keep lifting until the pin clicks into place.</b> The click means the gun is locked up.</li>
+</ol>
+<p class="ip-warn"><b>Hard to lift?</b> Turn the hand wheel to take the pressure off the elevation stop, then lift again.</p>
+
+<h2 id="flow">2. Flow water</h2>
+<p>The gun is raised and locked, the shutoff valve at the gun is closed, and the pump is engaged.</p>
+<ol class="ip-steps dg-who">
+<li><span>At the gun</span><b>Aim in a safe direction,</b> away from power lines. Release the brake knob, swing the gun, then lock the knob. Set the height with the hand wheel.</li>
+<li><span>At the pump</span><b>Pull the deck gun discharge lever slowly.</b> This fills the pipe up to the closed shutoff valve.</li>
+<li><span>At the gun</span><b>Open the shutoff valve slowly.</b> A fast opening can cause a pressure surge.</li>
+<li><span>At the pump</span><b>Bring the pressure up to 105 PSI</b> while water is flowing.</li>
+<li><span>At the gun</span><b>Adjust your aim.</b> Use the hand wheel for up and down. Release the brake knob to swing side to side, then lock it again.</li>
+</ol>
+<p class="ip-warn"><b>Won't aim lower?</b> The gun has a safety stop at 35° above horizontal. Pull the stop's plunger to go below it, but only while the gun is mounted on the truck.</p>
+
+<h2 id="gpm">3. GPM and pump pressure</h2>
+<div class="dg-sum" role="img" aria-label="80 PSI at the tip plus 25 PSI appliance loss equals 105 PSI pump pressure"><div><b>80</b>PSI at the tip</div><i>+</i><div><b>25</b>PSI appliance loss</div><i>=</i><div class="dg-total"><b>105</b>PSI pump pressure</div></div>
+<p><b>Every tip uses the same pump pressure.</b> A bigger tip changes the GPM, not the PSI.</p>
+<table class="vt-table dg-table"><thead><tr><th scope="col">Tip</th><th scope="col">Flow at 80 PSI</th><th scope="col">Pump card</th><th scope="col">Pump pressure</th></tr></thead><tbody>
+<tr><th scope="row">1 3/8"</th><td><b>502</b> GPM</td><td>500 GPM</td><td>105 PSI</td></tr>
+<tr><th scope="row">1 1/2"</th><td><b>598</b> GPM</td><td>600 GPM</td><td>105 PSI</td></tr>
+<tr><th scope="row">1 3/4"</th><td><b>814</b> GPM</td><td>800 GPM</td><td>105 PSI</td></tr>
+<tr><th scope="row">2"</th><td><b>1,063</b> GPM</td><td>1,000 GPM</td><td>105 PSI</td></tr>
+</tbody></table>
+<h3>Picking the tip</h3>
+<p>The smallest tip still on the gun sets the flow. For more water, close the shutoff valve and unscrew the smaller tips until the size you want is at the end.</p>
+<p class="ip-warn"><b>Gun limits on the truck:</b> 1,250 GPM and 200 PSI.</p>
 </main>
 <footer class="site-footer"><p><strong>© Hopkinton Fire Department</strong></p></footer>
 <script src="js/include-header.js"></script>
