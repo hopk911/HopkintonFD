@@ -1,0 +1,23 @@
+.sp{max-width:960px}
+.sp h2{font-size:1.2rem;border-bottom:3px solid var(--red);padding-bottom:6px;margin:28px 0 14px;scroll-margin-top:12px}
+.sp-jump{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
+.sp-jump a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;background:#1b1f2a;color:#fff;border-radius:10px;font-weight:700;font-size:.85rem;text-decoration:none;padding:4px}
+.sp-hero{display:flex;gap:18px;align-items:center;background:#fff;border:1px solid #d9dde3;border-radius:14px;padding:16px}
+.sp-hero img{width:42%;max-width:320px;height:auto}
+.sp-hero h2{border:0;margin:0 0 6px;padding:0}
+.sp-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.sp-item{margin:0;background:#fff;border:1px solid #d9dde3;border-radius:12px;overflow:hidden;text-align:center}
+.sp-item img{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#fff}
+.sp-item figcaption{border-top:3px solid var(--red);padding:8px 6px;font-weight:700;font-size:.92rem}
+.sp-qty{display:block;color:var(--red);font-size:.82rem}
+.sp-role{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.sp-role li{background:#fff;border:1px solid #d9dde3;border-left:6px solid var(--red);border-radius:10px;padding:12px 14px}
+.sp-role b{display:block;text-transform:uppercase;font-size:.75rem;letter-spacing:.06em;color:var(--red)}
+.sp-videos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sp-video{aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}
+.sp-video iframe{width:100%;height:100%;border:0}
+.sp-watch{margin:8px 0;font-weight:700}
+.sp-sog{display:block;background:var(--red);color:#fff;border-radius:12px;padding:16px;font-weight:700;text-decoration:none}
+.sp-sog span{display:inline-block;background:#fff;color:var(--red);border-radius:6px;padding:2px 8px;margin-right:8px}
+.sp-credit{color:#5b616b;font-size:.85rem}
+@media (max-width:700px){.sp-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.sp-videos{grid-template-columns:1fr}.sp-hero{flex-direction:column;text-align:center}.sp-hero img{width:80%}.sp-jump{grid-template-columns:repeat(2,1fr)}}
