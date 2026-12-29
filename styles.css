@@ -732,3 +732,7 @@ body:has(.docs) .site-footer { padding-bottom:72px; }
 
 /* Home: Training groups */
 .home .home-subheading { font-size:1rem; margin:0 0 8px; color:var(--red); }
+
+/* Cards that show the whole photo instead of cropping it */
+.town-card--fit .town-card__media img { object-fit:contain; }
+.town-card--dark .town-card__media { background:linear-gradient(#2b2f3a,#15161a); }
