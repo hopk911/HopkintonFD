@@ -716,6 +716,7 @@ body:has(.docs) .site-footer { padding-bottom:72px; }
 
 /* ========== Hose card headers match the hose color ==========
    Add data-hose="..." to a row in the hose page to color its header. */
+.page-hose .hose-link { display:flex; align-items:center; justify-content:center; min-height:44px; margin-top:10px; background:var(--red); color:#fff; border-radius:8px; font-weight:700; text-decoration:none; }
 .page-hose .info-table tr[data-hose="blue"] td:first-child { background:#1556c0; color:#fff; }
 .page-hose .info-table tr[data-hose="yellow"] td:first-child { background:#ffd60a; color:#17191d; }
 .page-hose .info-table tr[data-hose="lime"] td:first-child { background:#a6e22e; color:#17191d; }

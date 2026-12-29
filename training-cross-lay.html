@@ -52,12 +52,17 @@
 <script>
 (function(){
   var main=document.getElementById('cl');
+  // Opened from an engine hose page: Back returns there
+  var from=document.referrer.match(/engine[12]-hose(\.html)?$/),back=document.querySelector('.back-btn');
+  if(from&&back)back.href=document.referrer;
   document.querySelector('.cl-pick').addEventListener('click',function(e){
     var b=e.target.closest('button');if(!b)return;
     main.classList.toggle('show-y',b.dataset.load==='y');main.classList.toggle('show-b',b.dataset.load==='b');
     this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
     main.querySelectorAll('video').forEach(function(v){v.pause()});
   });
+  // training-cross-lay.html#blue opens on the blue load
+  if(location.hash==='#blue')document.querySelector('[data-load=b]').click();
 })();
 </script>
 </body>
