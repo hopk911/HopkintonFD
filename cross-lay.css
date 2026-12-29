@@ -1,0 +1,43 @@
+/* Cross Lay Hose Load training page (also uses standpipe.css and iv-pump.css) */
+.cl.show-y .is-b,.cl.show-b .is-y{display:none}
+.cl-pick{position:sticky;top:0;z-index:4;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 0;padding:8px 0;background:var(--bg)}
+.cl-pick button{min-height:52px;padding:6px 8px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:700 1.05rem system-ui,sans-serif;cursor:pointer}
+.cl-pick small{display:block;font-weight:400;font-size:.82rem}
+.cl-pick [data-load=y][aria-pressed=true]{background:#f5d21f;border-color:#b89a00}
+.cl-pick [data-load=b][aria-pressed=true]{background:#2f58a8;border-color:#1d3a73;color:#fff}
+.cl h2,.cl-step{scroll-margin-top:84px}
+.cl-video video{display:block;width:100%;max-width:760px;height:auto;margin:0 auto;border-radius:12px;background:#e9eef3}
+.cl.show-y .cl-video .is-b,.cl.show-b .cl-video .is-y{display:none}
+.cl .sp-credit{text-align:center;margin:8px 0 0}
+.cl-steps{list-style:none;counter-reset:c;margin:0;padding:0;display:grid;gap:14px}
+.cl-more{counter-reset:c 5}
+.cl-step{counter-increment:c;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.ip .cl-step h3{display:flex;align-items:center;gap:12px;margin:0;font-size:1.2rem}
+.cl-step h3::before{content:counter(c);flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:#fff}
+.cl-step p{margin:10px 0 12px;font-size:1.05rem}
+.cl-pics{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:12px;align-items:start}
+.cl-pics img{display:block;width:100%;height:auto;border-radius:10px}
+.cl-pics figure{margin:0}
+.cl-pics figure img{aspect-ratio:1;object-fit:cover}
+.cl-pics figcaption{font-size:.88rem;color:#555b66;margin-top:6px}
+.cl-pics .p-male-tail,.cl-pics .p-pull-loop,.cl-pics .p-folds{object-position:bottom}
+.cl-pics .p-connected{object-position:top}
+.cl-pics .p-nozzle-hold{object-position:0 60%}
+.cl-n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cl-n3 .cl-draw{grid-column:1/-1;max-width:760px;width:100%;margin:0 auto}
+.cl-final{grid-template-columns:minmax(0,440px) 1fr}
+.cl-mark{position:relative}
+.cl-mark img{border-radius:10px}
+.cl-mark span{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#1b1f2a;color:#fff;border:2px solid #fff;font-weight:700}
+.cl-net{margin-top:14px}
+.ip-fig.cl-net img{max-width:520px;border-radius:10px}
+@media (max-width:700px){
+.cl-pics{grid-template-columns:minmax(0,1fr)}
+.cl-n3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cl-n3 figcaption{font-size:.78rem}
+.cl-step{padding:14px 12px}
+.cl-final{grid-template-columns:minmax(0,1fr)}
+.ip .cl-final figure{max-width:none;margin:0}
+.cl-pics figure img{aspect-ratio:4/3}
+.cl-n3 figure img{aspect-ratio:3/4}
+}
