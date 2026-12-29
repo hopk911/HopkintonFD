@@ -21,3 +21,5 @@
 .dg-sum{gap:5px}
 .dg-table th,.dg-table td{padding:10px 7px;font-size:.92rem}
 }
+.dg-lever{margin:0 0 12px}
+.ip-fig.dg-lever img{max-width:620px;border-radius:8px}
