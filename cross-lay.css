@@ -1,11 +1,11 @@
 /* Cross Lay Hose Load training page (also uses standpipe.css and iv-pump.css) */
 .cl.show-y .is-b,.cl.show-b .is-y{display:none}
 .cl-pick{position:sticky;top:0;z-index:4;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 0;padding:8px 0;background:var(--bg)}
-.cl-pick button{min-height:52px;padding:6px 8px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:700 1.05rem system-ui,sans-serif;cursor:pointer}
-.cl-pick small{display:block;font-weight:400;font-size:.82rem}
+.cl-pick button{display:flex;flex-direction:column;align-items:center;justify-content:center;height:auto;min-height:66px;padding:8px 6px;line-height:1.25;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:700 1.05rem system-ui,sans-serif;cursor:pointer}
+.cl-pick small{display:block;line-height:1.25;white-space:nowrap;font-weight:400;font-size:.82rem}
 .cl-pick [data-load=y][aria-pressed=true]{background:#f5d21f;border-color:#b89a00}
 .cl-pick [data-load=b][aria-pressed=true]{background:#2f58a8;border-color:#1d3a73;color:#fff}
-.cl h2,.cl-step{scroll-margin-top:84px}
+.cl h2,.cl-step{scroll-margin-top:98px}
 .cl-video video{display:block;width:100%;max-width:760px;height:auto;margin:0 auto;border-radius:12px;background:#e9eef3}
 .cl.show-y .cl-video .is-b,.cl.show-b .cl-video .is-y{display:none}
 .cl .sp-credit{text-align:center;margin:8px 0 0}
