@@ -1,0 +1,56 @@
+/* Medications page: drug box maps, medication list and drug information popup */
+.mb{max-width:1000px}
+.mb-source{background:#fff;border:1px solid var(--line);border-left:6px solid var(--red);border-radius:10px;padding:12px 14px;margin:0 0 14px}
+.mb-source a{color:var(--red);font-weight:700}
+.mb-search span{display:block;font-weight:700;margin-bottom:4px}
+.mb-search input{box-sizing:border-box;width:100%;min-height:48px;padding:0 14px;border:1px solid #aab0ba;border-radius:10px;background:#fff;color:var(--ink);font:1rem system-ui,sans-serif}
+.mb .mb-tabs{margin:14px 0 4px}
+.mb h2{font-size:1.2rem;border-bottom:3px solid var(--red);padding-bottom:6px;margin:18px 0 10px}
+.mb-sub{margin:0 0 10px}
+.mb-map{overflow-x:auto;-webkit-overflow-scrolling:touch;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px}
+.mb-map svg{display:block;width:100%;height:auto}
+.mb-swipe{display:none}
+.hit rect{fill:transparent;stroke:transparent;stroke-width:6;cursor:pointer}
+.hit:hover rect,.hit:focus rect{fill:rgba(255,255,255,.18);stroke:#ffd84d}
+.hit:focus{outline:none}
+.mb-list{list-style:none;margin:14px 0 24px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mb-list li>*{box-sizing:border-box;height:100%;display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 12px;background:#fff;border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none}
+.mb-list li>div{background:transparent}
+.mb-list a:hover,.mb-card:hover{border-color:var(--red)}
+.mb-n{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#111;color:#fff;font-weight:700}
+.mb-t{flex:1;min-width:0}
+.mb-t small,.mb-card small{display:block;color:#555b66;font-size:.88rem;line-height:1.3}
+.mb-list a b{color:var(--red)}
+.mb-q{font-weight:700;font-size:1.1rem}
+.mb-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:24px}
+.mb-card{box-sizing:border-box;min-width:0;overflow-wrap:anywhere;display:block;padding:12px 14px;background:#fff;border:1px solid var(--line);border-bottom:3px solid var(--red);border-radius:12px;color:var(--ink);text-decoration:none}
+.mb-foot{color:#555b66;font-size:.9rem}
+.med{box-sizing:border-box;width:min(760px,94vw);max-height:90vh;max-height:90dvh;margin:auto;padding:0;border:0;border-radius:14px;background:var(--bg);color:var(--ink);overflow:auto}
+.med::backdrop{background:rgba(0,0,0,.7)}
+.med-bar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;background:var(--ink);color:#fff;border-bottom:5px solid var(--red)}
+.med-bar h2{margin:0;font-size:1.25rem;line-height:1.2;outline:none}
+.med-bar button{flex:none;min-height:44px;padding:0 14px;border:0;border-radius:8px;background:var(--red);color:#fff;font:700 1rem system-ui,sans-serif;cursor:pointer}
+.med-body{padding:14px}
+.med-body p{margin:0 0 10px}
+.med-body h3{margin:18px 0 8px;font-size:1.05rem;border-bottom:2px solid var(--red);padding-bottom:4px}
+.med-forms{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.med-forms li{background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-weight:700}
+.med-forms li.on{border:2px solid var(--ink);background:#fff7d1}
+.med-order,.med-caution,.med-note{background:#fff;border:1px solid var(--line);border-left:6px solid #1f6f43;border-radius:10px;padding:10px 12px;margin:0 0 8px}
+.med-order.MC{border-left-color:#1d4f91}.med-order.DIR{border-left-color:#8a5a00}.med-order.RPC{border-left-color:#555b66}
+.med-caution{border-left-color:var(--red)}
+.med-note{border-left-color:#d99a00;background:#fff8e6}
+.med-tags{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:.85rem;font-weight:700}
+.med-tags .lv{color:#1f6f43}.MC .lv{color:#1d4f91}.DIR .lv{color:#8a5a00}.RPC .lv{color:#555b66}
+.med-text{margin:4px 0;font-size:1.02rem;line-height:1.45}
+.med-order a,.med-caution a,.med-links a{color:#4a505b;font-size:.88rem}
+.med-links a{display:inline-block;padding:10px 0;color:var(--red);font-weight:700;font-size:.95rem}
+body:has(.med[open]){overflow:hidden}
+@media (max-width:700px){
+.mb-map svg{width:680px}
+.mb-swipe{display:block;margin:6px 0 0;color:#555b66;font-size:.88rem}
+.mb-list{grid-template-columns:1fr}
+.mb-grid{grid-template-columns:1fr 1fr;gap:8px}
+.mb-card{padding:10px}
+.mb .mb-tabs button{min-height:48px}
+}
