@@ -1,6 +1,7 @@
 /* Zoll Z Ventilator training page (also uses standpipe.css and iv-pump.css) */
 .vt-jump{grid-template-columns:repeat(3,1fr)}
 .ip-ref{white-space:normal}.ip-ref a{white-space:nowrap}
+.ip-warn.vt-open{border-left-color:var(--red)}
 .vt-wide{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
 .ip-split .vt-screen{max-width:260px;margin:0 auto}
 .vt-circuit img{max-width:640px}
