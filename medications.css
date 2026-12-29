@@ -9,7 +9,7 @@
 .mb-sub{margin:0 0 10px}
 .mb-map{overflow-x:auto;-webkit-overflow-scrolling:touch;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px}
 .mb-map svg{display:block;width:100%;height:auto}
-.mb-swipe{display:none}
+.mb-zoom{display:none}
 .hit rect{fill:transparent;stroke:transparent;stroke-width:6;cursor:pointer}
 .hit:hover rect,.hit:focus rect{fill:rgba(255,255,255,.18);stroke:#ffd84d}
 .hit:focus{outline:none}
@@ -54,8 +54,10 @@
 .med-order a,.med-caution a{color:#4a505b;font-size:.88rem}
 body:has(.med[open]){overflow:hidden}
 @media (max-width:700px){
-.mb-map svg{width:680px}
-.mb-swipe{display:block;margin:6px 0 0;color:#555b66;font-size:.88rem}
+/* Pictures fit the screen, edge to edge, so the whole panel shows without swiping */
+body:has(.mb){overflow-x:clip}
+.mb-map{width:calc(100vw - 8px);box-sizing:border-box;margin:0 calc(50% - 50vw + 4px);padding:0;border:0;border-radius:0;background:none;overflow:visible}
+.mb-zoom{display:block;margin:6px 0 0;color:#555b66;font-size:.88rem}
 .mb-list{grid-template-columns:1fr}
 .mb-grid{grid-template-columns:1fr 1fr;gap:8px}
 .mb-card{padding:10px}
