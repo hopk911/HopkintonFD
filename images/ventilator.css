@@ -1,0 +1,19 @@
+/* Zoll Z Ventilator training page (also uses standpipe.css and iv-pump.css) */
+.vt-jump{grid-template-columns:repeat(3,1fr)}
+.ip-ref{white-space:normal}.ip-ref a{white-space:nowrap}
+.vt-wide{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.ip-split .vt-screen{max-width:260px;margin:0 auto}
+.vt-circuit img{max-width:640px}
+.vt-table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0 0 8px}
+.vt-table th,.vt-table td{padding:10px 12px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
+.vt-table thead th{background:#1b1f2a;color:#fff;border-top:0}
+.vt-set{color:var(--red)}
+.ip-cards.vt-three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ip-cards section.vt-yellow{border-top-color:#d99a00}
+.ip sub{line-height:0}
+@media (max-width:700px){
+.vt-jump{grid-template-columns:repeat(2,1fr)}
+.vt-wide,.ip-cards.vt-three{grid-template-columns:minmax(0,1fr)}
+.ip-split.vt-wide figure{max-width:none;margin:0}
+.vt-table th,.vt-table td{padding:8px}
+}
