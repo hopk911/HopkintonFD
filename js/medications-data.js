@@ -3,6 +3,8 @@
    Each order is [protocol, who, level, text, PDF page].
    Levels: P = paramedic standing order, MC = medical control may order,
            A = Advanced EMT and up, E = EMT and up, DIR = needs medical director authorization, RPC = level not stated in the protocol.
+   Drug facts (facts) = class, onset, duration, side effects, from the FDA label named in src: [product, maker, label year, DailyMed set id].
+   An empty list means the label does not state it.
    When the state publishes a new version, check every line against it before changing the version below. */
 window.MEDS = {
   version: '2026.2',
@@ -22,12 +24,14 @@ window.MEDS = {
   },
   drugs: {
     ondansetron: { name:'Ondansetron', brand:'Zofran', use:'Nausea and vomiting', carried:['Vial, 4 mg/2 mL','ODT, 4 mg tablet'],
+      facts:{"cls":["Selective 5-HT3 receptor antagonist (antiemetic)"],"on":[],"dur":[],"se":["IV, most common: diarrhea, headache, fever","ODT, most common: headache, malaise/fatigue, constipation, diarrhea","Serious: QT prolongation, serotonin syndrome, hypersensitivity, myocardial ischemia"],"src":[["Ondansetron","Hospira","2026","d62cd60b-f87e-4825-bead-1d18bbc4e480"],["Ondansetron","St. Mary's Medical Park Pharmacy","2026","3207cf04-73b7-24ce-e054-00144ff8d46c"]]},
       orders:[
         ['2.13','Adult','A','Ondansetron 4 mg PO ODT (preferred route) or IV/IO/IM.',37],
         ['2.13','Pediatric','A','Child under or up to 25 kg: 2 mg PO by ODT or IV/IM.',37],
         ['2.13','Pediatric','A','Child over 25 kg: 4 mg PO by ODT or IV/IM.',37]],
       cautions:[['2.13','Contraindicated in patients with prolonged QT interval.',37]] },
     adenosine: { name:'Adenosine', brand:'Adenocard', use:'Supraventricular tachycardia', carried:['Vial, 6 mg/2 mL'],
+      facts:{"cls":["Adenosine receptor agonist"],"on":[],"dur":["Not listed as a duration. Half-life is less than 10 seconds, so effects are generally self-limiting."],"se":["Facial flushing (18%), shortness of breath (12%), chest pressure (7%), nausea (3%), headache (2%), lightheadedness (2%)","Serious: new rhythms at conversion, including heart block and short periods of asystole; bronchoconstriction in asthma"],"src":[["Adenosine","Sagent Pharmaceuticals","2026","546642f2-662f-46cf-9d82-5bb3bdcc7677"]]},
       orders:[
         ['3.9A','Adult','P','Adenosine 6 mg rapid IV/IO over 1-3 seconds. If previous dose failed, 12 mg rapid IV/IO over 1-3 seconds. Repeat 12 mg rapid IV/IO over 1-3 seconds if previous doses failed.',66],
         ['3.10','Adult','MC','Adenosine 6 mg or 12 mg IV push; in selected cases ONLY.',68],
@@ -36,6 +40,7 @@ window.MEDS = {
         ['3.9A','Follow all adenosine with a 20 mL normal saline bolus and elevate extremity.',66],
         ['3.9A','CONTRAINDICATIONS listed in this protocol: Wolff-Parkinson-White Syndrome, second or third degree heart block and sick sinus syndrome (except in the presence of a ventricular pace maker), severe hypotension or cardiogenic shock.',66]] },
     amiodarone: { name:'Amiodarone', brand:'', use:'VF/pulseless VT, VT with pulses, atrial fibrillation/flutter, SVT', carried:['Vial, 150 mg/3 mL'],
+      facts:{"cls":["Class III antiarrhythmic"],"on":["No time given. The label describes a rapid onset of antiarrhythmic activity (IV)."],"dur":[],"se":["Most common: hypotension (16%)","Serious: bradycardia, AV block, asystole/cardiac arrest/PEA, VT, cardiogenic shock, congestive heart failure"],"src":[["Amiodarone Hydrochloride","Zhejiang Poly Pharm.","2026","0a28ae25-7cc4-4ac0-a2ba-7820fb93e25c"]]},
       orders:[
         ['3.5A','Adult','P','Consider amiodarone 300 mg slow IV/IO push.',61],
         ['3.5A','Adult','MC','150 mg slow IV/IO if one dose already given or 300 mg slow IV/IO if not already given.',61],
@@ -47,9 +52,11 @@ window.MEDS = {
         ['3.5P','Pediatric','P','Amiodarone 5 mg/kg IV/IO.',62]],
       cautions:[['3.2, 3.9A','CONTRAINDICATIONS listed in these protocols: Wolff-Parkinson-White Syndrome, second or third degree heart block and sick sinus syndrome (except in the presence of a ventricular pace maker), severe hypotension or cardiogenic shock.',56]] },
     aspirin: { name:'Aspirin', brand:'', use:'Acute coronary syndrome', carried:['Chewable tablet, 81 mg'],
+      facts:{"cls":["Nonsteroidal anti-inflammatory drug (NSAID), platelet aggregation inhibitor"],"on":[],"dur":[],"se":["Stomach bleeding, severe allergic reaction (hives, facial swelling, wheezing, shock), ringing in the ears"],"src":[["Bayer Aspirin Regimen Chewable Low Dose Aspirin Orange","Bayer HealthCare LLC.","2026","0c6ae05f-760f-34d1-e054-00144ff88e88"]]},
       orders:[['3.1','Adult','E','Aspirin 324-325 mg.',53]],
       cautions:[['3.1','Check allergy status. Check contraindications.',53]] },
     nitroglycerin: { name:'Nitroglycerin', brand:'Nitro-Bid', use:'Acute coronary syndrome, CHF/pulmonary edema', carried:['Ointment packet, 2%, 1 g','Spray, 400 mcg per spray','SL tablet, 0.4 mg'],
+      facts:{"cls":["Nitrate vasodilator"],"on":["SL tablet: about 1 to 3 minutes, maximum by 5 minutes","Ointment: no time given; not rapid enough to stop an acute anginal episode","Spray: not listed"],"dur":["SL tablet: at least 25 minutes","Ointment: reduced exercise-related angina for up to 7 hours after a single application","Spray: not listed"],"se":["Most common: headache, dizziness, paresthesia","Serious: hypotension, syncope"],"src":[["Nitroglycerin","Golden State Medical Supply","2026","df52ab34-e44c-46f3-8c44-2c1bcb93f28e"],["Nitroglycerin","Encube Ethicals","2026","c17c997b-0e90-4105-888b-2de22d2bf697"],["Nitrolingual","Independence Pharmaceuticals","2024","d19b5f51-ca85-48d6-9ccd-8ae26249cdc3"]]},
       orders:[
         ['3.1','Adult','A','Nitroglycerin 0.4 mg SL every 3-5 minutes while symptoms persist and if systolic BP remains >120 mm Hg. IV must be established before administration of nitroglycerin.',53],
         ['3.6','Adult','P','Nitroglycerin 0.4-0.8 mg tablet/spray, sublingual. SBP must be >120 mm Hg. May be repeated every 5 minutes, as dictated by BP.',63],
@@ -59,6 +66,7 @@ window.MEDS = {
         ['3.1','Administer nitrates with extreme caution, if at all, to patients with inferior-wall STEMI or suspected right ventricular (RV) involvement because these patients require adequate RV preload.',53]],
       note:'IV nitroglycerin (Protocol 6.10) is a separate medical director option and was not seen in the box.' },
     txa: { name:'Tranexamic acid', brand:'TXA', use:'Hemorrhage from trauma, immediate postpartum hemorrhage', carried:['Vial, 1,000 mg/10 mL'],
+      facts:{"cls":["Antifibrinolytic"],"on":[],"dur":["Not listed as a duration. An antifibrinolytic concentration remains in the serum up to 7 or 8 hours."],"se":["Most common: nausea, vomiting, diarrhea, allergic dermatitis, giddiness, hypotension, thromboembolic events","Serious: thromboembolism, seizures, hypersensitivity, visual disturbances"],"src":[["Tranexamic Acid","XGen Pharmaceuticals DJB","2026","1553f7eb-d5a8-4274-9762-5bcc5ffcf809"]]},
       orders:[
         ['4.5','Adult & over 5 years','P','If available and authorized: SBP < 90 or a HR > 110 beats per minute, or if the provider determines the patient to be at high risk for significant hemorrhage, administer TXA 2 grams IV push. Same order in Protocol 4.11, Traumatic Cardiac Arrest.',75],
         ['4.5','Under 5 years','P','TXA at 15 mg/kg to a maximum dose of 1 gram slow IV push over 10 minutes (mix 1 gram of TXA in 100 ml of normal saline). Same order in Protocol 4.11.',75],
@@ -66,12 +74,14 @@ window.MEDS = {
         ['6.13','Transfusion patients','DIR','If not already administered, administer TXA, 2 grams IV push.',110]],
       cautions:[['4.5','If it has been greater than 3 hours since the traumatic event or delivery, or the patient has a known allergy, TXA is contraindicated. If TXA is administered too fast, profound hypotension may occur. If too high a dose is administered, seizures may occur.',75]] },
     oxytocin: { name:'Oxytocin', brand:'', use:'Postpartum hemorrhage', carried:['Vial, 10 units/mL, 1 mL'],
+      facts:{"cls":["Oxytocic hormone; stimulates uterine smooth muscle"],"on":[],"dur":[],"se":["Nausea, vomiting, cardiac arrhythmia, premature ventricular contractions, anaphylactic reaction","Serious: uterine hypertonicity, spasm, tetanic contraction or rupture with excessive dosage; water intoxication with large doses"],"src":[["Oxytocin","Fresenius Kabi","2026","c7fd585a-99b7-4309-b003-a6cbef05372c"]]},
       orders:[
         ['2.10','Adult','P','For immediate or delayed postpartum hemorrhage: if available, oxytocin 10 mg IM (as printed; see note). If IV is already in place administer IV, but do not delay initial dose to obtain IV access.',32],
         ['2.10','Adult','P','If available, oxytocin IV infusion, 20 units mixed in 1 liter of IV normal saline and administered as a wide-open bolus.',32]],
       cautions:[],
       note:'The protocol prints the IM dose as “10 mg”. The vial is labeled in units (10 units/mL). Confirm the dose with medical control or your EMS coordinator before relying on this line.' },
     magnesium: { name:'Magnesium sulfate', brand:'', use:'Eclampsia, torsades/refractory VF, asthma', carried:['Vial, 1 g/2 mL'],
+      facts:{"cls":["Electrolyte replenisher, anticonvulsant"],"on":["IV: immediate (anticonvulsant action). IM: about 1 hour."],"dur":["IV: about 30 minutes. IM: 3 to 4 hours."],"se":["Flushing, sweating, hypotension, depressed reflexes, flaccid paralysis, hypothermia","Serious: circulatory collapse, cardiac and CNS depression, respiratory paralysis. Loss of the patellar reflex is a sign of magnesium intoxication."],"src":[["Magnesium Sulfate","Square Pharmaceuticals","2026","5a18118e-6370-4473-adb2-084d66667ebc"]]},
       orders:[
         ['3.5A','Adult','P','2-4 grams IV/IO over 5 minutes, in torsades de pointes or suspected hypomagnesemia state or refractory ventricular fibrillation/pulseless ventricular tachycardia.',61],
         ['2.10','Adult','P','Eclamptic seizures: magnesium sulfate 2-4 grams IV/IO over 5 minutes.',32],
@@ -81,12 +91,14 @@ window.MEDS = {
         ['2.6P','Pediatric','P','Consider magnesium sulfate 25 mg/kg IV/IO over 10 min (maximum dose 2 grams).',26]],
       cautions:[['3.10','CONTRAINDICATIONS: Patients with heart block and/or renal disease.',68],['2.10','Calcium chloride or calcium gluconate is the antidote for magnesium sulfate (medical control order).',32]] },
     metoprolol: { name:'Metoprolol', brand:'Lopressor', use:'Atrial fibrillation/flutter', carried:['Vial, 5 mg/5 mL'],
+      facts:{"cls":["Beta-1 selective (cardioselective) beta blocker"],"on":["Maximum beta-blockade at about 20 minutes (10-minute infusion)"],"dur":["Not listed as a duration. Half-life is about 3 to 7 hours."],"se":["Most common: tiredness, dizziness, shortness of breath, bradycardia, hypotension, pruritus","Serious: heart block, worsening heart failure"],"src":[["Metoprolol Tartrate","Sagent Pharmaceuticals","2026","f3817543-544a-4afa-ac7c-c1b48c1307c2"]]},
       orders:[['3.2','Adult','P','Heart rate greater than 150 and patient stable but symptomatic, and already taking a Beta Blocker (alternative to diltiazem): 2.5-5 mg SLOW IV/IO over 2 minutes. Repeat dosing in 5 minute intervals for a total maximum dose of 15 mg.',56]],
       cautions:[
         ['3.2','Do not use IV metoprolol with IV calcium channel blockers.',56],
         ['3.2','CONTRAINDICATIONS: Wolff-Parkinson-White Syndrome, second or third degree heart block and sick sinus syndrome (except in the presence of a ventricular pace maker), severe hypotension or cardiogenic shock.',56],
         ['3.2','Heart rate less than 150 BPM, stable but symptomatic: contact Medical Control for treatment options.',56]] },
-    albuterol: { name:'Albuterol', brand:'', use:'Bronchospasm, anaphylaxis with wheezing, hyperkalemia', carried:['Nebulizer 0.083%, 2.5 mg/3 mL','Nebulizer 0.042%, 1.25 mg/3 mL'],
+    albuterol: { name:'Albuterol', brand:'', use:'Bronchospasm, anaphylaxis with wheezing, hyperkalemia', carried:['Nebulizer, 2.5 mg/3 mL (0.083%)','Nebulizer, 1.25 mg/3 mL (0.042%)'],
+      facts:{"cls":["Beta-2 adrenergic bronchodilator"],"on":["Within 5 minutes, maximum at about 1 hour"],"dur":["3 to 4 hours in most patients, up to 6 hours in some"],"se":["Tremors (20%), bronchospasm (8%), dizziness (7%), nervousness (4%), nausea (4%), headache (3%), tachycardia (1%)"],"src":[["Albuterol Sulfate","Luoxin Aurovitas Pharma (Chengdu)","2026","1810ff8e-d505-bf9c-e063-6394a90a6540"]]},
       orders:[
         ['2.6A','Adult','E','Albuterol 2.5-3 mg via nebulizer. Ipratropium Bromide 500 mcg may be combined. Additional treatments may be administered as necessary, with or without ipratropium, to a maximum of 3 doses.',23],
         ['2.2A','Adult','E','In the presence of wheezing, albuterol 2.5 mg via nebulizer; repeat every 5 minutes up to a total of 3 doses.',16],
@@ -98,21 +110,25 @@ window.MEDS = {
         ['2.2P','2 years or greater','E','Respiratory distress: 2.5 mg by nebulizer, up to 3 doses.',17]],
       cautions:[['2.6A','Caution should be exercised when administering bronchodilators to a patient with a history of congestive heart failure (CHF) or presenting with signs / symptoms indicative of heart failure (“cardiac wheeze”).',23]] },
     ipratropium: { name:'Ipratropium', brand:'Atrovent', use:'Bronchospasm, with albuterol', carried:['Nebulizer, 0.5 mg/2.5 mL'],
+      facts:{"cls":["Anticholinergic bronchodilator"],"on":["15 to 30 minutes, peak in 1 to 2 hours"],"dur":["4 to 5 hours in most patients"],"se":["Tachycardia, palpitations, eye pain, urinary retention, dry mouth, headache"],"src":[["Ipratropium Bromide","Ritedose Pharmaceuticals","2025","22479633-624a-4251-ad3c-1dcba5d503fb"]]},
       orders:[
         ['2.6A','Adult','E','Ipratropium Bromide 500 mcg may be combined with the albuterol treatment, to a maximum of 3 doses.',23],
         ['2.6P','6 months to 2 years','E','Ipratropium bromide 250 mcg via nebulizer with albuterol 1.25 mg, x1 dose.',25],
         ['2.6P','Over 2 years','E','Ipratropium bromide 500 mcg via nebulizer with albuterol 2.5-3 mg, x1 dose.',25]], cautions:[] },
     furosemide: { name:'Furosemide', brand:'Lasix', use:'Pulmonary edema', carried:['Vial, 100 mg/10 mL'],
+      facts:{"cls":["Loop diuretic"],"on":["IV: within 5 minutes, peak within the first half hour. IM: somewhat later."],"dur":["About 2 hours"],"se":["Dehydration and blood volume reduction, electrolyte depletion, nausea, vomiting, dizziness","Serious: circulatory collapse with excessive diuresis; tinnitus and hearing loss, usually with rapid injection or high doses"],"src":[["Furosemide","Civica","2026","7ecaa5af-d186-4380-b105-e7e528f75cc7"]]},
       orders:[
         ['3.6','Adult','MC','Furosemide 20-40 mg IV/IO, or 40-80 mg IV/IO if patient is already on diuretics.',63],
         ['2.14','Adult','MC','40 mg IV/IO (e.g., pulmonary edema management).',38],
         ['2.14','Pediatric','MC','0.5 mg/kg IV/IO.',38]], cautions:[] },
     ketorolac: { name:'Ketorolac', brand:'Toradol', use:'Pain', carried:['Vial, 30 mg/mL, 1 mL'],
+      facts:{"cls":["Nonsteroidal anti-inflammatory drug (NSAID)"],"on":["About 30 minutes, maximum effect in 1 to 2 hours (IV or IM)"],"dur":["Usually 4 to 6 hours"],"se":["Nausea, dyspepsia, GI pain, headache, dizziness, drowsiness, edema","Serious: GI ulceration, bleeding and perforation, acute renal failure, anaphylaxis"],"src":[["Ketorolac Tromethamine","Sagent Pharmaceuticals","2026","62591551-a644-4b2c-a0de-982e906fabc3"]]},
       orders:[
         ['2.13','Adult','P','Ketorolac 15 mg IV or 30 mg IM.',37],
         ['2.13','Pediatric','P','Ketorolac 0.5 mg/kg IV or IM to max 15 mg.',37]],
       cautions:[['2.13','Contraindicated in head injury, chest pain, abdominal pain, or in any patient with potential for bleeding, ulcer, or renal dysfunction; likely to need surgery. Contraindicated in pregnancy.',37]] },
     methylprednisolone: { name:'Methylprednisolone', brand:'Solu-Medrol', use:'Anaphylaxis, asthma/COPD, adrenal crisis', carried:['Act-O-Vial, 125 mg/2 mL'],
+      facts:{"cls":["Anti-inflammatory glucocorticoid"],"on":["Effects are evident within 1 hour (IV)"],"dur":["Listed only as “a variable period”"],"se":["Hypertension, fluid retention, decreased glucose tolerance, nausea, headache, mood swings, insomnia","Serious: anaphylaxis, cardiac arrhythmias, bradycardia, cardiac arrest"],"src":[["Solu-Medrol","Pharmacia & Upjohn","2026","7271310c-7764-4812-aa30-a5e90987c7a9"]]},
       orders:[
         ['2.6A','Adult','P','Known diagnosis of asthma or COPD, without history or findings concerning for congestive heart failure: consider methylprednisolone 125 mg IV/IO/IM.',23],
         ['2.2A','Adult','P','Methylprednisolone 125 mg IV/IO/IM.',16],
@@ -121,6 +137,7 @@ window.MEDS = {
         ['2.2P','Pediatric','P','Consider methylprednisolone 2 mg/kg to max. 125 mg IV/IO/IM.',17],
         ['2.1','Pediatric','P','Stress dose: methylprednisolone 2 mg/kg to a maximum dose of 125 mg IV/IM/IO.',15]], cautions:[] },
     norepinephrine: { name:'Norepinephrine', brand:'Levophed', use:'Shock, hypotension', carried:['Vial, 4 mg/4 mL'],
+      facts:{"cls":["Catecholamine; alpha-adrenergic vasoconstrictor with beta-adrenergic effects on the heart"],"on":["Rapid, steady state within 5 minutes"],"dur":["Pressor action stops within 1 to 2 minutes after the infusion is stopped"],"se":["Most common: hypertension, bradycardia. Also anxiety, headache, respiratory difficulty.","Serious: tissue ischemia, extravasation necrosis, cardiac arrhythmias"],"src":[["Norepinephrine","Civica","2026","a780de58-8e50-4e61-ade8-0b6224708231"]]},
       orders:[
         ['3.8','Adult & pediatric','P','Post-ROSC: 0.1-0.5 mcg/kg/min IV/IO by infusion pump ONLY, titrate to goal systolic blood pressure of 90 mm Hg.',65],
         ['2.16A','Adult','MC','0.1-0.5 mcg/kg/min IV/IO by infusion pump ONLY. Titrate to goal systolic blood pressure of 90 mmHg.',42],
@@ -133,6 +150,7 @@ window.MEDS = {
       cautions:[['1.0','Norepinephrine and epinephrine infusions must be administered via pump. If an ambulance does not have an infusion pump, consult medical control.',9],['2.16A','Consider pressors in the absence of hemorrhagic shock, with Medical Control approval.',42]],
       note:'The protocols do not give a mixing concentration. Use the pump library.' },
     epinephrine: { name:'Epinephrine', brand:'', use:'Cardiac arrest, anaphylaxis, bronchospasm, bradycardia, shock', carried:['Vial, 1 mg/mL, 1 mL','Syringe, 1 mg/10 mL (0.1 mg/mL)'],
+      facts:{"cls":["Alpha and beta adrenergic agonist, catecholamine"],"on":["IV: blood pressure rises in less than 5 minutes","IM: no time given; “rapid onset”"],"dur":["IV: blood pressure effect ends within 20 minutes","IM: no time given; “short duration of action”"],"se":["Anxiety, restlessness, tremor, weakness, dizziness, sweating, palpitations, pallor, nausea and vomiting, headache, respiratory difficulties","Serious: ventricular arrhythmias, myocardial ischemia, pulmonary edema, extravasation injury"],"src":[["Epinephrine","Gland Pharma","2026","79ca73ca-d3c0-40af-9dec-e2f4ce669cda"],["Auvi-Q","kaleo","2026","6180fb40-7fca-4602-b3da-ce62b8cd2470"]]},
       warn:'Two strengths are in the box. Check the concentration before you draw up or push.',
       orders:[
         ['3.4A','Adult','A','Asystole/PEA: epinephrine 1 mg IV/IO (10 ml of a 0.1 mg/ml solution) every 3-5 minutes.',59],
@@ -164,9 +182,11 @@ window.MEDS = {
       cautions:[['2.6A','The use of epinephrine in patients over the age of 40 or with known cardiac disease and patients who have already taken high dosage of inhalant bronchodilator medications may result in cardiac complications.',23],['1.0','Epinephrine infusions must be administered via pump.',9]],
       note:'Infusions are mixed based on your formulary/pump library.' },
     haloperidol: { name:'Haloperidol', brand:'Haldol', use:'Behavioral emergencies', carried:['Vial, 5 mg/mL, 1 mL'],
+      facts:{"cls":["Butyrophenone antipsychotic"],"on":[],"dur":[],"se":["Most common: extrapyramidal disorder, hyperkinesia, tremor, hypertonia, dystonia, somnolence","Serious: QT prolongation, torsades de pointes, sudden death, neuroleptic malignant syndrome"],"src":[["Haloperidol","Fresenius Kabi","2026","b1ad2abd-a9d6-44e3-957b-36a73260f4f5"]]},
       orders:[['2.4','Adult','P','Haloperidol 5 mg IM ONLY. In patients >70 years of age, limit medication to half this dose.',21]],
       cautions:[['2.4','Do not administer to patients with a history of seizures or prolonged QT intervals.',21],['2.4','Should be administered by INTRAMUSCULAR injection ONLY.',21]] },
     diltiazem: { name:'Diltiazem', brand:'Cardizem', use:'Atrial fibrillation/flutter, SVT', carried:['Vial, 50 mg/10 mL'],
+      facts:{"cls":["Calcium channel blocker"],"on":["Usually within 3 minutes, maximum heart rate reduction in 2 to 7 minutes (IV bolus)"],"dur":["1 to 3 hours (IV bolus)"],"se":["Most common: hypotension. Also injection site itching or burning (3.9%), flushing (1.7%), junctional rhythm.","Serious: AV block, bradycardia, asystole, congestive heart failure"],"src":[["Diltiazem Hydrochloride","Sagent Pharmaceuticals","2026","9d51c0f6-26b7-4220-83fb-4e736b289e64"]]},
       orders:[
         ['3.2','Adult','P','Heart rate greater than 150 and patient stable but symptomatic: initial bolus 0.25 mg/kg slow IV/IO over two (2) minutes. If inadequate response after 15 minutes, re-bolus 0.35 mg/kg SLOW IV/IO over two (2) minutes.',56],
         ['3.9A','Adult','MC','Initial bolus: 0.25 mg/kg IV/IO over two (2) minutes. If inadequate response after 15 minutes, re-bolus 0.35 mg/kg IV/IO over two (2) minutes.',66]],
@@ -175,9 +195,11 @@ window.MEDS = {
         ['3.2','Do not use IV metoprolol with IV calcium channel blockers.',56],
         ['3.2','Heart rate less than 150 BPM, stable but symptomatic: contact Medical Control for treatment options.',56]] },
     tetracaine: { name:'Tetracaine eye drops', brand:'', use:'Eye pain, before irrigation', carried:['Bottle, 0.5%, 5 mL'],
+      facts:{"cls":["Ester local anesthetic"],"on":["Maximum effect in 10 to 20 seconds"],"dur":["10 to 20 minutes"],"se":["Transient stinging, burning, redness, eye irritation, eye pain","Serious: corneal injury or toxicity with repeated use"],"src":[["Tetracaine Hydrochloride","Bausch & Lomb Americas","2026","f12d5944-0d6c-43ff-89fd-e0b5669e9b4a"]]},
       orders:[['4.3','Adult & pediatric','P','Topical anesthetic: tetracaine 1-2 eye drops as needed, if available.',73]],
       cautions:[['4.3','If tetracaine has been administered, do not apply pressure to eye.',73]] },
     cefepime: { name:'Cefepime', brand:'', use:'Sepsis (medical director option)', carried:['Powder vial, 2 g'],
+      facts:{"cls":["Cephalosporin antibacterial"],"on":[],"dur":["Not listed as a duration. Half-life is about 2 hours."],"se":["Local reactions, rash, diarrhea, nausea, vomiting","Serious: hypersensitivity, neurotoxicity including encephalopathy and seizures"],"src":[["Cefepime","Sagent Pharmaceuticals","2026","de477f37-40f6-4295-ae72-a2ee36a8922e"]]},
       orders:[
         ['6.12','15 years and older','DIR','Once blood cultures are obtained, or with real-time medical control order, administer the AHMD approved antibiotic at the approved prescribed dose by IV infusion by pump only.',108],
         ['6.12','Under 15 years','MC','Consult medical control.',108]],
@@ -186,6 +208,7 @@ window.MEDS = {
         ['6.12','Inclusion: suspected infection source AND temperature ≤ 36C (96.8F) or ≥ 38C (100.4F) AND SBP < 100 mmHg or MAP < 65 AND at least one of: respiratory rate > 22, new onset of altered mental status, lactate ≥ 4.0.',108]],
       note:'The state protocol does not give a dose, diluent or infusion rate. They come from our medical director’s approved order, which still needs to be added here.' },
     glucagon: { name:'Glucagon', brand:'', use:'Hypoglycemia, beta-blocker/calcium channel blocker toxicity', carried:['Kit, 1 mg with 1 mL sterile water'],
+      facts:{"cls":["Antihypoglycemic agent"],"on":["Blood glucose rises within 10 minutes, maximum at about 30 minutes after injection"],"dur":[],"se":["Nausea, vomiting, injection site swelling, decreased blood pressure, headache, dizziness, pallor","Serious: hypersensitivity and allergic reactions"],"src":[["Glucagon","Fresenius Kabi","2020","e4be1c0e-0fe6-45a0-9229-5cde98434b84"]]},
       orders:[
         ['2.3A','Adult','A','Glucose <70 mg/dL with altered mental status: glucagon 1 mg IV/IO/IM/IN if unable to establish IV access. Recheck glucose 15 minutes after. May repeat 1 mg IV/IO/IM/IN if glucose level is <70 mg/dL with continued altered mental status.',18],
         ['2.3P','Pediatric','A','Glucagon 0.1 mg/kg IV/IO/IM/IN up to max of 1 mg. May repeat once if glucose level is <70 mg/dL with continued altered mental status.',19],
@@ -194,19 +217,23 @@ window.MEDS = {
         ['2.14','Pediatric','MC','0.5 or 1 mg IV/IO/IM (per online Medical Control).',38]],
       cautions:[['2.3A','Glucose or glucagon are indicated only for documented hypoglycemia. Obtain a blood glucose reading.',18]] },
     nebsaline: { name:'Sodium chloride for inhalation', brand:'0.9%', use:'Nebulizer diluent', carried:['Unit dose, 0.9%'],
+      facts:{"none":"No FDA drug label was found for this product, so these facts are not listed here."},
       orders:[
         ['5.1P','Pediatric','P','Used as the diluent: nebulized racemic epinephrine 11.25 mg in 2.5 mL normal saline.',86],
         ['2.6P','Pediatric','E','Used as the diluent: albuterol in 3 ml normal saline.',25]], cautions:[] },
     racepinephrine: { name:'Racepinephrine', brand:'Racemic epinephrine', use:'Severe croup', carried:['Unit dose, 2.25%, 0.5 mL'],
+      facts:{"cls":["Bronchodilator"],"on":[],"dur":[],"se":["Rapid heartbeat, tremors, nervousness, difficulty sleeping, increased blood pressure","Serious: seizure, increased risk of heart attack or stroke"],"src":[["S2","Nephron Pharmaceuticals","2026","dd1b35c7-b23b-4b95-8162-df3d263fe32e"]]},
       orders:[['5.1P','Pediatric','P','Nebulized racemic epinephrine 11.25 mg in 2.5 mL normal saline, for suspected severe croup, with stridor at rest and respiratory distress.',86]],
       cautions:[['5.1P','If suspected croup or epiglottitis, maintain an open airway, place child in position of comfort and avoid upper airway stimulation.',86]] },
     saline: { name:'Normal saline 0.9%', brand:'Flushes and 100 mL bag', use:'Flush and diluent', carried:['Flush syringe, 10 mL','Bag, 100 mL'],
+      facts:{"cls":["Source of water and electrolytes"],"on":[],"dur":[],"se":["Fluid overload, edema and hypernatremia, mainly with large volumes or in patients at risk"],"src":[["Sodium Chloride","Nextgen Pharmaceuticals","2026","28f79c75-82d2-4912-81fc-a723b5ccf4c1"]]},
       orders:[
         ['3.9A','Adult','P','Follow all adenosine with a 20 mL normal saline bolus and elevate extremity.',66],
         ['4.5','Under 5 years','P','TXA dilution: mix 1 gram of TXA in 100 ml of normal saline.',75],
         ['2.12','Newborn','P','Flush all medications administered intravenously with 0.5-1.0 ml of 0.9% normal saline.',35]], cautions:[],
       note:'Fluid bolus volumes are in the individual protocols.' },
     bicarb: { name:'Sodium bicarbonate 8.4%', brand:'', use:'Crush syndrome, cardiac arrest, TCA/aspirin overdose', carried:['Syringe, 50 mEq/50 mL'],
+      facts:{"cls":["Systemic alkalinizer"],"on":[],"dur":[],"se":["Metabolic alkalosis (muscular twitchings, irritability, tetany), hypernatremia","Serious: tissue necrosis if it leaks out of the vein"],"src":[["Sodium Bicarbonate","Sun Pharmaceutical Industries","2026","5ae65432-04a1-4b6b-8536-2535064fc782"]]},
       orders:[
         ['4.7','Adult & pediatric','P','For Crush Syndrome patients: 1 mEq per kg IV/IO to a maximum dose of 50 mEq over 5 minutes.',78],
         ['3.4A','Adult','MC','1 mEq/kg IV/IO.',59],['3.5A','Adult','MC','1 mEq/kg IV/IO.',61],
@@ -214,6 +241,7 @@ window.MEDS = {
         ['2.14','Adult & pediatric','MC','0.5-1 mEq/kg IV/IO (e.g. TCA or Aspirin overdose).',38]],
       cautions:[['8.4','Do not administer calcium chloride and calcium gluconate and sodium bicarbonate in the same IV line as a salt may precipitate.',142]] },
     atropine: { name:'Atropine', brand:'', use:'Bradycardia, nerve agent or organophosphate poisoning', carried:['Syringe, 1 mg/10 mL'],
+      facts:{"cls":["Antimuscarinic (anticholinergic)"],"on":["Maximum heart rate effect 7 to 8 minutes after IV administration"],"dur":[],"se":["Dry mouth, blurred vision, photophobia, tachycardia","Also: heat intolerance; constipation and difficulty urinating in elderly patients"],"src":[["Atropine Sulfate","Accord Healthcare","2026","d5e07279-48ca-4f83-9633-299e65a7f821"]]},
       orders:[
         ['3.3A','Adult','P','Symptomatic: 1.0 mg IV/IO every three (3) to five (5) minutes up to total dose 3 mg may be considered while waiting for pacer set-up.',57],
         ['2.9','Adult','P','Nerve agent, if symptoms persist after the administration of 3 DuoDote kits: 2 mg IV/IO; repeat every 5 minutes until secretions clear.',29],
@@ -224,26 +252,30 @@ window.MEDS = {
         ['2.14','Pediatric','MC','0.02 mg/kg IV/IO.',38]], cautions:[],
       note:'Protocol 2.9 has a separate weight table for pediatric nerve agent exposure.' },
     acetaminophen: { name:'Acetaminophen', brand:'Tylenol', use:'Pain', carried:['IV, 1,000 mg/100 mL','Tylenol packet, 500 mg x 2 caplets','Children’s liquid, 160 mg/5 mL'],
+      facts:{"cls":["Non-opioid analgesic and antipyretic"],"on":[],"dur":[],"se":["IV, most common: nausea, vomiting, headache, insomnia (adult); nausea, vomiting, constipation, pruritus (pediatric)","Serious: liver injury, serious skin reactions, allergic reactions"],"src":[["Acetaminophen","Somerset Therapeutics","2026","8481d9f3-d2a5-457f-b92c-99445d063c8f"]]},
       orders:[
         ['2.13','Adult','E','Acetaminophen 650-1000 mg by liquid or oral tablets/capsules.',37],
         ['2.13','Adult','A','Acetaminophen 650-1000 mg IV.',37],
         ['2.13','Pediatric','A','Acetaminophen 15 mg/kg IV or PO to max 1000 mg.',37]],
       cautions:[['2.13','Contraindicated in patients with liver failure.',37]] },
-    ketamine: { name:'Ketamine', brand:'', use:'Pain, behavioral emergencies, sedation', carried:['Vial, 500 mg/5 mL'], controlled:true,
+    ketamine: { name:'Ketamine', brand:'', use:'Pain, behavioral emergencies, sedation', carried:['Vial, 500 mg/5 mL'],
+      facts:{"cls":["General anesthetic; NMDA receptor antagonist"],"on":["At anesthetic doses only. IV: within 30 seconds (2 mg/kg). IM: 3 to 4 minutes (9 to 13 mg/kg)."],"dur":["At anesthetic doses only. IV: 5 to 10 minutes. IM: 12 to 25 minutes."],"se":["Elevated blood pressure and heart rate, nausea, vomiting, nystagmus, diplopia","Serious: emergence reactions (delirium, about 12%), respiratory depression, arrhythmias"],"src":[["Ketamine Hydrochloride","Hospira","2026","bb912318-2e22-4469-b0a2-774803ee1bb8"]]}, controlled:true,
       orders:[
         ['2.13','Adult','P','Pain: 0.15 mg/kg IV/IO SLOWLY, may repeat dose one time in 15 minutes; or 0.3 mg/kg IM/IN, may repeat IM/IN dose one time in 20 minutes.',37],
         ['2.4','Adult','P','4 mg/kg IM ONLY, to a maximum dose of 400 mg IM ONLY, as a single dose. In patients >70 years of age, limit medication to half this dose.',21],
         ['5.4','Intubated','P','1-2 mg/kg slow IV/IO up to 100 mg. May administer half the initial dose in 5-10 minutes up to 2 times with a maximum of 200 mg total.',89],
         ['7.6','Adult','P','0.1-0.5 mg/kg IV/IO slowly OR 1 mg/kg IM, repeat in 5 minutes as needed to max of 2 mg/kg IM.',124]],
       cautions:[['5.4','Goal RASS of -2 and SBP >100 mm Hg. Pain control with fentanyl should precede use of sedatives unless contraindicated.',89]] },
-    fentanyl: { name:'Fentanyl', brand:'Sublimaze', use:'Pain, sedation', carried:['Vial, 100 mcg/2 mL'], controlled:true,
+    fentanyl: { name:'Fentanyl', brand:'Sublimaze', use:'Pain, sedation', carried:['Vial, 100 mcg/2 mL'],
+      facts:{"cls":["Opioid agonist"],"on":["IV: almost immediate; maximum effect may take several minutes. IM: 7 to 8 minutes."],"dur":["IV: 30 to 60 minutes (single dose up to 100 mcg). IM: 1 to 2 hours.","Respiratory depression may last longer than the pain relief."],"se":["Hypotension, hypertension, dizziness, blurred vision, nausea, vomiting, diaphoresis","Serious: respiratory depression, apnea, rigidity, bradycardia"],"src":[["Fentanyl Citrate","Hikma Pharmaceuticals USA","2026","ce5db1c2-feb1-4ad2-847a-d02e865bd47e"]]}, controlled:true,
       orders:[
         ['2.13','Adult','P','1 mcg/kg slow IV/IO/IM/IN (initial dose) to a max of 150 mcg; if needed, may repeat up to two additional doses, 5-minutes apart, not to exceed a total max dose of 450 mcg (including initial dose).',37],
         ['2.13','Pediatric','P','1 mcg/kg to max. 150 mcg slow IV/IO/IM or IN.',37],
         ['5.4','Intubated','P','0.5-1 mcg/kg slow IV/IO up to 100 mcg. May administer half of the initial dose in 5-10 minutes up to 2 more times with a maximum of 200 mcg total. Maintain systolic blood pressure of 100 mm Hg.',89],
         ['7.6','Adult','P','1 mcg/kg IV/IO/IM/IN weight based (kg) to a max of 150 mcg.',124],
         ['3.7','Adult','P','Significant shivering: 50 mcg IV/IO/IM/IN every 5 minutes to total maximum dose of 200 mcg.',64]], cautions:[] },
-    midazolam: { name:'Midazolam', brand:'Versed', use:'Seizures, behavioral emergencies, sedation', carried:['Vial, 5 mg/mL, 1 mL'], controlled:true,
+    midazolam: { name:'Midazolam', brand:'Versed', use:'Seizures, behavioral emergencies, sedation', carried:['Vial, 5 mg/mL, 1 mL'],
+      facts:{"cls":["Benzodiazepine"],"on":["IV: 3 to 5 minutes. IM: 15 minutes in adults (peak 30 to 60 minutes), within 5 minutes in pediatrics (peak 15 to 30 minutes)."],"dur":["Recovery usually within 2 hours, up to 6 hours in some cases"],"se":["Hiccoughs (3.9%), nausea (2.8%), vomiting (2.6%), headache, drowsiness, injection site pain","Serious: decreased respiratory rate or tidal volume (23.3% IV, 10.8% IM), apnea (15.4% IV), blood pressure changes"],"src":[["Midazolam","Sagent Pharmaceuticals","2026","880cac48-5c0f-49a9-8aef-3c9770bf5d84"]]}, controlled:true,
       orders:[
         ['2.15A','Adult','P','Status epilepticus: 5 mg slow IV/IO/IM OR 10 mg IN.',39],
         ['2.4','Adult','P','5 mg IV/IO/IM and/or 10 mg IN. In patients >70 years of age, limit medication to half these doses.',21],
@@ -263,12 +295,14 @@ window.MEDS = {
         ['2.15P','Watch for respiratory depression and support ventilation.',40]],
       note:'Protocol 2.9 has a separate weight table for pediatric nerve agent exposure.' },
     dextrose: { name:'Dextrose 10%', brand:'D10', use:'Hypoglycemia', carried:['Bag, 25 g/250 mL'],
+      facts:{"cls":["Source of water and calories (sugar)"],"on":[],"dur":[],"se":["Hyperglycemia, phlebitis and thrombosis, hyponatremia, electrolyte imbalance, fluid overload","Serious: hypersensitivity reactions; hyperosmolar hyperglycemic state"],"src":[["Dextrose","B. Braun Medical","2026","085614c7-ada4-4e2c-87c0-c9bc2f18365a"]]},
       orders:[
         ['2.3A','Adult','A','Glucose <70 mg/dL with altered mental status: dextrose 12.5 grams IV/IO. Recheck glucose 5 minutes after. May repeat dextrose up to 25 grams IV/IO if glucose level is <70 mg/dL with continued altered mental status.',18],
         ['2.3P','Pediatric','A','Glucose <70 mg/dL: Dextrose 10% 0.5 grams/kg IV/IO.',19],
         ['2.12','Newborn','P','Glucose level < 60 mg/dL: dextrose 10% 0.5 grams/kg IV/IO.',35]],
       cautions:[['2.3A','Dextrose may be administered in any concentration (D10, D25, D50), as long as the correct dose is given.',18]] },
     lidocaine: { name:'Lidocaine', brand:'', use:'VF/VT, IO insertion pain', carried:['Syringe, 100 mg/5 mL','Premix bag, 2 g/500 mL'],
+      facts:{"cls":["Antiarrhythmic; amide local anesthetic"],"on":["Rapid after an IV bolus; no time given"],"dur":["About 15 to 20 minutes (IV bolus)"],"se":["Lightheadedness, dizziness, drowsiness, apprehension, tinnitus, blurred or double vision, vomiting, twitching, tremors","Serious: seizures, unconsciousness, respiratory depression and arrest, bradycardia, hypotension"],"src":[["Lidocaine","Fresenius Kabi","2025","f1b26274-a55e-4321-b96c-ce0df830f205"]]},
       warn:'The syringe is for bolus doses. The premix bag is for infusion.',
       orders:[
         ['3.5A','Adult','MC','1.5 mg/kg IV/IO; subsequent dosage: 0.5 to 0.75 mg/kg IV/IO every 3-5 minutes to a total maximum dose of 3 mg/kg IV/IO.',61],
@@ -277,6 +311,7 @@ window.MEDS = {
         ['1.0','Adult','RPC','IO access in patients able to perceive pain: lidocaine 40 mg over two minutes, followed by a 10 mL fluid bolus over five seconds.',7],
         ['1.0','Pediatric','RPC','IO access: 1 mg/kg of lidocaine to a maximum of 20 mg.',7]], cautions:[] },
     cetirizine: { name:'Cetirizine', brand:'Zyrtec', use:'Allergic reaction, mild distress', carried:['Children’s liquid, 1 mg/mL','Tablet, 10 mg'],
+      facts:{"cls":["Antihistamine"],"on":[],"dur":[],"se":["Drowsiness","Serious: allergic reaction"],"src":[["Children’s Zyrtec","Kenvue Brands","2026","013ce40e-37c9-4b84-b530-ed895f60ce0e"]]},
       orders:[
         ['2.2A','12 years and older','E','Mild distress: if available, cetirizine 10 mg PO/ODT.',16],
         ['2.2P','5-11 years','E','Mild distress: 5 mg one dose, PO/ODT.',17],
@@ -285,14 +320,17 @@ window.MEDS = {
       cautions:[],
       note:'The pediatric protocol prints both “2-5 years, 2.5 mg” and “5-11 years, 5 mg”, so age 5 falls in both lines. Confirm with medical control.' },
     ibuprofen: { name:'Ibuprofen', brand:'', use:'Pain', carried:['Tablet, 200 mg','Children’s liquid, 100 mg/5 mL'],
+      facts:{"cls":["Nonsteroidal anti-inflammatory drug (NSAID)"],"on":[],"dur":[],"se":["Stomach upset","Serious: stomach bleeding, severe allergic reaction, increased risk of heart attack, heart failure and stroke"],"src":[["Medique Iprin","Unifirst First Aid","2026","0607edb0-1b3a-2ccd-e054-00144ff8d46c"]]},
       orders:[
         ['2.13','Adult','E','Ibuprofen 600 mg by liquid or oral tablets/capsules.',37],
         ['2.13','Pediatric','P','Ibuprofen 10 mg/kg PO to max 600 mg.',37]],
       cautions:[['2.13','Contraindicated in head injury, chest pain, abdominal pain, or in any patient with potential for bleeding, ulcer, or renal dysfunction; likely to need surgery. Contraindicated in pregnancy.',37]] },
     d5w: { name:'Dextrose 5% in water', brand:'D5W', use:'Diluent for norepinephrine', carried:['Bag, 250 mL'],
+      facts:{"cls":["Source of water and calories (sugar)"],"on":[],"dur":[],"se":["Hyperglycemia, phlebitis and thrombosis, hyponatremia, electrolyte imbalance, fluid overload","Serious: hypersensitivity reactions; hyperosmolar hyperglycemic state"],"src":[["Dextrose","B. Braun Medical","2026","085614c7-ada4-4e2c-87c0-c9bc2f18365a"]]},
       orders:[], cautions:[['6.13','Do NOT use lactated ringers or D5W to prime blood tubing.',110]],
       note:'The state medication list (AR 5-400) lists D5W 250 mL as the diluent packaged with norepinephrine. The protocols give no D5W dose. Use the pump library for the concentration.' },
     calcium: { name:'Calcium chloride 10%', brand:'', use:'Hyperkalemia, calcium channel blocker toxicity, magnesium antidote', carried:['Syringe, 1 g/10 mL'],
+      facts:{"cls":["Calcium salt; raises serum ionized calcium"],"on":[],"dur":[],"se":["Calcium taste, sense of “heat wave,” sense of oppression, local burning, tingling with rapid injection","Serious: hypotension, bradycardia, arrhythmias and syncope with rapid administration; tissue necrosis; arrhythmias with digoxin"],"src":[["Calcium Chloride","Glenmark Pharmaceuticals","2026","28c8a6c6-ffe4-40ed-816c-bd9e23464e4e"]]},
       orders:[
         ['2.19','Adult','P','Hyperkalemia with ECG findings: 1 gram IV over at least 5 minutes. May repeat X1 after 5 minutes.',49],
         ['3.4A','Adult','P','Asystole/PEA, suspected hyperkalemia: 20 mg/kg IV/IO administer slowly over 5 minutes to a total maximum dose of 1 gram.',59],
@@ -301,12 +339,14 @@ window.MEDS = {
         ['2.10','Adult','MC','Antidote for magnesium sulfate: 20 mg/kg IV/IO administer slowly over 5 minutes to a maximum dose of 1 gram.',32]],
       cautions:[['8.4','Do not administer calcium chloride and calcium gluconate and sodium bicarbonate in the same IV line as a salt may precipitate.',142]] },
     naloxone: { name:'Naloxone', brand:'Narcan', use:'Suspected opioid overdose with inadequate respirations', carried:['Syringe, 2 mg/2 mL (MAD atomizers in box)'],
+      facts:{"cls":["Opioid antagonist"],"on":["IV: generally within 2 minutes. IM: slightly less rapid."],"dur":["No time given; depends on dose and route, and IM lasts longer than IV. It may be shorter than the opioid, so effects can return."],"se":["From abrupt reversal: nausea, vomiting, sweating, tremulousness, tachycardia, increased blood pressure, agitation","Serious: seizures, ventricular tachycardia and fibrillation, pulmonary edema, cardiac arrest"],"src":[["Naloxone Hydrochloride","Somerset Therapeutics","2026","b59ee3cc-9604-4abc-81be-897e2f42aa67"]]},
       orders:[
         ['2.14','Adult','A','0.4 mg-8 mg IV/IO/IM/IN. May be repeated as indicated.',38],
         ['2.14','Pediatric','A','0.1 mg/kg IV/IO/IM/IN. May be repeated as indicated.',38],
         ['2.14','Adult & pediatric','E','0.4 mg-8 mg via Nasal Atomizer (IN) or auto-injector (IM). If no response after 2-3 minutes, give a second dose. Dosage may not exceed a total maximum of 16 mg IM/IN.',38]],
       cautions:[['2.14','Only administer in suspected overdose patients with inadequate respirations and respiratory rate. Patients with inadequate respiratory rates may need to be ventilated until their respiratory rate increases.',38]] },
     glucose: { name:'Oral glucose', brand:'Insta-Glucose', use:'Hypoglycemia, able to swallow', carried:['Tube'],
+      facts:{"none":"No FDA drug label was found for this product, so these facts are not listed here."},
       orders:[
         ['2.3A','Adult','E','Glucose less than 70 mg/dL and the patient is conscious and can speak and swallow: one dose is one tube. A second dose may be necessary after 10 minutes if patient remains symptomatic.',18],
         ['2.3P','Under 20 kg','E','Oral glucose ½ tube PO. A second dose may be necessary after 10 minutes if patient remains symptomatic.',19],

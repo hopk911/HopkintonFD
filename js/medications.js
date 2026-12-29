@@ -8,7 +8,7 @@
   const link = (href, text) => { const a = el('a', '', text); a.href = href; a.target = '_blank'; a.rel = 'noopener'; return a; };
 
   const source = $('mb-source');
-  source.append('Doses come from the ', link(pdf, 'Massachusetts Statewide Treatment Protocols ' + version), ', effective ' + effective + '. The protocols and medical control always come first. Interfacility transfer and USAR orders are not included.');
+  source.append('Doses come from the ', link(pdf, 'Massachusetts Statewide Treatment Protocols ' + version), ', effective ' + effective + '. Drug class, onset, duration and side effects come from FDA drug labels. The protocols and medical control always come first. Interfacility transfer and USAR orders are not included.');
 
   /* All medications, A to Z */
   const list = Object.entries(drugs).sort((a, b) => a[1].name.localeCompare(b[1].name));
@@ -16,7 +16,7 @@
     const card = el('a', 'mb-card');
     card.href = '#drug-' + id;
     card.append(el('b', '', d.name), el('small', '', d.brand), el('small', '', d.use));
-    card.dataset.find = [d.name, d.brand, d.use, d.carried.join(' ')].join(' ').toLowerCase();
+    card.dataset.find = [d.name, d.brand, d.use, d.carried.join(' '), (d.facts.cls || []).join(' ')].join(' ').toLowerCase();
     $('mb-grid').append(card);
   });
 
@@ -50,6 +50,24 @@
     const names = number.split(', ').map(n => n + ' ' + protocols[n]).join('; ');
     return link(pdf + '#page=' + page, 'Protocol ' + names + ' (PDF page ' + page + ')');
   }
+  function facts(f, body) {
+    body.append(el('h3', '', 'Drug facts'));
+    const box = el('div', 'med-facts');
+    body.append(box);
+    if (f.none) { box.append(el('p', '', f.none)); return; }
+    const table = el('dl');
+    [['Class', f.cls], ['Onset', f.on], ['Duration', f.dur], ['Side effects', f.se]].forEach(([name, lines]) => {
+      const dd = el('dd', lines.length ? '' : 'none');
+      (lines.length ? lines : ['Not listed on the FDA label']).forEach(line => dd.append(el('p', '', line)));
+      table.append(el('dt', '', name), dd);
+    });
+    const from = el('p', 'med-from', f.src.length > 1 ? 'Sources: ' : 'Source: ');
+    f.src.forEach(([name, maker, year, set], i) => {
+      if (i) from.append('; ');
+      from.append(link('https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=' + set, 'FDA label, ' + name + ' (' + maker + ', ' + year + ')'));
+    });
+    box.append(table, from);
+  }
   function fill(id, form) {
     const d = drugs[id], body = $('med-body');
     $('med-title').textContent = d.name + (d.brand ? ' (' + d.brand + ')' : '');
@@ -60,6 +78,7 @@
     const forms = el('ul', 'med-forms');
     d.carried.forEach((c, i) => forms.append(el('li', d.carried.length > 1 && i === form ? 'on' : '', c)));
     body.append(forms);
+    facts(d.facts, body);
     const group = (title, rows) => {
       if (!rows.length) return;
       body.append(el('h3', '', title));
@@ -82,12 +101,7 @@
       });
     } else body.append(el('h3', '', 'Cautions and contraindications'), el('p', '', 'None listed for this drug in the protocols. Check the FDA label.'));
     if (d.note) { const n = el('div', 'med-note'); n.append(el('b', '', 'Note: '), d.note); body.append(n); }
-    body.append(el('h3', '', 'More'), el('p', '', 'The protocols do not cover drug class, onset, duration or side effects. Those are on the FDA label.'));
-    const more = el('div', 'med-links');
-    more.append(link('https://dailymed.nlm.nih.gov/dailymed/search.cfm?labeltype=human&query=' + encodeURIComponent(LABEL[id] || d.name), 'FDA labels on DailyMed ›'));
-    body.append(more);
   }
-  const LABEL = { nebsaline: 'sodium chloride inhalation', saline: 'sodium chloride 0.9% injection', bicarb: 'sodium bicarbonate injection', tetracaine: 'tetracaine ophthalmic', dextrose: 'dextrose 10% injection', d5w: 'dextrose 5% injection', calcium: 'calcium chloride injection', glucose: 'insta-glucose' };
 
   function sync() {
     const m = location.hash.match(/^#drug-([a-z0-9]+)(?:-(\d))?$/);

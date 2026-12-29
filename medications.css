@@ -40,11 +40,18 @@
 .med-order.MC{border-left-color:#1d4f91}.med-order.DIR{border-left-color:#8a5a00}.med-order.RPC{border-left-color:#555b66}
 .med-caution{border-left-color:var(--red)}
 .med-note{border-left-color:#d99a00;background:#fff8e6}
+.med-facts{background:#fff;border:1px solid var(--line);border-left:6px solid var(--ink);border-radius:10px;padding:10px 12px}
+.med-facts dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:0}
+.med-facts dt{font-weight:700}
+.med-facts dd{margin:0;min-width:0;overflow-wrap:anywhere;line-height:1.4}
+.med-facts p{margin:0}.med-facts dd p+p{margin-top:5px}
+.med-facts .none{color:#555b66}
+.med-facts .med-from{margin-top:10px;font-size:.88rem;color:#555b66}
+.med-facts a{color:#4a505b}
 .med-tags{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:.85rem;font-weight:700}
 .med-tags .lv{color:#1f6f43}.MC .lv{color:#1d4f91}.DIR .lv{color:#8a5a00}.RPC .lv{color:#555b66}
 .med-text{margin:4px 0;font-size:1.02rem;line-height:1.45}
-.med-order a,.med-caution a,.med-links a{color:#4a505b;font-size:.88rem}
-.med-links a{display:inline-block;padding:10px 0;color:var(--red);font-weight:700;font-size:.95rem}
+.med-order a,.med-caution a{color:#4a505b;font-size:.88rem}
 body:has(.med[open]){overflow:hidden}
 @media (max-width:700px){
 .mb-map svg{width:680px}
