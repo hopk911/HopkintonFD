@@ -25,6 +25,11 @@
 .cl-pics .p-nozzle-hold{object-position:0 60%}
 .cl-n3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .cl-n3 .cl-draw{grid-column:1/-1;max-width:760px;width:100%;margin:0 auto}
+.cl-sub{margin:0;padding-left:1.4em;display:grid;gap:6px;font-size:1.05rem}
+.cl-sub li::marker{font-weight:700;color:var(--red)}
+.cl-path{display:block;width:100%;max-width:640px;height:auto;margin:0 auto 12px;background:#e9eef3;border-radius:10px}
+.cl-h{stroke:#e2bf00}.cl-b{fill:#f2c500}
+.show-b .cl-h{stroke:#2f58a8}.show-b .cl-b{fill:#3f8fe0}
 .cl-final{grid-template-columns:minmax(0,440px) 1fr}
 .cl-mark{position:relative}
 .cl-mark img{border-radius:10px}
