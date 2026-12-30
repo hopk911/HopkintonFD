@@ -1,23 +1,117 @@
-<!DOCTYPE html>
-
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Home Safety Visit — Hopkinton Fire Department</title>
-<link href="styles.css" rel="stylesheet"/><link href="grid.css" rel="stylesheet"/><link href="mobile.css" rel="stylesheet"/>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="mobile.css">
+<link rel="stylesheet" href="standpipe.css">
+<link rel="stylesheet" href="iv-pump.css">
+<link rel="stylesheet" href="smoke-alarm.css">
+<link rel="stylesheet" href="home-safety.css">
 </head>
 <body>
 <div id="header-placeholder" data-src="/HopkintonFD/partials/header.html"></div>
-<main class="container">
+<main class="container sp ip sa hs">
 <h1 class="section-title">Home Safety Visit</h1>
-<p>Information about the Home Safety Visit program goes here...</p>
-</main>
-<footer class="site-footer">
-<div class="container">
-<p><strong>© Hopkinton Fire Department</strong></p>
+<div class="sa-actions">
+<a class="sa-main" href="#checklist"><b>Start the checklist</b>Tap items as you go</a>
+<a href="pdf/home-safety-checklist.pdf" target="_blank" rel="noopener"><b>Paper checklist</b>Open the PDF to print</a>
+<a href="tel:+15084972323,4"><b>Fire Prevention</b>(508) 497-2323 x4</a>
 </div>
-</footer>
+<nav class="sp-jump hs-jump" aria-label="Jump to section"><a href="#s1">Exterior</a><a href="#s2">Smoke alarms</a><a href="#s3">CO alarms</a><a href="#s4">Electrical</a><a href="#s5">Kitchen</a><a href="#s6">Heating</a><a href="#s7">Stairs and falls</a><a href="#s8">Smoking and candles</a><a href="#s9">Extinguishers</a><a href="#s10">Escape plan</a></nav>
+<form id="checklist" autocomplete="off">
+<div class="hs-sec hs-top"><label>Date of inspection<input type="date" id="hs-date"></label><label>Address<input type="text" id="hs-address"></label></div>
+<section class="hs-sec" id="s1"><h2>Exterior <span class="hs-count" aria-live="polite"></span></h2>
+<label><input type="checkbox"><span>Ensure home address numbers are minimum 4” tall and visible from the street</span></label>
+<label><input type="checkbox"><span>For homes not visible from the street ensure address posted at driveway opening</span></label>
+<label><input type="checkbox"><span>No trash, brush or tree trimmings accumulated on the property</span></label>
+<label><input type="checkbox"><span>Trim or remove excess vegetation on or around the home</span></label>
+<p class="hs-more"><a href="address-signs.html">Address signs: $20 reflective markers ›</a></p>
+</section>
+<section class="hs-sec" id="s2"><h2>Smoke alarms <span class="hs-count" aria-live="polite"></span></h2>
+<label><input type="checkbox"><span>Smoke alarms are on every level of the home</span></label>
+<label><input type="checkbox"><span>Smoke alarms are located outside each sleeping area</span></label>
+<label><input type="checkbox"><span>Smoke alarms are located inside every bedroom (best protection)</span></label>
+<label><input type="checkbox"><span>Smoke alarms are interconnected, so when one sounds they all sound (best protection)</span></label>
+<label><input type="checkbox"><span>Smoke alarms are less than 10 years old</span></label>
+<label><input type="checkbox"><span>Smoke alarms tested and cleaned monthly</span></label>
+<p class="hs-more"><a href="smoke-co-installation.html">Free smoke alarm program ›</a></p>
+</section>
+<section class="hs-sec" id="s3"><h2>Carbon monoxide alarms <span class="hs-count" aria-live="polite"></span></h2>
+<label><input type="checkbox"><span>Carbon monoxide alarm on every level of the home</span></label>
+<label><input type="checkbox"><span>Carbon monoxide alarm within 10 feet of every bedroom door</span></label>
+<label><input type="checkbox"><span>Carbon monoxide alarms have not reached their end of life (Typically 7-10 years)</span></label>
+<label><input type="checkbox"><span>Carbon monoxide alarms tested monthly</span></label>
+</section>
+<section class="hs-sec" id="s4"><h2>Electrical <span class="hs-count" aria-live="polite"></span></h2>
+<label><input type="checkbox"><span>All receptacle and switch faceplates are installed and in good condition</span></label>
+<label><input type="checkbox"><span>Flexible cords and cables are not used as fixed wiring, and are not run through holes in walls, ceilings or floors, or through doorways or windows</span></label>
+<label><input type="checkbox"><span>Electrical outlets are not overloaded; additional outlets should be installed by a qualified electrician</span></label>
+<label><input type="checkbox"><span>Purchase and use extension cords with the surge protector safety feature</span></label>
+<label><input type="checkbox"><span>Inspect electrical cords for damage; electrical cords should never be frayed, cracked, pinned to the wall or placed under rugs</span></label>
+<label><input type="checkbox"><span>Kitchen and bathrooms have GFCI outlets on countertop surfaces within 6 feet of running water outlets and they are working properly.</span></label>
+<label><input type="checkbox"><span>If there are young children in the home, the home has tamper-resistant outlets</span></label>
+</section>
+<section class="hs-sec" id="s5"><h2>Kitchen and cooking safety <span class="hs-count" aria-live="polite"></span></h2>
+<label><input type="checkbox"><span>Things that can burn are removed from the stovetop or oven</span></label>
+<label><input type="checkbox"><span>Small appliances are unplugged when not in use</span></label>
+<label><input type="checkbox"><span>Adult stays in the kitchen when stovetop is in use</span></label>
+<label><input type="checkbox"><span>Cuff sleeves and turn pot handles inward when cooking to prevent burn injuries</span></label>
+<label><input type="checkbox"><span>Slide a lid to extinguish a cooking fire</span></label>
+<label><input type="checkbox"><span>BBQ grill is stored and only used a minimum of 10 feet away from the home</span></label>
+</section>
+<section class="hs-sec" id="s6"><h2>Heating equipment and fireplace <span class="hs-count" aria-live="polite"></span></h2>
+<label><input type="checkbox"><span>Fireplace has proper screen and hearth</span></label>
+<label><input type="checkbox"><span>Things that can burn are at least 3 feet from space heaters and fireplaces</span></label>
+<label><input type="checkbox"><span>Ensure space heaters are equipped with an automatic shut-off function</span></label>
+<label><input type="checkbox"><span>Do not use propane heaters inside the home or use the oven to heat the home</span></label>
+<label><input type="checkbox"><span>Keep clutter and other combustibles at least 3 feet away from the water heater and furnace</span></label>
+<label><input type="checkbox"><span>Hot water heater set no higher than 120 degrees</span></label>
+<label><input type="checkbox"><span>Remove lint from clothes dryer after each cycle and clean exhaust duct (flexible tube) annually</span></label>
+<label><input type="checkbox"><span>Chimney inspected and cleaned annually</span></label>
+<label><input type="checkbox"><span>Heating appliance inspected and cleaned annually</span></label>
+</section>
+<section class="hs-sec" id="s7"><h2>Stair safety and fall prevention <span class="hs-count" aria-live="polite"></span></h2>
+<p class="hs-note">Trips and falls on stairs are a leading cause of home injuries.</p>
+<label><input type="checkbox"><span>Stair is provided with a handrail(s)</span></label>
+<label><input type="checkbox"><span>Stair can be illuminated for night time use</span></label>
+<label><input type="checkbox"><span>Do your throw rugs have rubber, non-skid backing</span></label>
+<label><input type="checkbox"><span>Do you keep walking areas and stairways clear of tripping hazards, such as papers, books, electrical cords, and shoes?</span></label>
+<label><input type="checkbox"><span>Are there non-slip mats in and outside bathtubs and showers?</span></label>
+<label><input type="checkbox"><span>Do you have grab bars in tubs, showers, and near all toilets?</span></label>
+<label><input type="checkbox"><span>Is your carpeting in good condition?</span></label>
+<p class="hs-more"><a href="sand-for-seniors.html">Sand &amp; Socks for Seniors ›</a></p>
+</section>
+<section class="hs-sec" id="s8"><h2>Smoking and candle safety <span class="hs-count" aria-live="polite"></span></h2>
+<label><input type="checkbox"><span>Never leave burning cigarettes or candles unattended</span></label>
+<label><input type="checkbox"><span>Never smoke in bed</span></label>
+<label><input type="checkbox"><span>Cigarettes disposed of properly</span></label>
+<label><input type="checkbox"><span>Place candles in sturdy holders at least 12 inches away from combustibles (curtains, clothing, etc.)</span></label>
+<label><input type="checkbox"><span>Avoid using candles in the bedroom and other areas where occupants may fall asleep</span></label>
+<label><input type="checkbox"><span>Store matches and lighters out of the reach of children</span></label>
+</section>
+<section class="hs-sec" id="s9"><h2>Fire extinguishers <span class="hs-count" aria-live="polite"></span></h2>
+<label><input type="checkbox"><span>Install multipurpose (ABC) extinguishers so they are visible and accessible (near kitchen and garage)</span></label>
+<label><input type="checkbox"><span>Review operation of a fire extinguisher by using P.A.S.S. method: Pull the pin, Aim at the base of fire, Squeeze, and Sweep the extinguisher side-to-side</span></label>
+<label><input type="checkbox"><span>Inspect extinguishers annually: pin should be secure, pressure gauge reads green, and rotate extinguisher annually to loosen powder</span></label>
+</section>
+<section class="hs-sec" id="s10"><h2>Home escape plan <span class="hs-count" aria-live="polite"></span></h2>
+<label><input type="checkbox"><span>Know two exits out of every room</span></label>
+<label><input type="checkbox"><span>Identify a safe meeting place outside your home and once out stay out</span></label>
+<label><input type="checkbox"><span>Dial 9-1-1 from a neighbor's phone or cell phone to report the fire</span></label>
+<label><input type="checkbox"><span>Everyone living in the house practices the escape plan 2 times a year</span></label>
+</section>
+<section class="hs-sec"><h2><label for="hs-comments">Comments</label></h2><textarea id="hs-comments" rows="5"></textarea></section>
+<p class="ip-warn hs-screen"><b>Nothing is saved on this site.</b> Email, print or save the checklist before you close the page, then tap Clear.</p>
+<div class="hs-buttons hs-screen"><button type="button" class="sa-btn" id="hs-email">Email checklist</button><button type="button" id="hs-print">Print or save as PDF</button><button type="button" id="hs-clear">Clear</button></div>
+<p class="hs-screen hs-status" id="hs-status" role="status"></p>
+</form>
+<p class="sp-credit">From the HFD Home Safety Checklist. Its references are the NFPA Home Fire Safety Survey, the NFPA Remembering When Home Safety Checklist, the FEMA Fire Safety Checklist for Homeowners and Renters, and the Santa Clara County Fire Department Home Fire Safety Inspection Checklist.</p>
+</main>
+<footer class="site-footer"><p><strong>© Hopkinton Fire Department</strong></p></footer>
 <script src="js/include-header.js"></script>
+<script src="js/home-safety.js"></script>
 </body>
 </html>
