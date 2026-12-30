@@ -483,7 +483,6 @@ a:focus-visible, button:focus-visible { outline:3px solid #f2b705; outline-offse
 .site-header .nav__brand { font-size:1.35rem; border:0; padding:0; }
 .site-header .nav__links { gap:2px; }
 .site-header .nav__links > li > a { font-size:.92rem; font-weight:600; border-radius:4px; }
-.site-header .nav__links > li > a[aria-current="page"] { background:var(--red); }
 .nav__toggle { display:none; flex-direction:column; justify-content:center; gap:6px; width:44px; height:44px; padding:8px; border:0; background:none; color:#fff; cursor:pointer; }
 .nav__toggle-bar { display:block; height:2px; width:100%; background:currentColor; }
 @media (max-width:900px) {
