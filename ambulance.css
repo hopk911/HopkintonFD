@@ -1,0 +1,14 @@
+/* Ambulance equipment pages: bin headings inside the item tables */
+.amb-tables { grid-column:2; min-width:0; }
+.comp-layout:not(:has(.comp-photo)) .amb-tables { grid-column:1 / -1; }
+.amb-tables .info-table { width:100%; margin-bottom:24px; }
+.info-table .bin-row th { text-align:left; font-size:.95rem; font-weight:800; padding:10px; background:#eef0f3; border-left:4px solid var(--red); overflow-wrap:anywhere; }
+.amb-tables .info-table tr td { background:#fff; }
+.amb-tables .img-col { width:140px; }
+.comp-photo figcaption + img { margin-top:16px; }
+#modalImage { background:#fff; border-radius:8px; }
+@media (max-width:768px) {
+  .amb-tables { grid-column:1 / -1; margin-top:12px; }
+  .amb-tables .img-col { width:96px; }
+  .info-table .bin-row th { font-size:.86rem; padding:8px; }
+}
