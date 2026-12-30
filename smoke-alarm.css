@@ -1,4 +1,4 @@
-/* CRR program pages: smoke alarms and sand for seniors (also uses standpipe.css and iv-pump.css) */
+/* CRR program pages: smoke alarms, sand and socks, address signs (also uses standpipe.css and iv-pump.css) */
 .sa-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .sa .sa-actions a{background:#fff;border:1px solid var(--line);border-top:5px solid var(--ink);border-radius:12px;padding:14px;color:#555b66;font-size:.9rem;text-decoration:none}
 .sa .sa-actions a:hover{border-color:var(--red)}
@@ -7,6 +7,7 @@
 .sa-main b{color:#fff}
 .sa-who{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .sa-who li{background:#fff;border:1px solid var(--line);border-left:6px solid var(--red);border-radius:10px;padding:14px;font-weight:700}
+.sa-who.sa-four{grid-template-columns:repeat(4,1fr)}
 .sa-phone{font-size:1.3rem;font-weight:800;white-space:nowrap}
 .sa-opt{color:#555b66;font-size:.85rem}
 .sa-gap{margin-top:16px}
@@ -16,4 +17,5 @@
 @media (max-width:700px){
 .sa-actions,.sa-who,.sa-flyer{grid-template-columns:minmax(0,1fr)}
 .sa-actions{gap:8px}
+.sa-who.sa-four{grid-template-columns:1fr 1fr}
 }
