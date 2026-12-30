@@ -266,6 +266,27 @@
   }
 
   let unsaved = false;
+
+  // window.print() does nothing in some iPhone views (home screen icon, links opened inside other apps), so
+  // iPhones and iPads get the PDF in the share menu, which has Print and Save to Files.
+  const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  let link;
+  function showLink(file, text) {
+    if (link) URL.revokeObjectURL(link.href);
+    link = document.createElement('a');
+    link.href = URL.createObjectURL(file);
+    link.target = '_blank';
+    link.textContent = 'Open the PDF';
+    status.replaceChildren(text + ' ', link);
+  }
+  async function shareMenu(file) {
+    const share = { files: [file] };
+    if (!(navigator.canShare && navigator.canShare(share))) { showLink(file, 'Your PDF is ready.'); return; }
+    status.textContent = 'In the menu, choose Print or Save to Files.';
+    try { await navigator.share(share); unsaved = false; } catch (e) {
+      showLink(file, e.name === 'AbortError' ? 'Menu closed.' : 'The menu could not open.');
+    }
+  }
   form.addEventListener('submit', e => e.preventDefault());
   form.addEventListener('input', e => {
     unsaved = true;
@@ -277,7 +298,9 @@
   document.getElementById('fl-print').addEventListener('click', () => {
     const ops = ready();
     if (!ops) return;
+    if (ios) { const file = pdf(); if (file) shareMenu(file); return; }
     draw(ops);
+    if (matchMedia('(pointer: coarse)').matches) { const file = pdf(); if (file) showLink(file, 'If the print screen does not open, use this:'); }
     unsaved = false;
     window.print();
   });
@@ -304,6 +327,7 @@
   document.getElementById('fl-save').addEventListener('click', () => {
     const file = pdf();
     if (!file) return;
+    if (ios) { shareMenu(file); return; }
     download(file);
     status.textContent = 'Saved in your downloads as ' + file.name + '.';
   });
