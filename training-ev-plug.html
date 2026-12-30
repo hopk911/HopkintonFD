@@ -6,14 +6,142 @@
 <title>EV Plug — Hopkinton Fire Department</title>
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="mobile.css">
+<link rel="stylesheet" href="standpipe.css">
+<link rel="stylesheet" href="iv-pump.css">
+<link rel="stylesheet" href="ev-plug.css">
 </head>
 <body>
 <div id="header-placeholder" data-src="/HopkintonFD/partials/header.html"></div>
-<main class="container">
+<main class="container sp ip ev">
 <h1 class="section-title">EV Plug</h1>
-<p>Fire training · EV Emergency Plug</p>
-<!-- Add training material below this line -->
-<p>Training material coming soon.</p>
+<nav class="sp-jump" aria-label="Jump to section"><a href="#use">1. Use it</a><a href="#lights">2. Read the light</a><a href="#limits">3. Limits</a><a href="#care">4. Checks and care</a></nav>
+<a class="sp-sog" href="https://drive.google.com/file/d/1WG9YVSa-8res9vRT_V06hHHF1oXegF2k/view?usp=drive_link" target="_blank" rel="noopener"><span>SOG 320</span> Electric Vehicle Plug ›</a>
+<p class="ip-source ev-gap"><b>The scene steps come from SOG 320,</b> the department procedure. Details on handling the plug come from the <a href="pdf/emergency-plug.pdf" target="_blank" rel="noopener">Emergency Plug manual</a> that SOG 320 refers to. The plug is carried on Engine 1 and Engine 2, compartment D5, shelf 1.</p>
+
+<div class="ip-split ev-split">
+<figure class="ev-photo"><img src="images/training/ev-plug.jpg" alt="Yellow Emergency Plug with six numbered parts, listed beside the picture" width="362" height="361"><span style="left:29%;top:7%">1</span><span style="left:71%;top:21%">2</span><span style="left:49%;top:35%">3</span><span style="left:43%;top:46%">4</span><span style="left:83%;top:83%">5</span><span style="left:9%;top:23%">6</span></figure>
+<div><h2>What it does</h2>
+<p>It makes the vehicle think it is charging. When it connects, most vehicles shift to Park or Neutral and <b>cannot drive away</b>. Windows, seats and lights still work.</p>
+<ol class="ip-parts"><li><b>Power button</b></li><li><b>Light</b></li><li><b>Battery cover</b></li><li><b>Battery cover lock</b></li><li><b>Type 1 end</b> For J1772 and CCS1 ports.</li><li><b>Type 2 end</b> For Type 2 and CCS2 ports.</li></ol></div>
+</div>
+<p class="ip-warn ev-stop ev-gap"><b>It does not shut off the high voltage.</b> It only keeps the vehicle from driving under its own power. The vehicle can still roll.</p>
+
+<h2 id="use">1. Use it</h2>
+<p class="ip-warn ev-stop"><b>Vehicle heavily involved in fire? Do not use the plug.</b></p>
+<h3>On scene <span class="ip-ref">SOG 320</span></h3>
+<ol class="ip-steps">
+<li><b>Find out if it is an EV.</b> The first arriving incident commander checks this at any crash or car fire.</li>
+<li><b>Approach from the side.</b> Stay away from the front and rear whenever you can. With a hose line at a fire, approach at a 45-degree angle, clear of the bumpers. <span class="ip-ref">SOG 315</span></li>
+<li><b>Stabilize the drive wheels</b> while you wait for the plug. Standard chocking may not be enough for an EV.</li>
+<li><b>Get into the passenger compartment.</b> Make sure it is in Park, set the parking brake, and turn off the ignition.</li>
+<li><b>Get the plug from Engine 1 or 2 and turn it on.</b> It tests itself. A green light means it is ready.</li>
+<li><b>Connect it to the charging port.</b></li>
+<li><b>Look for steady blue.</b> The vehicle is immobilized. Keep checking the light for the whole incident. For any other light, go to <a href="#lights">Read the light</a>.</li>
+</ol>
+<h3>Plugging in <span class="ip-ref">Plug manual</span></h3>
+<div class="ip-cards">
+<section class="ip-stop"><h3>Do not plug in if</h3><ul class="ip-list"><li>The vehicle is still moving.</li><li>The charging port is visibly damaged.</li><li>The plug is damaged, or it fails its self-test.</li><li>The vehicle was converted to electric.</li></ul></section>
+<section><h3>Pick the right end</h3><ul class="ip-list"><li><b>J1772 or CCS1 port:</b> Type 1 end</li><li><b>Tesla port:</b> Tesla adapter</li><li><b>Type 2 or CCS2 port:</b> Type 2 end</li></ul></section>
+</div>
+<ul class="ip-list">
+<li><b>Self-test:</b> the light runs through red, green, blue and yellow, then flashes green.</li>
+<li><b>Charge port door:</b> if it is unlocked, press on it to open it.</li>
+<li><b>Push the plug in firmly.</b> The light flashes yellow, then turns solid blue within 5 seconds.</li>
+<li><b>Once it is blue, block the wheels</b> so the vehicle cannot roll.</li>
+<li><b>A charging error on the dash</b> does not affect the plug.</li>
+<li><b>On a hybrid,</b> the engine can still start, but the vehicle cannot drive away.</li>
+</ul>
+<h3>Charge port door locked</h3>
+<p>Push the prybar from the case in behind the door, then lever it:</p>
+<div class="ip-cards"><section><h3>Tesla</h3><p>Lever <b>upward</b>.</p></section><section><h3>All others</h3><p>Lever <b>toward the front</b> of the vehicle.</p></section></div>
+<h3>Take it out</h3>
+<ol class="ip-steps">
+<li><b>Leave it in</b> until the incident commander says the scene is safe and the tow company takes control of the vehicle. <span class="ip-ref">SOG 320</span></li>
+<li><b>Secure the vehicle first.</b> Once the plug is out, the vehicle can be driven again.</li>
+<li><b>Pull the plug out.</b> The light flashes red.</li>
+<li><b>Hold the power button until the light flashes orange,</b> then let go. If you skip this, it stays on until the batteries die.</li>
+<li><b>Return it to its case.</b></li>
+</ol>
+
+<h3 id="battery">If the vehicle’s battery is involved <span class="ip-ref">SOG 315 and 324</span></h3>
+<p class="ip-warn ev-stop"><b>White smoke or vapor from the battery is toxic and highly flammable.</b> Wear full PPE and SCBA, on air.</p>
+<ul class="ip-list">
+<li><b>Call for help:</b> the incident commander starts a general recall and assigns a safety officer.</li>
+<li><b>Keep a charged hose line in place</b> any time you work around a damaged battery. It can reignite without warning.</li>
+<li><b>Before towing after a fire:</b> wait at least <b>45 minutes</b> with no heat event, visible reaction, smoke or off-gassing.</li>
+</ul>
+<p>The full fire, fire blanket and towing steps are in <a href="#docs">SOG 315</a>.</p>
+
+<h2 id="lights">2. Read the light</h2>
+<p>SOG 320 lists solid blue, flashing green, flashing yellow, flashing red and flashing orange. The other lights, and what to do for each one, come from the plug manual.</p>
+<h3>Plugged into the vehicle</h3>
+<div class="ev-lights">
+<section class="ok"><i class="ev-led blue"></i><h4>Solid blue</h4><p><b>Connected. It cannot drive away.</b></p><p>Block the wheels so it cannot roll.</p></section>
+<section class="stop"><i class="ev-led green blink"></i><h4>Flashing green</h4><p><b>No contact. The plug is not stopping the vehicle.</b></p><p>Leave it in. Look inside to confirm the vehicle is off and not in Drive or Reverse.</p></section>
+<section class="stop"><i class="ev-led yellow blink"></i><h4>Flashing yellow</h4><p><b>Partial contact. Do not count on it.</b></p><p>Look inside to confirm the vehicle is not in Drive or Reverse.</p></section>
+<section class="stop"><i class="ev-led red blink"></i><h4>Flashing red</h4><p><b>Contact was lost.</b></p><p>Check that it is fully seated. To reset: unplug, turn off, wait 5 seconds, turn on, plug in.</p></section>
+<section class="low"><i class="ev-led swap-b"></i><h4>Blue and red, taking turns</h4><p><b>Connected. The plug’s own batteries are low.</b></p><p>Replace them after use.</p></section>
+<section class="low"><i class="ev-led swap-y"></i><h4>Yellow and red, taking turns</h4><p><b>Partial contact, and the plug’s batteries are low.</b></p><p>Look inside to confirm the vehicle is not in Drive or Reverse.</p></section>
+</div>
+<div class="ev-lights ev-one"><section class="stop"><i class="ev-led blue hot"></i><h4>Newer plugs only: blue stays on while red flashes</h4><p><b>Connected, but the vehicle reports a hot battery.</b></p><p>Our manual does not list this light. The maker added it on the H3 model. If you see it, block the wheels and prepare for thermal runaway. See <a href="#battery">battery involved</a>.</p><p><b>Don’t mix it up</b> with blue and red taking turns, which means the plug’s own batteries are low.</p></section></div>
+<h3>Not plugged in</h3>
+<div class="ev-lights">
+<section class="ok"><i class="ev-led green blink"></i><h4>Green</h4><p><b>Self-test passed. Ready to use.</b> The manual’s light chart shows it flashing. SOG 320 calls it constant green.</p></section>
+<section class="low"><i class="ev-led orange blink"></i><h4>Brief flashing orange</h4><p><b>Turning off.</b> Ready to go back in its case.</p></section>
+<section class="low"><i class="ev-led swap-g"></i><h4>Green and red, taking turns</h4><p><b>Self-test passed, but batteries are low.</b> Replace them and test again.</p></section>
+<section class="stop"><i class="ev-led red"></i><h4>Solid red</h4><p><b>Self-test failed.</b> Do not use the plug.</p></section>
+<section class="stop"><i class="ev-led"></i><h4>No light</h4><p><b>Off, dead batteries or damaged.</b> If new batteries don’t fix it, do not use the plug.</p></section>
+</div>
+
+<h2 id="limits">3. Limits</h2>
+<div class="ev-table"><table>
+<thead><tr><th>Vehicle</th><th>What to know</th></tr></thead>
+<tbody>
+<tr><th scope="row">GMC Hummer EV SUV and Chevrolet Blazer EV</th><td><b>The plug does not disable them.</b> <a href="https://www.emergency-plug.com/media/p2pnbm3k/safety-advisory-emergency-plug-2-23-2024.pdf" target="_blank" rel="noopener">Maker’s advisory, February 2024</a></td></tr>
+<tr><th scope="row">Other General Motors</th><td>The plug may take <b>one minute</b> to work. <span class="ip-ref">Newer manual</span></td></tr>
+<tr><th scope="row">Volvo V60, 2017 and older</th><td><b>Do not use the plug.</b> <span class="ip-ref">Newer manual</span></td></tr>
+<tr><th scope="row">Converted to electric</th><td><b>Do not use the plug.</b></td></tr>
+</tbody></table></div>
+<ul class="ip-list ev-gap">
+<li><b>It may not set the parking brake or shift to Park.</b> Some vehicles go to Neutral, so they can roll.</li>
+<li><b>Don’t rely on chocks alone.</b> SOG 320 says standard chocking may not be enough for an EV. The <a href="https://www.mass.gov/doc/electric-vehicle-fires/download" target="_blank" rel="noopener">state’s EV slides</a> say the same.</li>
+<li><b>Don’t count on it to warn you of a hot battery.</b> Our manual lists no light for that.</li>
+</ul>
+
+<h2 id="care">4. Checks and care</h2>
+<div class="ip-cards">
+<section><h3>Every month</h3><ol class="ev-ol"><li>Look for damage.</li><li>Press the power button and wait for <b>flashing green</b>.</li><li>Hold the button until it flashes <b>orange</b> to turn it off.</li></ol></section>
+<section><h3>After every use</h3><ol class="ev-ol"><li>Wipe the body with a soft, damp cloth, then dry it.</li><li>Wipe the plug ends with a dry cloth. Blow out any sand or dirt.</li><li>Put it back in its case.</li></ol></section>
+<section><h3>Change the batteries</h3><ol class="ev-ol"><li>Push in the cover lock and slide the cover off.</li><li>Put in <b>three new AA batteries</b>. Match + and −.</li><li><b>No lithium and no rechargeable batteries.</b></li><li>Put the cover back on and run the self-test.</li><li>Restock the three spares in the case.</li></ol></section>
+<section><h3>What should be in the case</h3><ul class="ip-list"><li>Emergency Plug</li><li>Tesla adapter</li><li>Two prybars</li><li>Three spare AA batteries</li><li>User manual</li></ul></section>
+</div>
+<p>The batteries last about 8 hours with the plug on. It is splash-proof, not waterproof. The maker recommends service once a year.</p>
+
+<h2 id="video">Video</h2>
+<div class="sp-video ev-video"><iframe src="https://www.youtube-nocookie.com/embed/n3Cz2WVQavA" title="Emergency Plug video from the maker" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<p class="sp-watch"><a href="https://www.youtube.com/watch?v=n3Cz2WVQavA" target="_blank" rel="noopener">Watch the maker’s video on YouTube ›</a></p>
+
+<h2 id="docs">Documents</h2>
+<h3>Hopkinton SOGs</h3>
+<div class="ip-docs">
+<a class="sp-sog" href="https://drive.google.com/file/d/1WG9YVSa-8res9vRT_V06hHHF1oXegF2k/view?usp=drive_link" target="_blank" rel="noopener"><span>SOG 320</span> Electric Vehicle Plug ›</a>
+<a class="sp-sog" href="https://drive.google.com/file/d/11v8XnsVxwCMvjyO--szYrzoXQzk8PCWO/view?usp=drive_link" target="_blank" rel="noopener"><span>SOG 315</span> Electric Motor Vehicle Fires ›</a>
+<a class="sp-sog" href="https://drive.google.com/file/d/1E7cLCae1dtlqE6lHrR2cKRqQSZrdSF_e/view?usp=drive_link" target="_blank" rel="noopener"><span>SOG 324</span> Lithium-ion Batteries ›</a>
+</div>
+<h3>From the maker</h3>
+<ul class="ev-docs">
+<li><a href="pdf/emergency-plug.pdf" target="_blank" rel="noopener">User manual, v1.0, 2025 ›</a><span>The one SOG 320 refers to. This page follows it.</span></li>
+<li><a href="https://www.emergency-plug.com/media/vsgbkqod/emergencyplug-manual-en-261029.pdf" target="_blank" rel="noopener">Newer user manual, v2.0 ›</a><span>It calls for lithium batteries. Ours says not to use them.</span></li>
+<li><a href="https://www.emergency-plug.com/media/vjfgwcae/colour-indicator-260317.pdf" target="_blank" rel="noopener">Light color guide ›</a></li>
+<li><a href="https://www.emergency-plug.com/media/35nfsaa1/emergencyplug-brochure-260908.pdf" target="_blank" rel="noopener">Brochure ›</a></li>
+</ul>
+<h3>Outside references</h3>
+<p><b>Not Hopkinton procedure.</b> For comparison only.</p>
+<ul class="ev-docs">
+<li><a href="https://www.mass.gov/doc/electric-vehicle-fires/download" target="_blank" rel="noopener">Mass.gov: Electric Vehicles slides, 2023 ›</a><span>Includes the emergency plug.</span></li>
+<li><a href="https://srfecc.ca.gov/files/fb4fb5ccb/Electric+Vehicle+Response.pdf" target="_blank" rel="noopener">Sacramento, CA: Electric Vehicle Response SOG ›</a><span>Does not cover the plug.</span></li>
+<li><a href="https://www.phoenix.gov/content/dam/phoenix/firesite/documents/074742.pdf" target="_blank" rel="noopener">Phoenix, AZ: Car Fires SOP, with an electric and hybrid section ›</a><span>Does not cover the plug.</span></li>
+</ul>
 </main>
 <footer class="site-footer"><p><strong>© Hopkinton Fire Department</strong></p></footer>
 <script src="js/include-header.js"></script>
