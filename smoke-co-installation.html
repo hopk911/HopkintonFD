@@ -1,23 +1,45 @@
-<!DOCTYPE html>
-
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Smoke / CO Installation — Hopkinton Fire Department</title>
-<link href="styles.css" rel="stylesheet"/><link href="grid.css" rel="stylesheet"/><link href="mobile.css" rel="stylesheet"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smoke / CO Alarm Installation — Hopkinton Fire Department</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="mobile.css">
+<link rel="stylesheet" href="standpipe.css">
+<link rel="stylesheet" href="iv-pump.css">
+<link rel="stylesheet" href="smoke-alarm.css">
 </head>
 <body>
 <div id="header-placeholder" data-src="/HopkintonFD/partials/header.html"></div>
-<main class="container">
-<h1 class="section-title">Smoke / CO Installation</h1>
-<p>Information about the Smoke / CO Installation program goes here...</p>
-</main>
-<footer class="site-footer">
-<div class="container">
-<p><strong>© Hopkinton Fire Department</strong></p>
+<main class="container sp ip sa">
+<h1 class="section-title">Smoke / CO Alarm Installation</h1>
+<div class="sa-actions">
+<a class="sa-main" href="https://docs.google.com/forms/d/e/1FAIpQLSf_UUyvgOU6ZQZPNNi7QWvFZSIohXYqOcmMyKGopM-yT6Sa2A/viewform" target="_blank" rel="noopener"><b>Request form</b>For a new installation request</a>
+<a href="https://docs.google.com/spreadsheets/d/1VWyhBeuwU6FvjDIFLBOnwFPAfPOaNuN-LYK4de4omuc/edit" target="_blank" rel="noopener"><b>Installation log</b>Department Google sign-in needed</a>
+<a href="#flyer"><b>Flyer</b>View, print or share</a>
 </div>
-</footer>
+
+<h2>Who it is for</h2>
+<p>The department offers free smoke alarms to Hopkinton residents who are:</p>
+<ul class="sa-who"><li>Over the age of 65</li><li>Disabled</li><li>In need of assistance</li></ul>
+
+<h2>How a resident asks for one</h2>
+<div class="ip-cards">
+<section class="ip-stop"><h3>By phone</h3><p><a class="sa-phone" href="tel:+15084972323,4">(508) 497-2323 x4</a></p></section>
+<section class="ip-stop"><h3>Online</h3><p>Fill out the <a href="https://docs.google.com/forms/d/e/1FAIpQLSf_UUyvgOU6ZQZPNNi7QWvFZSIohXYqOcmMyKGopM-yT6Sa2A/viewform" target="_blank" rel="noopener">request form</a>, or scan the code on the <a href="#flyer">flyer</a>.</p></section>
+</div>
+<h3>What the form asks</h3>
+<ul class="ip-list"><li>First and last name</li><li>Address</li><li>Telephone number</li><li>How many smoke alarms are in the home <span class="sa-opt">optional</span></li><li>When the alarms were last replaced, if known <span class="sa-opt">optional</span></li></ul>
+<p class="ip-source sa-gap"><b>What to tell the resident:</b> a member of the department will contact them within 1 to 2 weeks to confirm their information. Fire Prevention sets up a free home safety visit.</p>
+
+<h2 id="flyer">Flyer</h2>
+<div class="sa-flyer">
+<a href="images/crr/smoke-alarm-flyer.png" target="_blank" rel="noopener"><img src="images/crr/smoke-alarm-flyer.jpg" alt="Smoke Alarms Save Lives flyer: free smoke alarms for residents who are over 65, disabled or in need of assistance. Call (508) 497-2323 x4 or scan the code." width="800" height="1200"></a>
+<div><p><b>If a fire starts in your home, you may have just two minutes to escape.</b></p><p>The code on the flyer opens the request form.</p><p><a class="sa-btn" href="images/crr/smoke-alarm-flyer.png" target="_blank" rel="noopener">Open full size to print</a></p></div>
+</div>
+</main>
+<footer class="site-footer"><p><strong>© Hopkinton Fire Department</strong></p></footer>
 <script src="js/include-header.js"></script>
 </body>
 </html>
