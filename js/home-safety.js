@@ -31,7 +31,6 @@
   form.addEventListener('submit', e => e.preventDefault());
   // Show every line of the comments on paper
   window.addEventListener('beforeprint', () => { comments.style.height = 'auto'; comments.style.height = comments.scrollHeight + 4 + 'px'; });
-  document.getElementById('hs-print').addEventListener('click', () => window.print());
 
   // Builds the completed checklist as a PDF, laid out like the printed page
   function buildPdf() {
@@ -118,6 +117,40 @@
   }
   const status = document.getElementById('hs-status');
 
+  // window.print() does nothing in some iPhone views (home screen icon, links opened inside other apps), so
+  // iPhones and iPads get the PDF in the share menu, which has Print and Save to Files.
+  const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  let link;
+  function showLink(file, text) {
+    if (link) URL.revokeObjectURL(link.href);
+    link = document.createElement('a');
+    link.href = URL.createObjectURL(file);
+    link.target = '_blank';
+    link.textContent = 'Open the PDF';
+    status.replaceChildren(text + ' ', link);
+  }
+  async function shareMenu(file) {
+    const share = { files: [file] };
+    if (!(navigator.canShare && navigator.canShare(share))) { showLink(file, 'Your PDF is ready.'); return; }
+    status.textContent = 'In the menu, choose Print or Save to Files.';
+    try { await navigator.share(share); } catch (e) {
+      showLink(file, e.name === 'AbortError' ? 'Menu closed.' : 'The menu could not open.');
+    }
+  }
+
+  document.getElementById('hs-print').addEventListener('click', () => {
+    if (!ios && !matchMedia('(pointer: coarse)').matches) { window.print(); return; }
+    let file;
+    try { file = makeFile(); } catch (e) { console.error(e); window.print(); return; }
+    if (ios) { shareMenu(file); return; }
+    showLink(file, 'If the print screen does not open, use this:');
+    window.print();
+  });
+  function makeFile() {
+    const name = ['home-safety-visit', fields[1].value.trim(), fields[0].value].filter(Boolean).join('-').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 80) + '.pdf';
+    return new File([buildPdf()], name, { type: 'application/pdf' });
+  }
+
   // Computers: a web page cannot attach a file to an email, so save it and open a message to attach it to
   function downloadAndMail(file, subject) {
     const a = document.createElement('a');
@@ -134,10 +167,9 @@
   document.getElementById('hs-email').addEventListener('click', async () => {
     const address = fields[1].value.trim();
     const subject = ['Home safety visit', address, usDate()].filter(Boolean).join(', ');
-    const name = ['home-safety-visit', address, fields[0].value].filter(Boolean).join('-').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 80) + '.pdf';
     let file;
     try {
-      file = new File([buildPdf()], name, { type: 'application/pdf' });
+      file = makeFile();
     } catch (e) {
       console.error(e);
       status.textContent = 'The PDF could not be made. Use Print or save as PDF, then attach that file to an email.';
