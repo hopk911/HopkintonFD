@@ -9,7 +9,8 @@
 .hs-sec h2+label,.hs-note+label{border-top:0}
 .hs input[type=checkbox]{flex:none;width:24px;height:24px;margin:0;accent-color:var(--red)}
 .hs-more{margin:6px 0 0;font-weight:700}
-.hs-more a{display:inline-block;padding:8px 0}
+.hs-more a{display:inline-block;padding:8px 6px 8px 0}
+.hs-more span{display:inline-block;color:#555b66;font-size:.82rem;font-weight:400}
 .hs-top{display:grid;grid-template-columns:200px 1fr;gap:14px}
 .hs-top>label{display:block;border:0;padding:0;font-weight:700;cursor:auto}
 .hs input[type=date],.hs input[type=text],.hs textarea{display:block;box-sizing:border-box;width:100%;min-width:0;min-height:44px;margin-top:6px;padding:8px 10px;border:1px solid #8a909a;border-radius:8px;background:#fff;color:var(--ink);font:400 16px system-ui,sans-serif;-webkit-appearance:none;appearance:none}

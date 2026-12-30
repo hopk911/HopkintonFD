@@ -1,0 +1,6 @@
+/* Community CPR and Car Seat Safety pages (also uses standpipe.css, iv-pump.css and smoke-alarm.css) */
+.sa .sa-months{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.sa .cr-ages{grid-template-columns:repeat(4,1fr)}
+.cr-ages section{border-top-color:var(--red)}
+.cr-gap{margin-top:16px}
+@media (max-width:700px){.sa .cr-ages{grid-template-columns:minmax(0,1fr)}}
