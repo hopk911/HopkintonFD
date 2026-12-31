@@ -4,7 +4,10 @@
   const REPO = 'https://api.github.com/repos/hopk911/HopkintonFD';
   const RAW = 'https://raw.githubusercontent.com/hopk911/HopkintonFD/main/';
   const PAGES = [
-    { name: 'Ambulance 1 Equipment', file: 'ambulance1-equipment.html', photos: 'images/ambulance1' }
+    { name: 'Ambulance 1', file: 'ambulance1-equipment.html', photos: 'images/ambulance1' },
+    { name: 'Engine 1', file: 'engine1-equipment.html', photos: 'images/engine1', twin: 'Engine 2' },
+    { name: 'Engine 2', file: 'engine2-equipment.html', photos: 'images/engine2', twin: 'Engine 1' },
+    { name: 'Ladder 1', file: 'ladder1-equipment.html', photos: 'images/ladder1' }
   ];
   const LABELS = ['Min Quantity', 'Quantity'];
   const EMPTY = '<p>Supplies for this cabinet will be added soon.</p>\n';
@@ -13,72 +16,139 @@
   /* ---------- Reading and writing the page's HTML ---------- */
   const text = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const attr = s => text(s).replace(/"/g, '&quot;');
+  const copy = x => JSON.parse(JSON.stringify(x));
   const tidy = s => s.replace(/\s+/g, ' ').trim();
 
-  function itemHtml(it) {
+  // Two layouts: 'amb' pages wrap their tables and can hold kits, the truck pages are plainer
+  function itemHtml(it, amb) {
     const name = tidy(it.name);
     const qty = it.label && tidy(it.qty) ? it.label + ': ' + tidy(it.qty) : '';
-    return '<tr><td>' + text(name) + (qty ? ' <br/>' + text(qty) : '') + '</td><td class="img-cell"><img alt="' +
-      attr(name + (qty ? ' — ' + qty : '')) + '" loading="lazy" src="' + attr(it.src) + '"/></td></tr>\n';
+    const shown = text(name) + (qty ? ' <br/>' + text(qty) : '');
+    const link = tidy(it.link || '');
+    return '<tr><td>' + (link ? '<a href="' + attr(link) + '" rel="noopener" target="_blank">' + shown + '</a>' : shown) +
+      '</td><td class="img-cell"><img alt="' + attr(name + (qty ? ' — ' + qty : '')) + '"' + (amb ? ' loading="lazy"' : '') + ' src="' + attr(it.src) + '"/></td></tr>\n';
   }
-  function tableHtml(t) {
-    return '<table class="info-table">\n' +
+  function photoHtml(p) {
+    return '<figure class="comp-photo">\n<img alt="' + attr(p.alt) + '" src="' + attr(p.src) + '"/>\n' +
+      (p.note === null || !tidy(p.note) ? '' : '<figcaption>' + text(tidy(p.note)) + '</figcaption>\n') + '</figure>\n';
+  }
+  function tableHtml(t, amb) {
+    return (t.photo ? photoHtml(t.photo) : '') + '<table class="info-table">\n' +
       (tidy(t.caption) ? '<caption class="subheading">' + text(tidy(t.caption)) + '</caption>\n' : '') +
-      '<colgroup><col/><col class="img-col"/></colgroup>\n' +
+      (amb ? '<colgroup><col/><col class="img-col"/></colgroup>\n' : '') +
       t.groups.map(g => '<tbody>\n' +
         (g.heading === null ? '' : '<tr class="bin-row"><th colspan="2" scope="rowgroup">' + text(tidy(g.heading)) + '</th></tr>\n') +
-        g.items.map(itemHtml).join('') + '</tbody>\n').join('') +
+        g.items.map(it => itemHtml(it, amb)).join('') + '</tbody>\n').join('') +
       '</table>\n';
   }
   function cabinetHtml(c) {
+    const tables = c.tables.map(t => tableHtml(t, c.amb)).join('');
     return '<section class="comp-section" hidden="" id="' + attr(c.id) + '">\n<div class="comp-layout">\n<div class="comp-content">\n' +
-      '<h2 class="section-title">' + text(tidy(c.title)) + '</h2><figure class="comp-photo">\n<img alt="' + attr(c.alt) + '" src="' + attr(c.src) + '"/>\n</figure>\n' +
-      '<div class="amb-tables">\n' + (c.tables.map(tableHtml).join('') || EMPTY) + '</div>\n</div>\n</div>\n</section>';
+      '<h2 class="section-title">' + text(tidy(c.title)) + '</h2>' + photoHtml(c.photo) +
+      (c.amb ? '<div class="amb-tables">\n' + (tables || EMPTY) + '</div>\n' : tables) + '</div>\n</div>\n</section>';
   }
 
   let nextId = 1;
+  // The readers stop at anything they do not know, so a cabinet with something unusual in it is locked, not damaged.
+  function need(ok) { if (!ok) throw new Error('unknown layout'); }
+  function parts(node, attrs) {
+    need(Array.from(node.attributes).every(a => attrs.includes(a.name)));
+    return Array.from(node.childNodes).filter(n => n.nodeType !== 8 && !(n.nodeType === 3 && !n.data.trim()));
+  }
+  const onlyText = (node, attrs) => { need(parts(node, attrs).every(n => n.nodeType === 3)); return tidy(node.textContent); };
+  const only = (list, tag) => { need(list.length === 1 && list[0].localName === tag); return list[0]; };
+
   function readItem(tr) {
-    const cell = tr.cells[0];
-    const img = tr.querySelector('img');
-    const br = cell.querySelector('br');
-    const line = br ? cell.lastChild.textContent : '';
-    const label = LABELS.find(l => line.startsWith(l + ': ')) || '';
-    return { id: nextId++, name: br ? cell.firstChild.textContent.trimEnd() : cell.textContent, label, qty: label ? line.slice(label.length + 2) : '', src: img.getAttribute('src') };
+    const cells = parts(tr, []);
+    need(cells.length === 2 && cells.every(c => c.localName === 'td'));
+    const img = only(parts(cells[1], ['class']), 'img');
+    parts(img, ['alt', 'loading', 'src', 'class']);
+    let bits = parts(cells[0], []);
+    let link = '';
+    if (bits.length === 1 && bits[0].localName === 'a') {
+      link = bits[0].getAttribute('href');
+      bits = parts(bits[0], ['href', 'rel', 'target']);
+    }
+    const br = bits.findIndex(n => n.localName === 'br');
+    need(bits.every((n, i) => i === br || n.nodeType === 3));
+    const join = list => tidy(list.map(n => n.data).join(''));
+    const item = { id: nextId++, name: join(br < 0 ? bits : bits.slice(0, br)), label: '', qty: '', src: img.getAttribute('src'), link };
+    if (br >= 0) {
+      const line = join(bits.slice(br + 1));
+      item.label = LABELS.find(l => line.startsWith(l + ': ')) || '';
+      need(item.label);
+      item.qty = line.slice(item.label.length + 2);
+      if (!item.name) { // written as "Quantity: 2 Tripod Light"
+        const m = item.qty.match(/^(\d+) (.+)$/);
+        need(m);
+        item.qty = m[1];
+        item.name = m[2];
+      }
+    }
+    need(item.name && item.src);
+    return item;
+  }
+  function readPhoto(fig) {
+    const kids = parts(fig, ['class']);
+    const note = kids.length === 2 ? kids.pop() : null;
+    need(!note || note.localName === 'figcaption');
+    const img = only(kids, 'img');
+    parts(img, ['alt', 'src']);
+    return { id: nextId++, src: img.getAttribute('src'), alt: img.getAttribute('alt'), note: note ? onlyText(note, []) : null };
+  }
+  function readTable(t, photo) {
+    const out = { id: nextId++, caption: '', photo, groups: [] };
+    parts(t, ['class']).forEach(k => {
+      if (k.localName === 'caption') out.caption = onlyText(k, ['class']);
+      else if (k.localName === 'tbody') {
+        const g = { id: nextId++, heading: null, items: [] };
+        parts(k, []).forEach((r, i) => {
+          if (!i && r.className === 'bin-row') g.heading = onlyText(only(parts(r, ['class']), 'th'), ['colspan', 'scope']);
+          else g.items.push(readItem(r));
+        });
+        out.groups.push(g);
+      } else need(k.localName === 'colgroup');
+    });
+    need(out.groups.length);
+    return out;
   }
   function readCabinet(html) {
     const sec = new DOMParser().parseFromString(html, 'text/html').querySelector('.comp-section');
-    const photo = sec.querySelector('.comp-photo img');
-    return {
-      id: sec.id,
-      title: sec.querySelector('h2').textContent,
-      src: photo.getAttribute('src'),
-      alt: photo.getAttribute('alt'),
-      tables: Array.from(sec.querySelectorAll('table'), t => ({
-        id: nextId++,
-        caption: t.caption ? t.caption.textContent : '',
-        groups: Array.from(t.tBodies, b => {
-          const head = b.querySelector('.bin-row th');
-          return { id: nextId++, heading: head ? head.textContent : null, items: Array.from(b.rows).filter(r => !r.classList.contains('bin-row')).map(readItem) };
-        })
-      }))
-    };
+    const box = only(parts(only(parts(sec, ['class', 'hidden', 'id']), 'div'), ['class']), 'div');
+    const [title, photo, ...rest] = parts(box, ['class']);
+    need(title.localName === 'h2' && photo.localName === 'figure');
+    const amb = rest.length === 1 && rest[0].className === 'amb-tables';
+    const c = { id: sec.id, amb, title: onlyText(title, ['class']), photo: readPhoto(photo), tables: [] };
+    let list = amb ? parts(rest[0], ['class']) : rest;
+    if (amb && list.length === 1 && list[0].localName === 'p') { need(list[0].outerHTML === EMPTY.trim()); list = []; }
+    let waiting = null;
+    list.forEach(n => {
+      if (n.localName === 'figure') { need(!waiting); waiting = readPhoto(n); return; }
+      need(n.localName === 'table');
+      c.tables.push(readTable(n, waiting));
+      waiting = null;
+    });
+    need(!waiting);
+    return c;
   }
-  // A cabinet is editable only if writing it back gives exactly what was read, so nothing can be lost.
+  const words = html => tidy(new DOMParser().parseFromString(html.replace(/</g, ' <'), 'text/html').body.textContent).split(' ').sort().join(' ');
   function readPage(html) {
     const doc = new DOMParser().parseFromString(html, 'text/html');
     const found = html.match(/<section class="comp-section"[\s\S]*?<\/section>/g) || [];
     if (!found.length) throw new Error('No cabinets were found on this page.');
     return found.map(original => {
-      let c;
-      try { c = readCabinet(original); } catch (e) { c = null; }
-      if (!c || cabinetHtml(c) !== original) {
+      let c = null;
+      try { c = readCabinet(original); } catch (e) { /* locked below */ }
+      // Last check: writing the cabinet back must keep every word and photo
+      const photos = h => (h.match(/ src="[^"]*"/g) || []).join();
+      if (!c || words(cabinetHtml(c)) !== words(original) || photos(cabinetHtml(c)) !== photos(original)) {
         const id = (original.match(/ id="([^"]*)"/) || [])[1];
         c = { id, title: id, tables: [], locked: true };
       }
       const link = doc.querySelector('.compartment-nav [data-target="' + CSS.escape(c.id) + '"]');
       const tab = link && link.closest('.comp-dropdown');
-      c.button = link ? link.textContent : c.id;
-      c.tab = tab ? tab.querySelector('.comp-btn').textContent.replace('▾', '').trim() : 'Cabinets';
+      c.button = link ? tidy(link.textContent) : c.id;
+      c.tab = tab ? tidy(tab.querySelector('.comp-btn').textContent.replace('▾', '')) : 'Other';
       return c;
     });
   }
@@ -87,13 +157,15 @@
     let i = 0;
     let out = base.replace(/<section class="comp-section"[\s\S]*?<\/section>/g, original => {
       const c = now[i++];
-      return c.locked ? original : cabinetHtml(c);
+      return c.locked || cabinetHtml(c) === cabinetHtml(before[i - 1]) ? original : cabinetHtml(c);
     });
     now.forEach((c, n) => {
       if (tidy(c.button) === before[n].button) return;
       const start = 'data-target="' + c.id + '" href="#">';
-      const old = start + text(before[n].button) + '</a>';
-      if (!out.includes(old)) throw new Error('The button for ' + c.title + ' could not be renamed.');
+      const at = out.indexOf(start);
+      const end = out.indexOf('</a>', at);
+      if (at < 0 || end < 0) throw new Error('The button for ' + c.title + ' could not be renamed.');
+      const old = out.slice(at, end + 4);
       out = out.replace(old, () => start + text(tidy(c.button)) + '</a>');
     });
     return out;
@@ -131,6 +203,40 @@
     return { sha: f.sha, html: new TextDecoder().decode(bytes) };
   }
 
+  /* ---------- Engine 1 and Engine 2 carry the same gear ---------- */
+  const both = () => !!page.twin && $('both').checked;
+  // Text and layout only. Photos may differ, because color-coded gear does.
+  const shape = c => JSON.stringify(c, (k, v) => (['id', 'src', 'alt'].includes(k) ? undefined : v));
+  const holders = c => [c.photo, ...c.tables.flatMap(t => [...(t.photo ? [t.photo] : []), ...t.groups.flatMap(g => g.items)])];
+  function twinPage(twin, html) {
+    const theirs = readPage(html);
+    const other = src => src.split(page.photos.replace('images/', '') + '/').join(twin.photos.replace('images/', '') + '/');
+    const known = new Map();
+    const same = base.cabinets.map((c, i) => {
+      const t = theirs[i];
+      if (!t || t.id !== c.id || t.locked || c.locked || shape(t) !== shape(c)) return false;
+      const h = holders(t);
+      holders(c).forEach((x, n) => known.set(x.id, { mine: x.src, theirs: h[n].src }));
+      return true;
+    });
+    const after = copy(theirs);
+    const added = []; // photos the other engine needs: [our path, their path]
+    cabinets.forEach((c, i) => {
+      if (c.locked || (cabinetHtml(c) === cabinetHtml(base.cabinets[i]) && c.button === base.cabinets[i].button)) return;
+      if (!same[i]) throw new Error(tidy(c.button) + ' is not the same on ' + twin.name + ', so nothing was saved. Untick “Also change ' + twin.name + '” to save ' + page.name + ' only.');
+      const mine = copy(c);
+      holders(mine).forEach(x => {
+        const k = known.get(x.id);
+        if (k && k.mine === x.src) { x.src = k.theirs; return; }
+        const to = other(x.src);
+        if (to !== x.src) added.push([x.src, to]);
+        x.src = to;
+      });
+      after[i] = mine;
+    });
+    return { html: writePage(html, theirs, after), added };
+  }
+
   /* ---------- Editor state ---------- */
   let page = PAGES[0];
   let base = null;      // { sha, html, cabinets } as last read from or saved to GitHub
@@ -141,7 +247,6 @@
   let typing = null;    // the field being typed in, so one field is one undo step
   let liveTimer = 0;
   const uploads = new Map(); // photo path -> { data, url }
-  const copy = x => JSON.parse(JSON.stringify(x));
   const cabinet = () => cabinets.find(c => c.id === current);
   const dirty = () => !!base && writePage(base.html, base.cabinets, cabinets) !== base.html;
 
@@ -154,7 +259,7 @@
     $('state').textContent = label || (busy ? 'Working…' : changed ? 'Changes not saved yet' : 'No unsaved changes');
     $('save').disabled = busy || !changed;
     $('undo').disabled = busy || !undo.length;
-    ['page', 'cabinet', 'history', 'signout'].forEach(id => { $(id).disabled = busy; });
+    ['page', 'cabinet', 'history', 'signout', 'both'].forEach(id => { $(id).disabled = busy; });
     $('work').inert = busy;
   }
   function remember() { undo.push(JSON.stringify(cabinets)); if (undo.length > 100) undo.shift(); }
@@ -194,10 +299,10 @@
     img.src = uploads.has(src) ? uploads.get(src).url : src;
     return img;
   }
-  function photoButton(target, isCabinet) {
+  function photoButton(target, name) {
     const b = el('button', { type: 'button', className: 'ad-photo' }, picture(target.src), 'Change photo');
-    b.setAttribute('aria-label', 'Change photo of ' + (target.name || target.title || 'new item'));
-    b.onclick = () => openPhotos(target, isCabinet);
+    b.setAttribute('aria-label', 'Change photo of ' + (name || target.name || 'new item'));
+    b.onclick = () => openPhotos(target, name);
     return b;
   }
   const swap = (list, i, j) => { [list[i], list[j]] = [list[j], list[i]]; };
@@ -223,7 +328,7 @@
       change(() => {
         group.items.splice(i, 1);
         if (to.group) to.group.items.push(it);
-        else to.cabinet.tables.push({ id: nextId++, caption: '', groups: [{ id: nextId++, heading: null, items: [it] }] });
+        else to.cabinet.tables.push({ id: nextId++, caption: '', photo: null, groups: [{ id: nextId++, heading: null, items: [it] }] });
       });
       say('Moved ' + (it.name || 'item') + ' to ' + to.label + '.', true);
     };
@@ -236,6 +341,7 @@
       field('Item', it, 'name', 'ad-name'),
       el('div', { className: 'ad-label' + (it.label ? '' : ' wide') }, el('label', {}, 'Quantity shown as', label)));
     if (it.label) row.append(field('Amount', it, 'qty', 'ad-qty'));
+    if (it.link) row.append(field('Opens this link when tapped (clear it to remove the link)', it, 'link', 'ad-link'));
     row.append(el('div', { className: 'ad-tools' },
       button('↑', 'Move up', () => change(() => swap(group.items, i, i - 1), it.id), i === 0, 'ad-square'),
       button('↓', 'Move down', () => change(() => swap(group.items, i, i + 1), it.id), i === group.items.length - 1, 'ad-square'),
@@ -255,7 +361,7 @@
     }
     g.items.forEach((it, i) => box.append(drawItem(it, i, g)));
     box.append(el('div', { className: 'ad-row' }, button('+ Add item', '', () => {
-      const it = { id: nextId++, name: '', label: '', qty: '', src: page.photos + '/noimage.jpg' };
+      const it = { id: nextId++, name: '', label: '', qty: '', src: page.photos + '/noimage.jpg', link: '' };
       change(() => g.items.push(it), it.id);
       const input = document.querySelector('[data-id="' + it.id + '"] .ad-name input');
       if (input) input.focus();
@@ -277,22 +383,25 @@
       refreshBar();
       return;
     }
-    work.append(el('div', { className: 'ad-card ad-cab' }, photoButton(c, true),
-      el('div', { className: 'ad-cab-fields' }, field('Heading', c, 'title'), field('Button name', c, 'button'))));
+    work.append(el('div', { className: 'ad-card ad-cab' }, photoButton(c.photo, tidy(c.title)),
+      el('div', { className: 'ad-cab-fields' }, field('Heading', c, 'title'), field('Button name', c, 'button'),
+        ...(c.photo.note === null ? [] : [field('Words under the photo', c.photo, 'note')]))));
     c.tables.forEach((t, i) => {
       const count = t.groups.reduce((n, g) => n + g.items.length, 0);
       const card = el('div', { className: 'ad-card' },
         el('div', { className: 'ad-shelf-head' }, field('Shelf or section name', t, 'caption', '', 'No name'),
           button('↑', 'Move shelf up', () => change(() => swap(c.tables, i, i - 1)), i === 0, 'ad-square'),
           button('↓', 'Move shelf down', () => change(() => swap(c.tables, i, i + 1)), i === c.tables.length - 1, 'ad-square')),
+        ...(t.photo ? [el('div', { className: 'ad-cab' }, photoButton(t.photo, tidy(c.button + ' ' + t.caption)),
+          el('div', { className: 'ad-cab-fields' }, ...(t.photo.note === null ? [] : [field('Words under the photo', t.photo, 'note')])))] : []),
         ...t.groups.map(g => drawGroup(g, t)));
       const del = button('Delete shelf', count ? 'Move or delete its items first' : '', () => change(() => c.tables.splice(i, 1)), count > 0);
       if (count) del.setAttribute('aria-label', 'Delete shelf. Move or delete its items first');
       card.append(el('div', { className: 'ad-row' },
-        button('+ Add kit or bag', '', () => change(() => t.groups.push({ id: nextId++, heading: 'New kit', items: [] }))), del));
+        ...(c.amb ? [button('+ Add kit or bag', '', () => change(() => t.groups.push({ id: nextId++, heading: 'New kit', items: [] })))] : []), del));
       work.append(card);
     });
-    work.append(button('+ Add shelf', '', () => change(() => c.tables.push({ id: nextId++, caption: 'New shelf', groups: [{ id: nextId++, heading: null, items: [] }] }))));
+    work.append(button('+ Add shelf', '', () => change(() => c.tables.push({ id: nextId++, caption: 'New shelf', photo: null, groups: [{ id: nextId++, heading: null, items: [] }] }))));
     if (movedId) {
       const row = work.querySelector('[data-id="' + movedId + '"]');
       if (row) { row.classList.add('moved'); row.scrollIntoView({ block: 'nearest' }); }
@@ -304,33 +413,32 @@
   let photoTarget = null;
   let photoList = null;
   function setPhoto(src) {
-    const { id, isCabinet } = photoTarget;
+    const { id, cabinet: name } = photoTarget;
     change(() => {
-      if (isCabinet) {
-        const c = cabinets.find(x => x.id === id);
-        c.src = src;
-        c.alt = src.endsWith('/noimage.jpg') ? tidy(c.button) + ' cabinet photo not available yet' : tidy(c.title);
-      } else {
-        cabinets.forEach(c => c.tables.forEach(t => t.groups.forEach(g => g.items.forEach(it => { if (it.id === id) it.src = src; }))));
-      }
-    }, isCabinet ? null : id);
+      const x = cabinets.filter(c => !c.locked).flatMap(holders).find(h => h.id === id);
+      x.src = src;
+      if (name) x.alt = src.endsWith('/noimage.jpg') ? name + ' photo not available yet' : name;
+    }, name ? null : id);
   }
-  async function openPhotos(target, isCabinet) {
-    photoTarget = { id: target.id, isCabinet, name: target.name || target.title };
+  const listPhotos = async (p, ref) => (await api('/contents/' + p.photos + '?ref=' + ref)).filter(f => f.type === 'file' && /\.(png|jpe?g|webp)$/i.test(f.name));
+  async function openPhotos(target, name) {
+    photoTarget = { id: target.id, cabinet: name, name: target.name || name };
     $('photo-find').value = '';
     $('photo-box').showModal();
     if (!photoList) {
       $('photo-grid').textContent = 'Loading photos…';
       try {
-        const list = await api('/contents/' + page.photos + '?ref=main');
-        photoList = list.filter(f => f.type === 'file' && /\.(png|jpe?g|webp)$/i.test(f.name) && f.name !== 'noimage.jpg').map(f => f.path);
+        const from = page;
+        const list = await listPhotos(page, 'main');
+        if (from !== page) return;
+        photoList = list.map(f => f.path).filter(p => !p.endsWith('/noimage.jpg'));
       } catch (e) { $('photo-grid').textContent = e.message; return; }
     }
     drawPhotos();
   }
   function drawPhotos() {
     const want = $('photo-find').value.toLowerCase().replace(/[^a-z0-9]/g, '');
-    const all = Array.from(new Set([...uploads.keys(), ...(photoList || [])]));
+    const all = Array.from(new Set([...Array.from(uploads.keys()).filter(p => p.startsWith(page.photos + '/')), ...(photoList || [])]));
     const short = p => p.split('/').pop().replace(/\.\w+$/, '');
     $('photo-grid').replaceChildren(...all.filter(p => short(p).toLowerCase().replace(/[^a-z0-9]/g, '').includes(want)).map(p => {
       const b = el('button', { type: 'button', className: 'ad-photo' }, picture(p), short(p));
@@ -357,7 +465,7 @@
   async function uploadPhoto(file) {
     say('');
     try {
-      const p = await preparePhoto(file, photoTarget.isCabinet ? 1400 : 900);
+      const p = await preparePhoto(file, photoTarget.cabinet ? 1400 : 900);
       const slug = (photoTarget.name || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40).replace(/-$/, '') || 'photo';
       // A new name every time, so phones never show an old saved copy
       const path = page.photos + '/' + slug + '-' + Date.now().toString(36) + '.' + p.ext;
@@ -378,6 +486,8 @@
     const f = await readFile(page.file, await headCommit());
     adopt(f.sha, f.html);
     $('view').href = page.file;
+    $('both-row').hidden = !page.twin;
+    $('both-name').textContent = 'Also change ' + (page.twin || '');
   }
   function problem() {
     for (const c of cabinets) {
@@ -385,6 +495,7 @@
       const stop = why => { current = c.id; draw(); return why; };
       if (!tidy(c.title) || !tidy(c.button)) return stop('The ' + c.id + ' cabinet needs a heading and a button name.');
       for (const t of c.tables) for (const g of t.groups) {
+        for (const it of g.items) if (it.link && !/^(https:\/\/|[\w-]+[\w./-]*$)/i.test(tidy(it.link))) return stop('The link on ' + it.name + ' should start with https:// or be a file on this site, such as pdf/manual.pdf.');
         if (g.heading !== null && !tidy(g.heading)) return stop('A kit or bag in ' + c.button + ' has no name.');
         for (const it of g.items) {
           if (!tidy(it.name)) return stop('An item in ' + c.button + ' has no name. Name it or delete it.');
@@ -409,14 +520,26 @@
       const head = await headCommit();
       const now = await readFile(page.file, head);
       if (now.sha !== base.sha) throw new Error('This page was changed somewhere else since you opened it, so nothing was saved. Copy anything you need, then reload this page to get the newest version.');
+      const twin = both() ? PAGES.find(p => p.name === page.twin) : null;
+      const second = twin ? twinPage(twin, (await readFile(twin.file, head)).html) : null;
       const tree = [];
       const blob = async (path, content, encoding) => tree.push({ path, mode: '100644', type: 'blob', sha: (await api('/git/blobs', { content, encoding })).sha });
-      for (const [path, u] of photos) await blob(path, u.data, 'base64');
+      for (const [path, u] of photos) { await blob(path, u.data, 'base64'); u.sha = tree[tree.length - 1].sha; }
+      if (second && second.added.length) {
+        const [ours, theirs] = await Promise.all([listPhotos(page, head), listPhotos(twin, head)]);
+        for (const [from, to] of new Map(second.added)) {
+          if (theirs.some(f => f.path === to)) continue;
+          const have = uploads.has(from) ? uploads.get(from).sha : (ours.find(f => f.path === from) || {}).sha;
+          if (!have) throw new Error('A photo could not be copied to ' + twin.name + ', so nothing was saved.');
+          tree.push({ path: to, mode: '100644', type: 'blob', sha: have });
+        }
+      }
+      if (second) await blob(twin.file, second.html, 'utf-8');
       await blob(page.file, html, 'utf-8');
       const pageSha = tree[tree.length - 1].sha;
       const parent = await api('/git/commits/' + head);
       const newTree = await api('/git/trees', { base_tree: parent.tree.sha, tree });
-      const commit = await api('/git/commits', { message: 'Admin page: ' + page.name + ' (' + changed.join(', ') + ')', tree: newTree.sha, parents: [head] });
+      const commit = await api('/git/commits', { message: 'Admin page: ' + page.name + (twin ? ' and ' + twin.name : '') + ' equipment (' + changed.join(', ') + ')', tree: newTree.sha, parents: [head] });
       try {
         await api('/git/refs/heads/main', { sha: commit.sha, force: false }, 'PATCH');
       } catch (e) {
@@ -425,7 +548,7 @@
       }
       photos.forEach(([, u]) => { u.saved = true; });
       adopt(pageSha, html);
-      say('Saved. The live site usually updates within a few minutes.', true);
+      say('Saved' + (twin ? ' to ' + page.name + ' and ' + twin.name : '') + '. The live site usually updates within a few minutes.', true);
       watchLive(html, 0);
     } catch (e) {
       say(e.message);
@@ -462,6 +585,12 @@
       const old = readPage((await readFile(page.file, ref)).html);
       const same = old.length === cabinets.length && old.every((c, i) => c.id === cabinets[i].id && c.locked === cabinets[i].locked);
       if (!same) { say('The version from ' + when + ' has a different layout, so it cannot be opened here. Ask Claude to bring it back.'); return; }
+      // Keep the link between an item here and the same item on the other engine
+      const free = cabinets.filter(c => !c.locked).flatMap(holders);
+      old.filter(c => !c.locked).flatMap(holders).forEach(x => {
+        const at = free.findIndex(y => y.src === x.src && y.name === x.name);
+        if (at >= 0) x.id = free.splice(at, 1)[0].id;
+      });
       change(() => { cabinets = old; });
       say('Showing the version from ' + when + '. Press Save to put it back on the site, or Undo to return.', true);
     } catch (e) { say(e.message); }
@@ -506,7 +635,14 @@
     if (dirty() && !confirm('Leave this page and lose the changes you have not saved?')) { $('page').value = back; return; }
     page = PAGES[$('page').value];
     photoList = null;
-    try { await load(); draw(); } catch (e) { page = PAGES[back]; $('page').value = back; say(e.message); }
+    clearTimeout(liveTimer);
+    say('');
+    // Nothing can be edited until the new page is in, so a change can't land on the wrong truck
+    busy = true;
+    refreshBar('Loading…');
+    try { await load(); } catch (e) { page = PAGES[back]; $('page').value = back; say(e.message); }
+    busy = false;
+    draw();
   };
   $('cabinet').onchange = () => { current = $('cabinet').value; say(''); draw(); };
   $('save').onclick = save;
