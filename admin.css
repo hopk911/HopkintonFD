@@ -20,7 +20,9 @@
 .ad-bar { flex-wrap:wrap; }
 .ad-bar .ad-msg { flex:1 0 100%; margin:0; padding:8px 10px; background:#fff; border-radius:6px; }
 .ad-bar strong { min-width:0; flex:1; font-size:.95rem; }
-.ad-pick { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.ad-pick { display:grid; grid-template-columns:1fr 1fr auto; gap:12px; align-items:end; }
+.ad-cab > .ad-row { grid-column:1 / -1; margin-top:0; }
+#cab-form { display:grid; gap:12px; }
 .ad-cab { display:grid; grid-template-columns:180px 1fr; gap:16px; }
 .ad-cab-fields { display:grid; gap:12px; align-content:start; }
 .ad-photo { padding:4px; background:#fff; border:1px solid var(--line); border-radius:6px; cursor:pointer; width:100%; font:inherit; font-size:.75rem; font-weight:700; color:#1556c0; }
@@ -49,6 +51,8 @@
 #history-list > button { width:100%; justify-content:space-between; gap:12px; text-align:left; margin-bottom:8px; padding:8px 14px; }
 #history-list span { font-weight:400; font-size:.85rem; }
 @media (max-width:700px) {
+  .ad-pick { grid-template-columns:1fr 1fr; }
+  .ad-pick > button { grid-column:1 / -1; }
   .ad-cab { grid-template-columns:110px 1fr; }
   .ad-item { grid-template-columns:84px minmax(0,1fr) minmax(0,1fr); }
   .ad-item .ad-photo { grid-row:1; }

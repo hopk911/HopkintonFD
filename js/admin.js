@@ -4,10 +4,12 @@
   const REPO = 'https://api.github.com/repos/hopk911/HopkintonFD';
   const RAW = 'https://raw.githubusercontent.com/hopk911/HopkintonFD/main/';
   const PAGES = [
-    { name: 'Ambulance 1', file: 'ambulance1-equipment.html', photos: 'images/ambulance1' },
+    { name: 'Ambulance 1', file: 'ambulance1-equipment.html', photos: 'images/ambulance1', kits: true },
     { name: 'Engine 1', file: 'engine1-equipment.html', photos: 'images/engine1', twin: 'Engine 2' },
     { name: 'Engine 2', file: 'engine2-equipment.html', photos: 'images/engine2', twin: 'Engine 1' },
-    { name: 'Ladder 1', file: 'ladder1-equipment.html', photos: 'images/ladder1' }
+    { name: 'Ladder 1', file: 'ladder1-equipment.html', photos: 'images/ladder1' },
+    { name: 'Brush 6', file: 'brush6-equipment.html', photos: 'images/brush6', kits: true },
+    { name: 'Brush 11', file: 'Brush11-equipment.html', photos: 'images/brush11', kits: true }
   ];
   const LABELS = ['Min Quantity', 'Quantity'];
   const EMPTY = '<p>Supplies for this cabinet will be added soon.</p>\n';
@@ -132,11 +134,21 @@
     return c;
   }
   const words = html => tidy(new DOMParser().parseFromString(html.replace(/</g, ' <'), 'text/html').body.textContent).split(' ').sort().join(' ');
+  const FRAME = '<div id="compartment-frame">';
+  const SECTION = /<section class="comp-section"[\s\S]*?<\/section>/g;
+  const NAV = /(<nav[^>]*class="compartment-nav"[^>]*>)[\s\S]*?<\/nav>/;
+  // Buttons outside a side menu are grouped by the site under these two headings (see js/include-header.js)
+  const LOOSE = { Front: 'Front & Rear', Rear: 'Front & Rear', RearHose: 'Front & Rear', RearLadder: 'Front & Rear', Cab: 'Cab & Top', Top: 'Cab & Top' };
+  // Keeps the cabinets of one side together, in the order the sides first appear
+  function regroup(list) {
+    const sides = Array.from(new Set(list.map(c => c.tab)));
+    return sides.flatMap(t => list.filter(c => c.tab === t));
+  }
   function readPage(html) {
     const doc = new DOMParser().parseFromString(html, 'text/html');
-    const found = html.match(/<section class="comp-section"[\s\S]*?<\/section>/g) || [];
-    if (!found.length) throw new Error('No cabinets were found on this page.');
-    return found.map(original => {
+    if (!html.includes(FRAME) || !NAV.test(html)) throw new Error('This version of the page has no cabinet list.');
+    const links = Array.from(doc.querySelectorAll('.compartment-nav [data-target]'));
+    const found = (html.match(SECTION) || []).map(original => {
       let c = null;
       try { c = readCabinet(original); } catch (e) { /* locked below */ }
       // Last check: writing the cabinet back must keep every word and photo
@@ -145,29 +157,45 @@
         const id = (original.match(/ id="([^"]*)"/) || [])[1];
         c = { id, title: id, tables: [], locked: true };
       }
-      const link = doc.querySelector('.compartment-nav [data-target="' + CSS.escape(c.id) + '"]');
+      const link = links.find(a => a.dataset.target === c.id);
       const tab = link && link.closest('.comp-dropdown');
       c.button = link ? tidy(link.textContent) : c.id;
-      c.tab = tab ? tidy(tab.querySelector('.comp-btn').textContent.replace('▾', '')) : 'Other';
+      c.tab = tab ? tidy(tab.querySelector('.comp-btn').textContent.replace('▾', '')) : LOOSE[c.id] || 'Other';
       return c;
     });
+    // Same order as the buttons on the site: side menus, then Front & Rear, then Cab & Top
+    const rank = c => {
+      const at = links.findIndex(a => a.dataset.target === c.id);
+      const group = at >= 0 && links[at].closest('.comp-dropdown') ? 0 : c.tab === 'Front & Rear' ? 1 : c.tab === 'Cab & Top' ? 2 : 3;
+      return group * 1000 + (at < 0 ? 999 : at);
+    };
+    return regroup(found.sort((a, b) => rank(a) - rank(b)));
+  }
+  const navKey = list => JSON.stringify(list.map(c => [c.id, tidy(c.button), tidy(c.tab)]));
+  function navHtml(list) {
+    const sides = Array.from(new Set(list.map(c => tidy(c.tab))));
+    return '<ul class="comp-links">\n' + sides.map(t => '<li class="comp-dropdown">\n' +
+      '<button aria-expanded="false" aria-haspopup="true" class="comp-btn" type="button">' + text(t) + ' ▾</button>\n<ul class="comp-menu">\n' +
+      list.filter(c => tidy(c.tab) === t).map(c => '<li><a class="comp-link" data-target="' + attr(c.id) + '" href="#">' + text(tidy(c.button)) + '</a></li>\n').join('') +
+      '</ul>\n</li>\n').join('') + '</ul>\n';
   }
   // Only the cabinets that changed are rewritten. Everything else on the page is left as it was.
   function writePage(base, before, now) {
-    let i = 0;
-    let out = base.replace(/<section class="comp-section"[\s\S]*?<\/section>/g, original => {
-      const c = now[i++];
-      return c.locked || cabinetHtml(c) === cabinetHtml(before[i - 1]) ? original : cabinetHtml(c);
+    const find = (list, id) => list.find(c => c.id === id);
+    let out = base.replace(SECTION, original => {
+      const id = (original.match(/ id="([^"]*)"/) || [])[1];
+      const c = find(now, id);
+      if (!c) return '';
+      return c.locked || cabinetHtml(c) === cabinetHtml(find(before, id)) ? original : cabinetHtml(c);
     });
-    now.forEach((c, n) => {
-      if (tidy(c.button) === before[n].button) return;
-      const start = 'data-target="' + c.id + '" href="#">';
-      const at = out.indexOf(start);
-      const end = out.indexOf('</a>', at);
-      if (at < 0 || end < 0) throw new Error('The button for ' + c.title + ' could not be renamed.');
-      const old = out.slice(at, end + 4);
-      out = out.replace(old, () => start + text(tidy(c.button)) + '</a>');
-    });
+    const added = now.filter(c => !find(before, c.id)).map(c => '\n' + cabinetHtml(c)).join('');
+    if (added) {
+      const sections = Array.from(out.matchAll(SECTION));
+      const end = sections.length ? sections[sections.length - 1] : null;
+      const at = end ? end.index + end[0].length : out.indexOf(FRAME) + FRAME.length;
+      out = out.slice(0, at) + added + out.slice(at);
+    }
+    if (navKey(now) !== navKey(before)) out = out.replace(NAV, (all, open) => open + '\n' + navHtml(now) + '</nav>');
     return out;
   }
 
@@ -212,18 +240,18 @@
     const theirs = readPage(html);
     const other = src => src.split(page.photos.replace('images/', '') + '/').join(twin.photos.replace('images/', '') + '/');
     const known = new Map();
-    const same = base.cabinets.map((c, i) => {
-      const t = theirs[i];
-      if (!t || t.id !== c.id || t.locked || c.locked || shape(t) !== shape(c)) return false;
+    const refuse = what => { throw new Error(what + ' not the same on ' + twin.name + ', so nothing was saved. Untick “Also change ' + twin.name + '” to save ' + page.name + ' only.'); };
+    const was = id => base.cabinets.find(c => c.id === id);
+    const same = new Set();
+    base.cabinets.forEach(c => {
+      const t = theirs.find(x => x.id === c.id);
+      if (!t || t.locked || c.locked || shape(t) !== shape(c)) return;
       const h = holders(t);
       holders(c).forEach((x, n) => known.set(x.id, { mine: x.src, theirs: h[n].src }));
-      return true;
+      same.add(c.id);
     });
-    const after = copy(theirs);
     const added = []; // photos the other engine needs: [our path, their path]
-    cabinets.forEach((c, i) => {
-      if (c.locked || (cabinetHtml(c) === cabinetHtml(base.cabinets[i]) && c.button === base.cabinets[i].button)) return;
-      if (!same[i]) throw new Error(tidy(c.button) + ' is not the same on ' + twin.name + ', so nothing was saved. Untick “Also change ' + twin.name + '” to save ' + page.name + ' only.');
+    const convert = c => {
       const mine = copy(c);
       holders(mine).forEach(x => {
         const k = known.get(x.id);
@@ -232,8 +260,18 @@
         if (to !== x.src) added.push([x.src, to]);
         x.src = to;
       });
-      after[i] = mine;
-    });
+      return mine;
+    };
+    const changed = c => !c.locked && (!was(c.id) || cabinetHtml(c) !== cabinetHtml(was(c.id)));
+    cabinets.forEach(c => { if (changed(c) && was(c.id) && !same.has(c.id)) refuse(tidy(c.button) + ' is'); });
+    let after;
+    if (navKey(cabinets) === navKey(base.cabinets)) {
+      after = theirs.map(t => { const c = cabinets.find(x => x.id === t.id); return c && changed(c) ? convert(c) : copy(t); });
+    } else {
+      if (navKey(theirs) !== navKey(base.cabinets)) refuse('The list of cabinets is');
+      base.cabinets.forEach(c => { if (!cabinets.some(x => x.id === c.id) && !same.has(c.id)) refuse(c.button + ' is'); });
+      after = cabinets.map(c => changed(c) ? convert(c) : Object.assign(copy(theirs.find(t => t.id === c.id)), { button: c.button, tab: c.tab }));
+    }
     return { html: writePage(html, theirs, after), added };
   }
 
@@ -259,7 +297,7 @@
     $('state').textContent = label || (busy ? 'Working…' : changed ? 'Changes not saved yet' : 'No unsaved changes');
     $('save').disabled = busy || !changed;
     $('undo').disabled = busy || !undo.length;
-    ['page', 'cabinet', 'history', 'signout', 'both'].forEach(id => { $(id).disabled = busy; });
+    ['page', 'cabinet', 'history', 'signout', 'both', 'add-cabinet'].forEach(id => { $(id).disabled = busy; });
     $('work').inert = busy;
   }
   function remember() { undo.push(JSON.stringify(cabinets)); if (undo.length > 100) undo.shift(); }
@@ -368,16 +406,91 @@
     })));
     return box;
   }
+  function newId(name) {
+    const taken = new Set([...cabinets, ...base.cabinets].map(c => c.id.toLowerCase()));
+    // Names the pages already use for something else
+    ['d2', 'o5', 'imgmodal', 'modalimage', 'caption'].forEach(x => taken.add(x));
+    const stem = name.replace(/['’]/g, '').replace(/[^A-Za-z0-9]+(.)?/g, (m, ch) => (ch || '').toUpperCase()).replace(/^[a-z]/, ch => ch.toUpperCase()).replace(/^(?=\d|$)/, 'Cabinet');
+    let id = stem;
+    for (let n = 2; taken.has(id.toLowerCase()); n++) id = stem + '-' + n;
+    return id;
+  }
+  const sideNames = () => cabinets.length ? Array.from(new Set(cabinets.map(c => c.tab))) : ['Driver\'s Side', 'Officer\'s Side', 'Front & Rear', 'Cab & Top'];
+  function openCabinetBox(c) {
+    $('cab-title').textContent = c ? 'Move ' + tidy(c.button) + ' to another side' : 'Add cabinet';
+    $('cab-name-row').hidden = !!c;
+    $('cab-name').value = '';
+    $('cab-side').replaceChildren(...sideNames().map(t => el('option', { value: t, textContent: t })), el('option', { value: '', textContent: 'New side…' }));
+    if (c) $('cab-side').value = c.tab;
+    $('cab-new').value = '';
+    $('cab-new-row').hidden = true;
+    $('cab-msg').textContent = '';
+    $('cab-ok').textContent = c ? 'Move' : 'Add';
+    $('cab-form').onsubmit = e => {
+      e.preventDefault();
+      const name = tidy($('cab-name').value);
+      const side = $('cab-side').value || tidy($('cab-new').value);
+      const why = !c && !name ? 'Type a name for the cabinet.' : !side ? 'Type a name for the new side.' :
+        cabinets.some(x => x !== c && x.tab === side && tidy(x.button).toLowerCase() === tidy(c ? c.button : name).toLowerCase()) ? 'There is already a cabinet with that name on ' + side + '.' : '';
+      if (why) { $('cab-msg').textContent = why; return; }
+      $('cabinet-box').close();
+      change(() => {
+        if (c) {
+          cabinets = regroup([...cabinets.filter(x => x !== c), c]);
+          c.tab = side;
+          cabinets = regroup(cabinets);
+          return;
+        }
+        const id = newId(name);
+        cabinets = regroup([...cabinets, {
+          id, amb: !!page.kits, title: side === name ? name : side + (page.kits ? ': ' : ' — ') + name,
+          photo: { id: nextId++, src: page.photos + '/noimage.jpg', alt: name + ' photo not available yet', note: null },
+          tables: [{ id: nextId++, caption: '', photo: null, groups: [{ id: nextId++, heading: null, items: [] }] }],
+          button: name, tab: side
+        }]);
+        current = id;
+      });
+      say(c ? 'Moved to ' + side + '.' : 'Added ' + name + '. Now add its items, then press Save.', true);
+    };
+    $('cabinet-box').showModal();
+    if (!c) $('cab-name').focus();
+  }
+  function deleteCabinet(c) {
+    const count = c.tables.reduce((n, t) => n + t.groups.reduce((m, g) => m + g.items.length, 0), 0);
+    if (count && !confirm('Delete ' + tidy(c.button) + ' and the ' + count + ' item' + (count === 1 ? '' : 's') + ' in it?')) return;
+    change(() => {
+      const at = cabinets.indexOf(c);
+      cabinets.splice(at, 1);
+      const next = cabinets[at] || cabinets[at - 1];
+      current = next ? next.id : '';
+    });
+    say('Deleted ' + tidy(c.button) + '. Press Undo to bring it back.', true);
+  }
+  function cabinetTools(c) {
+    const i = cabinets.indexOf(c);
+    const near = n => cabinets[n] && cabinets[n].tab === c.tab;
+    return el('div', { className: 'ad-row' },
+      button('← Move earlier', '', () => change(() => swap(cabinets, i, i - 1)), !near(i - 1)),
+      button('Move later →', '', () => change(() => swap(cabinets, i, i + 1)), !near(i + 1)),
+      button('Change side', '', () => openCabinetBox(c)),
+      button('Delete cabinet', '', () => deleteCabinet(c)));
+  }
   function draw(movedId) {
     const tabs = new Map();
     cabinets.forEach(c => { if (!tabs.has(c.tab)) tabs.set(c.tab, []); tabs.get(c.tab).push(c); });
     $('cabinet').replaceChildren(...Array.from(tabs, ([tab, list]) =>
       el('optgroup', { label: tab }, ...list.map(c => el('option', { value: c.id, textContent: c.button })))));
-    if (!cabinet()) current = cabinets[0].id;
+    if (!cabinet()) current = cabinets.length ? cabinets[0].id : '';
+    if (!cabinets.length) $('cabinet').append(el('option', { value: '', textContent: 'No cabinets yet' }));
     $('cabinet').value = current;
     const c = cabinet();
     const work = $('work');
     work.replaceChildren();
+    if (!c) {
+      work.append(el('div', { className: 'ad-card' }, 'This page has no cabinets yet. Press “+ Add cabinet” to start.'));
+      refreshBar();
+      return;
+    }
     if (c.locked) {
       work.append(el('div', { className: 'ad-card' }, 'This cabinet has a layout the admin page does not know, so it is locked to keep it safe. Ask Claude to update the admin page.'));
       refreshBar();
@@ -385,7 +498,7 @@
     }
     work.append(el('div', { className: 'ad-card ad-cab' }, photoButton(c.photo, tidy(c.title)),
       el('div', { className: 'ad-cab-fields' }, field('Heading', c, 'title'), field('Button name', c, 'button'),
-        ...(c.photo.note === null ? [] : [field('Words under the photo', c.photo, 'note')]))));
+        ...(c.photo.note === null ? [] : [field('Words under the photo', c.photo, 'note')])), cabinetTools(c)));
     c.tables.forEach((t, i) => {
       const count = t.groups.reduce((n, g) => n + g.items.length, 0);
       const card = el('div', { className: 'ad-card' },
@@ -509,14 +622,20 @@
     const why = problem();
     if (why) { say(why); return; }
     const html = writePage(base.html, base.cabinets, cabinets);
-    const changed = cabinets.filter((c, i) => JSON.stringify(c) !== JSON.stringify(base.cabinets[i])).map(c => tidy(c.button));
+    const changed = [
+      ...cabinets.filter(c => JSON.stringify(c) !== JSON.stringify(base.cabinets.find(b => b.id === c.id))).map(c => tidy(c.button)),
+      ...base.cabinets.filter(b => !cabinets.some(c => c.id === b.id)).map(b => 'deleted ' + b.button)
+    ];
+    if (!changed.length) changed.push('cabinet order');
     const photos = Array.from(uploads).filter(([path, u]) => !u.saved && html.includes('src="' + path + '"'));
     clearTimeout(liveTimer);
     busy = true;
     say('');
     refreshBar('Saving…');
     try {
-      if (readPage(html).some((c, i) => c.locked && !cabinets[i].locked)) throw new Error('Something in this change could not be written safely, so nothing was saved. Press Undo and try it another way.');
+      const check = readPage(html);
+      const safe = navKey(check) === navKey(cabinets) && check.every(c => { const x = cabinets.find(y => y.id === c.id); return !!c.locked === !!x.locked && (c.locked || cabinetHtml(c) === cabinetHtml(x)); });
+      if (!safe) throw new Error('Something in this change could not be written safely, so nothing was saved. Press Undo and try it another way.');
       const head = await headCommit();
       const now = await readFile(page.file, head);
       if (now.sha !== base.sha) throw new Error('This page was changed somewhere else since you opened it, so nothing was saved. Copy anything you need, then reload this page to get the newest version.');
@@ -583,7 +702,8 @@
     $('history-box').close();
     try {
       const old = readPage((await readFile(page.file, ref)).html);
-      const same = old.length === cabinets.length && old.every((c, i) => c.id === cabinets[i].id && c.locked === cabinets[i].locked);
+      const locks = list => list.filter(c => c.locked).map(c => c.id).sort().join();
+      const same = locks(old) === locks(cabinets);
       if (!same) { say('The version from ' + when + ' has a different layout, so it cannot be opened here. Ask Claude to bring it back.'); return; }
       // Keep the link between an item here and the same item on the other engine
       const free = cabinets.filter(c => !c.locked).flatMap(holders);
@@ -637,6 +757,7 @@
     photoList = null;
     clearTimeout(liveTimer);
     say('');
+    current = '';
     // Nothing can be edited until the new page is in, so a change can't land on the wrong truck
     busy = true;
     refreshBar('Loading…');
@@ -649,6 +770,8 @@
   $('undo').onclick = () => { if (undo.length) { cabinets = JSON.parse(undo.pop()); typing = null; say(''); draw(); } };
   $('history').onclick = showHistory;
   $('signout').onclick = signOut;
+  $('add-cabinet').onclick = () => openCabinetBox(null);
+  $('cab-side').onchange = () => { $('cab-new-row').hidden = !!$('cab-side').value; if (!$('cab-side').value) $('cab-new').focus(); };
   $('photo-upload').onclick = () => $('file').click();
   $('photo-none').onclick = () => { $('photo-box').close(); setPhoto(page.photos + '/noimage.jpg'); };
   $('photo-find').oninput = drawPhotos;

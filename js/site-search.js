@@ -1,6 +1,6 @@
 // Home page search: reads the equipment and SOP pages, so results stay current when those pages change.
 (function () {
-  const TRUCKS = [['Engine 1', 'engine1-equipment.html'], ['Engine 2', 'engine2-equipment.html'], ['Ladder 1', 'ladder1-equipment.html'], ['Ambulance 1', 'ambulance1-equipment.html']];
+  const TRUCKS = [['Engine 1', 'engine1-equipment.html'], ['Engine 2', 'engine2-equipment.html'], ['Ladder 1', 'ladder1-equipment.html'], ['Ambulance 1', 'ambulance1-equipment.html'], ['Brush 6', 'brush6-equipment.html'], ['Brush 11', 'Brush11-equipment.html']];
   const box = document.getElementById('site-search');
   const out = document.getElementById('search-results');
   if (!box || !out) return;
@@ -23,13 +23,19 @@
   async function equipment([truck, file]) {
     const doc = await load(file);
     const seen = new Set();
+    // Show the name on the cabinet's button, unless two cabinets share it (such as Pump Panel)
+    const names = Array.from(doc.querySelectorAll('.compartment-nav [data-target]'), a => [a.dataset.target, clean(a.textContent)]);
+    const label = id => {
+      const own = names.find(n => n[0] === id);
+      return own && names.filter(n => n[1] === own[1]).length === 1 ? own[1] : id;
+    };
     doc.querySelectorAll('.comp-section').forEach(section => {
       section.querySelectorAll('.info-table img').forEach(img => {
         const name = clean(img.getAttribute('alt'));
         const key = section.id + '|' + name;
         if (!name || seen.has(key)) return;
         seen.add(key);
-        add('Equipment', name, truck + ' · ' + section.id, file + '#' + section.id);
+        add('Equipment', name, truck + ' · ' + label(section.id), file + '#' + section.id);
       });
     });
   }
