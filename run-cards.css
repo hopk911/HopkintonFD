@@ -65,32 +65,45 @@
 .rc-d14 { margin:0; padding:10px 14px; background:#ffd54a; color:#17191d; line-height:1.4; }
 .rc-d14 a { color:inherit; font-weight:800; white-space:nowrap; }
 
-/* Cards retyped as text */
-.rc-alarm { display:grid; grid-template-columns:8.5rem minmax(0,1fr); border-top:1px solid var(--line); }
-.rc-alarm:first-child { border-top:0; }
-.rc-alarm > h3 { margin:0; padding:12px 14px; font-size:1.05rem; background:var(--bg); }
-.rc-alarm > h3 small { display:block; margin-top:2px; font-size:.8rem; }
-.rc-alarm.phase > h3 { background:#ffd54a; }
-.rc-parts { display:flex; flex-wrap:wrap; gap:8px 24px; padding:10px 14px; }
-.rc-part { flex:1 1 15rem; min-width:0; }
-.rc-part:first-child { flex-grow:2; }
-.rc-part h4 { margin:0 0 3px; font-size:.8rem; color:#444a54; }
-.rc-part h4.scene { color:var(--red); }
-.rc-part h4.cover { color:#1f4e8c; }
-.rc-lines { margin:0; line-height:1.45; }
-.rc-lines > div { display:flex; flex-wrap:wrap; column-gap:8px; padding:1px 0; }
-.rc-lines dt { color:#555b66; }
-.rc-lines dt::after { content:":"; }
-.rc-lines dd { margin:0; font-weight:700; min-width:0; overflow-wrap:break-word; }
-.rc-lines dd a { color:inherit; white-space:nowrap; }
-.rc-lines mark { display:inline-block; padding:0 5px; border-radius:4px; background:#fbe3ff; box-shadow:inset 0 0 0 2px #c92fd4; color:var(--ink); }
-.rc-more { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap:14px 24px; padding:14px; border-top:4px solid var(--ink); }
-.rc-more h3 { margin:0 0 4px; font-size:1rem; }
+/* Cards retyped as text, in the grid and colors of the original */
+.rc-tabs { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; }
+.rc-tabs a, .rc .rc-tabs a { justify-content:center; padding:0 2px; font-size:.9rem; }
+.rc-tabs a[aria-current] { background:var(--ink); border-color:var(--ink); color:#fff; }
+.rc-text { padding:10px; }
+.rc-g { width:100%; margin:0; border-collapse:separate; border-spacing:0; background:#fff; border:solid #000; border-width:2px 1px 1px 2px; }
+.rc .rc-g td { height:32px; padding:6px 5px; border:solid #000; border-width:0 1px 1px 0; color:#000; font-size:14px; font-weight:700; line-height:1.2; text-align:center; white-space:pre-line; }
+.rc .rc-g td a { color:inherit; white-space:nowrap; }
+.rc .rc-g .left, .rc .rc-g .name { text-align:left; }
+.rc .rc-g .name { font-size:21px; }
+.rc .rc-g .small { font-size:12px; }
+.rc .rc-g .num { font-size:18px; white-space:nowrap; }
+.rc .rc-g .num2 a { font-size:17px; }
+.rc .rc-g .head { background:#d40000; color:#fff; }
+.rc .rc-full .head { min-width:58px; box-sizing:border-box; }
+.rc .rc-g .alarm { background:#bfbfbf; font-size:16px; }
+.rc .rc-g .blue { background:#a8c9ff; }
+.rc .rc-g .yellow { background:#ffff3e; }
+.rc .rc-g .green { background:#dcffcc; }
+.rc .rc-g .red { color:#c40000; }
+.rc .rc-g .bar { width:9px; padding:0; background:#222; }
+.rc .rc-g .hk { box-shadow:inset 0 0 0 3px #d048d8; }
+.rc-split { display:none; }
+.rc-phones { margin-top:12px; }
+.rc .rc-g.rc-phones { width:auto; }
 .rc-open.plain { cursor:pointer; }
 .rc-open.plain .rc-hint { min-height:44px; box-sizing:border-box; text-decoration:underline; }
+@media (min-width:1100px) { body > main.rc-wide { width:min(1240px,96%); max-width:none; } }
+@media (max-width:1099px) {
+  .rc-full { display:none; }
+  .rc-split { display:grid; gap:12px; }
+}
 @media (max-width:600px) {
-  .rc-alarm { display:block; }
-  .rc-alarm > h3 { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:7px 14px; }
-  .rc-alarm > h3 small { margin:0; }
-  .rc-part { flex-basis:100%; }
+  .rc-wide .rc-card { margin-left:-6px; margin-right:-6px; }
+  .rc-text { padding:4px; }
+  .rc .rc-half td { padding:7px 1px; font-size:min(3.08vw,13px); letter-spacing:-.3px; }
+  .rc .rc-half .head { font-size:min(2.8vw,12px); }
+  .rc .rc-half .alarm { padding:0 1px; font-size:14px; }
+  .rc .rc-half .left { padding-left:6px; font-size:14px; }
+  .rc .rc-half.n2 td, .rc .rc-half.n3 td, .rc .rc-half.n4 td { font-size:min(3.7vw,14px); }
+  .rc .rc-half.n4 .head { font-size:min(3.2vw,13px); }
 }

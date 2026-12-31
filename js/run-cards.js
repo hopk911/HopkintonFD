@@ -92,69 +92,93 @@
     return p;
   }
 
-  // Text with phone numbers to tap and Hopkinton marked
+  // Text with phone numbers to tap
   function rich(node, text) {
     text.split(/(\d{3}-\d{3}-\d{4})/).forEach((part, i) => {
       if (i % 2) {
         const a = el('a', '', part);
         a.href = 'tel:' + part;
         node.append(a);
-      } else if (/hopk/i.test(part)) node.append(el('mark', '', part));
-      else if (part) node.append(part);
+      } else if (part) node.append(part);
     });
     return node;
   }
-  // A list of "label: value" lines. Neighbors with the same label share a line.
-  function lines(pairs) {
-    const dl = el('dl', 'rc-lines');
-    const groups = new Map();
-    pairs.forEach(([label, value]) => {
-      if (!groups.has(label)) groups.set(label, []);
-      groups.get(label).push(value);
-    });
-    groups.forEach((values, label) => {
-      const row = el('div');
-      if (label) row.append(el('dt', '', label));
-      const dd = el('dd');
-      values.forEach((v, i) => { dd.append(rich(el('span'), v)); if (i < values.length - 1) dd.append(', '); });
-      row.append(dd);
-      dl.append(row);
-    });
-    return dl;
-  }
-  const nth = n => n + ({ 1: 'st', 2: 'nd', 3: 'rd' }[n] || 'th') + ' alarm';
-
-  // A card retyped as text, one block for each alarm
+  // A card retyped as text in its original grid: one table on a computer, split into its parts on a phone
   function typed(x) {
+    const td = (text, cls, span) => {
+      const n = rich(el('td', cls), text || '');
+      if (/hopk/i.test(text)) n.classList.add('hk');
+      if (span) n.colSpan = span;
+      return n;
+    };
+    const table = (cls, rows) => {
+      const t = el('table', 'rc-g ' + cls);
+      const b = el('tbody');
+      rows.forEach(cells => { const r = el('tr'); r.append(...cells); b.append(r); });
+      t.append(b);
+      return t;
+    };
+    const has = a => a.some(Boolean);
+    const COLOR = { rd: 'green red', y: 'yellow', b: 'blue', g: 'green', w: '' };
+    const wide = Math.max(...x.notes.map(n => n.length)) - 1;
+    const notes = ([c, ...t]) => {
+      while (t.length > 1 && /hopk/i.test(t[0]) && !t[t.length - 1]) t.pop();
+      return t.map((v, i) => td(v, COLOR[c], i === t.length - 1 ? wide - i : 0));
+    };
+    const half = (cells, side, alarm) => cells.map((v, i) => td(v, side === 0 && i === x.blue ? 'blue' : +alarm === x.yellow && x.yellow ? 'yellow' : ''));
+    const heads = side => x.head[side].map(v => td(v, 'head'));
+    const subs = side => x.sub[side].map((v, i) => td(v, 'small' + (side === 0 && i === x.blue ? ' blue' : '')));
     const box = el('div', 'rc-text');
-    x.rows.forEach(([alarm, ...cells]) => {
-      const row = el('div', 'rc-alarm');
-      const h = el('h3', '', nth(alarm));
-      if (+alarm === x.phase) { row.classList.add('phase'); h.append(el('small', '', 'Phase two begins')); }
-      row.append(h);
-      const places = [...new Set(x.cols.map(c => c[0]))];
-      const parts = el('div', 'rc-parts');
-      places.forEach(place => {
-        const pairs = cells.map((v, i) => [x.cols[i][1], v, x.cols[i][0]]).filter(p => p[1] && p[2] === place);
-        if (!pairs.length) return;
-        const part = el('div', 'rc-part');
-        if (places.length > 1) part.append(el('h4', place === 'To the scene' ? 'scene' : place.startsWith('Station cover') ? 'cover' : '', place));
-        part.append(lines(place === 'Special call' ? pairs.map(p => ['', p[1]]) : pairs));
-        parts.append(part);
-      });
-      row.append(parts);
-      box.append(row);
+
+    // Computer
+    const bar = () => td('', 'bar');
+    const info = x.info.flatMap(([l, v]) => [td(l, 'small'), td(v, /\d{3}-\d{4}/.test(v) ? 'num' : 'small')]);
+    const top = [td(x.name, 'name', 3), info[0], info[1], bar(), info[2]];
+    if (info[4]) { info[3].colSpan = 2; info[5].colSpan = wide; top.push(info[3], info[4], info[5]); }
+    else { info[3].colSpan = 3; top.push(info[3], td('', '', wide)); }
+    const rows = [top,
+      [td('DIST.14', 'small'), td(x.title[0], 'left', 4), bar(), td(x.title[1], 'left', 4), td('NOTES', '', wide)],
+      [td('ALARM', 'small'), ...heads(0), bar(), ...heads(1), ...notes(x.notes[0])],
+      [td(''), ...subs(0), bar(), ...subs(1), ...notes(x.notes[1])],
+      ...x.rows.map(([a, l, r], i) => [td(a, 'alarm'), ...half(l, 0, a), bar(), ...half(r, 1, a), ...notes(x.notes[i + 2])])];
+    x.foot.forEach((f, i) => rows.push([i === 0 ? td(x.note, 'left', 10) : td(i === 1 ? x.add : '', 'left green', 10), ...notes(f)]));
+    if (x.foot.length === 1) rows.push([td(x.add, 'left green', 10 + wide)]);
+    if (!x.dist) rows[1][0].textContent = '';
+    box.append(table('rc-full', rows));
+
+    // Phone: columns, rows and halves that are blank on the card are left out
+    const split = el('div', 'rc-split');
+    split.append(table('', [[td(x.name, 'name'), td(x.info[0].join('\n'), 'small')],
+      x.info.slice(1).map(([l, v]) => { const n = td(l + '\n' + v, 'small num2'); if (x.info.length === 2) n.colSpan = 2; return n; })]));
+    [0, 1].forEach(side => {
+      const used = x.head[side].map((h, i) => h || x.rows.some(r => r[side + 1][i]));
+      const keep = a => a.filter((v, i) => used[i]);
+      const live = x.rows.filter(r => has(r[side + 1]) || r[0]);
+      if (!x.rows.some(r => has(r[side + 1]))) {
+        split.append(table('', [[td(x.title[side], 'left')], [td('Blank on this card', 'small')]]));
+        return;
+      }
+      const n = used.filter(Boolean).length + 1;
+      const out = [[td(x.title[side], 'left', n)], [td(x.rows[0][0] ? '#' : '', 'small'), ...keep(heads(side))]];
+      if (has(x.sub[side])) out.push([td(''), ...keep(subs(side))]);
+      live.forEach(r => out.push([td(r[0], 'alarm'), ...keep(half(r[side + 1], side, r[0]))]));
+      split.append(table('rc-half n' + n, out));
     });
-    const more = el('div', 'rc-more');
-    x.lists.forEach(([title, pairs]) => {
-      const part = el('div');
-      part.append(el('h3', '', title), lines(pairs));
-      more.append(part);
-    });
-    box.append(more);
-    box.append(el('p', 'rc-foot', [x.note, 'Retyped from the original card. If they ever differ, go by the original.'].filter(Boolean).join(' ')));
+    const list = [...x.notes, ...x.foot].filter(n => has(n.slice(1)));
+    const last = [[td('NOTES', '', wide)], ...list.map(notes), [td(x.note, 'small', wide)]];
+    if (x.add) last.push([td(x.add, 'left small green', wide)]);
+    split.append(table('', last));
+    box.append(split);
+
+    if (x.more) box.append(table('rc-phones', x.more.map(r => r.map((v, i) => td(v, 'yellow' + (i ? ' left' : ''))))));
+    if (x.odd) box.append(el('p', 'rc-foot', x.odd));
     return box;
   }
+
+  // When every card is text, buttons at the top show one card at a time
+  const tabs = town.cards.every(c => c.x);
+  if (tabs) page.classList.add('rc-wide');
+  let summary;
 
   // When does Hopkinton go?
   if (!town.slug.startsWith('hopkinton')) {
@@ -188,14 +212,14 @@
       panel.append(g);
     });
     panel.append(el('p', 'rc-foot', 'Copied from the run cards. If they ever differ, go by the original card.'));
-    page.append(panel);
+    if (tabs) summary = panel; else page.append(panel);
   }
 
   if (town.cards.length > 1) {
-    const nav = el('nav', 'rc-jump');
-    nav.setAttribute('aria-label', 'Jump to a card');
+    const nav = el('nav', tabs ? 'rc-jump rc-tabs' : 'rc-jump');
+    nav.setAttribute('aria-label', tabs ? 'Choose a card' : 'Jump to a card');
     town.cards.forEach(c => {
-      const a = el('a', '', c.t);
+      const a = el('a', '', tabs ? c.x.b : c.t);
       a.href = '#card-' + c.n;
       nav.append(a);
     });
@@ -212,7 +236,7 @@
     open.setAttribute('aria-label', 'Open ' + c.t + ' full screen');
     if (c.x) {
       open.classList.add('plain');
-      open.append(el('span', 'rc-hint', 'See the original card'));
+      open.append(el('span', 'rc-hint', 'See the original picture'));
     } else open.append(crop(c, town.name + ' run card, ' + c.t), el('span', 'rc-hint', 'Tap to enlarge'));
     open.addEventListener('click', () => show(c));
     s.append(head);
@@ -221,6 +245,26 @@
     s.append(open);
     page.append(s);
   });
+
+  if (summary) page.append(summary);
+  if (tabs) {
+    const pick = () => {
+      const now = town.cards.find(c => '#card-' + c.n === location.hash) || town.cards[0];
+      town.cards.forEach((c, i) => {
+        document.getElementById('card-' + c.n).hidden = c !== now;
+        const a = document.querySelectorAll('.rc-tabs a')[i];
+        if (c === now) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      });
+    };
+    document.querySelectorAll('.rc-tabs a, .rc-panel a').forEach(a => a.addEventListener('click', e => {
+      e.preventDefault();
+      history.replaceState(null, '', a.getAttribute('href'));
+      pick();
+      if (a.closest('.rc-panel')) document.querySelector('.rc-tabs').scrollIntoView();
+    }));
+    window.addEventListener('hashchange', pick);
+    pick();
+  }
 
   /* ===== Full screen, with zoom ===== */
   const view = el('dialog', 'rc-view');
@@ -312,5 +356,5 @@
 
   // The cards are built after the page loads, so go to the one named in the address
   const target = location.hash && document.getElementById(location.hash.slice(1));
-  if (target) target.scrollIntoView();
+  if (target && !tabs) target.scrollIntoView();
 })();
