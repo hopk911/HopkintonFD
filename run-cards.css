@@ -46,13 +46,51 @@
 .rc-stage .rc-crop { flex:none; margin:auto; background:#fff; user-select:none; -webkit-user-select:none; }
 
 @media (max-width:600px) {
-  .rc-go li { grid-template-columns:6.4rem 1fr auto; gap:1px 8px; padding:7px 0; }
+  body > main.rc { width:auto; max-width:none; margin:0; padding-left:12px; padding-right:12px; box-sizing:border-box; }
+  .rc-go li { grid-template-columns:minmax(0,1fr) auto; gap:0 10px; padding:8px 0; }
+  .rc-go .when, .rc-go .unit, .rc-go .note { grid-column:1; overflow-wrap:anywhere; }
+  .rc-go .when { font-weight:500; }
+  .rc-go .rc-tag { grid-column:2; grid-row:1 / span 2; }
+  .rc-go .note { grid-column:1 / -1; }
   .rc-go li + li { border-top:1px dashed var(--line); }
-  .rc-go .note { grid-column:2 / -1; font-size:.88rem; }
   .rc-go .note:empty { display:none; }
   .rc-tag { font-size:.76rem; padding:3px 8px; }
   .rc-jump a { padding:0 11px; font-size:.92rem; }
   .rc-towns.town-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
   .rc-towns .town-card__media { height:72px; aspect-ratio:auto; }
   .rc-towns .town-card__label { font-size:.82rem; padding:8px 2px; }
+}
+
+/* Note about District 14 Control */
+.rc-d14 { margin:0; padding:10px 14px; background:#ffd54a; color:#17191d; line-height:1.4; }
+.rc-d14 a { color:inherit; font-weight:800; white-space:nowrap; }
+
+/* Cards retyped as text */
+.rc-alarm { display:grid; grid-template-columns:8.5rem minmax(0,1fr); border-top:1px solid var(--line); }
+.rc-alarm:first-child { border-top:0; }
+.rc-alarm > h3 { margin:0; padding:12px 14px; font-size:1.05rem; background:var(--bg); }
+.rc-alarm > h3 small { display:block; margin-top:2px; font-size:.8rem; }
+.rc-alarm.phase > h3 { background:#ffd54a; }
+.rc-parts { display:flex; flex-wrap:wrap; gap:8px 24px; padding:10px 14px; }
+.rc-part { flex:1 1 15rem; min-width:0; }
+.rc-part:first-child { flex-grow:2; }
+.rc-part h4 { margin:0 0 3px; font-size:.8rem; color:#444a54; }
+.rc-part h4.scene { color:var(--red); }
+.rc-part h4.cover { color:#1f4e8c; }
+.rc-lines { margin:0; line-height:1.45; }
+.rc-lines > div { display:flex; flex-wrap:wrap; column-gap:8px; padding:1px 0; }
+.rc-lines dt { color:#555b66; }
+.rc-lines dt::after { content:":"; }
+.rc-lines dd { margin:0; font-weight:700; min-width:0; overflow-wrap:break-word; }
+.rc-lines dd a { color:inherit; white-space:nowrap; }
+.rc-lines mark { display:inline-block; padding:0 5px; border-radius:4px; background:#fbe3ff; box-shadow:inset 0 0 0 2px #c92fd4; color:var(--ink); }
+.rc-more { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap:14px 24px; padding:14px; border-top:4px solid var(--ink); }
+.rc-more h3 { margin:0 0 4px; font-size:1rem; }
+.rc-open.plain { cursor:pointer; }
+.rc-open.plain .rc-hint { min-height:44px; box-sizing:border-box; text-decoration:underline; }
+@media (max-width:600px) {
+  .rc-alarm { display:block; }
+  .rc-alarm > h3 { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:7px 14px; }
+  .rc-alarm > h3 small { margin:0; }
+  .rc-part { flex-basis:100%; }
 }

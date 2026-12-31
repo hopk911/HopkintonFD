@@ -83,6 +83,79 @@
     return box;
   }
 
+  // Note for cards that print an older District 14 contact
+  function d14(card) {
+    const p = el('p', 'rc-d14');
+    const a = el('a', '', window.D14_CONTROL.phone);
+    a.href = 'tel:' + window.D14_CONTROL.phone;
+    p.append(el('b', '', 'District 14 Control is now ' + window.D14_CONTROL.name + ', '), a, '. This card still lists ' + card.o + ' for District 14.');
+    return p;
+  }
+
+  // Text with phone numbers to tap and Hopkinton marked
+  function rich(node, text) {
+    text.split(/(\d{3}-\d{3}-\d{4})/).forEach((part, i) => {
+      if (i % 2) {
+        const a = el('a', '', part);
+        a.href = 'tel:' + part;
+        node.append(a);
+      } else if (/hopk/i.test(part)) node.append(el('mark', '', part));
+      else if (part) node.append(part);
+    });
+    return node;
+  }
+  // A list of "label: value" lines. Neighbors with the same label share a line.
+  function lines(pairs) {
+    const dl = el('dl', 'rc-lines');
+    const groups = new Map();
+    pairs.forEach(([label, value]) => {
+      if (!groups.has(label)) groups.set(label, []);
+      groups.get(label).push(value);
+    });
+    groups.forEach((values, label) => {
+      const row = el('div');
+      if (label) row.append(el('dt', '', label));
+      const dd = el('dd');
+      values.forEach((v, i) => { dd.append(rich(el('span'), v)); if (i < values.length - 1) dd.append(', '); });
+      row.append(dd);
+      dl.append(row);
+    });
+    return dl;
+  }
+  const nth = n => n + ({ 1: 'st', 2: 'nd', 3: 'rd' }[n] || 'th') + ' alarm';
+
+  // A card retyped as text, one block for each alarm
+  function typed(x) {
+    const box = el('div', 'rc-text');
+    x.rows.forEach(([alarm, ...cells]) => {
+      const row = el('div', 'rc-alarm');
+      const h = el('h3', '', nth(alarm));
+      if (+alarm === x.phase) { row.classList.add('phase'); h.append(el('small', '', 'Phase two begins')); }
+      row.append(h);
+      const places = [...new Set(x.cols.map(c => c[0]))];
+      const parts = el('div', 'rc-parts');
+      places.forEach(place => {
+        const pairs = cells.map((v, i) => [x.cols[i][1], v, x.cols[i][0]]).filter(p => p[1] && p[2] === place);
+        if (!pairs.length) return;
+        const part = el('div', 'rc-part');
+        if (places.length > 1) part.append(el('h4', place === 'To the scene' ? 'scene' : place.startsWith('Station cover') ? 'cover' : '', place));
+        part.append(lines(place === 'Special call' ? pairs.map(p => ['', p[1]]) : pairs));
+        parts.append(part);
+      });
+      row.append(parts);
+      box.append(row);
+    });
+    const more = el('div', 'rc-more');
+    x.lists.forEach(([title, pairs]) => {
+      const part = el('div');
+      part.append(el('h3', '', title), lines(pairs));
+      more.append(part);
+    });
+    box.append(more);
+    box.append(el('p', 'rc-foot', [x.note, 'Retyped from the original card. If they ever differ, go by the original.'].filter(Boolean).join(' ')));
+    return box;
+  }
+
   // When does Hopkinton go?
   if (!town.slug.startsWith('hopkinton')) {
     const panel = el('section', 'rc-panel');
@@ -114,7 +187,7 @@
       } else g.append(el('div', 'note', 'Hopkinton is not named on this card.'));
       panel.append(g);
     });
-    panel.append(el('p', 'rc-foot', 'Copied from the cards below. If they ever differ, go by the card.'));
+    panel.append(el('p', 'rc-foot', 'Copied from the run cards. If they ever differ, go by the original card.'));
     page.append(panel);
   }
 
@@ -137,9 +210,15 @@
     const open = el('button', 'rc-open');
     open.type = 'button';
     open.setAttribute('aria-label', 'Open ' + c.t + ' full screen');
-    open.append(crop(c, town.name + ' run card, ' + c.t), el('span', 'rc-hint', 'Tap to enlarge'));
+    if (c.x) {
+      open.classList.add('plain');
+      open.append(el('span', 'rc-hint', 'See the original card'));
+    } else open.append(crop(c, town.name + ' run card, ' + c.t), el('span', 'rc-hint', 'Tap to enlarge'));
     open.addEventListener('click', () => show(c));
-    s.append(head, open);
+    s.append(head);
+    if (c.o) s.append(d14(c));
+    if (c.x) s.append(typed(c.x));
+    s.append(open);
     page.append(s);
   });
 
@@ -184,6 +263,8 @@
     sheet = crop(c, town.name + ' run card, ' + c.t);
     sheet.firstChild.draggable = false;
     stage.replaceChildren(sheet);
+    view.querySelector('.rc-d14')?.remove();
+    if (c.o) bar.after(d14(c));
     view.showModal();
     document.body.style.overflow = 'hidden';
     sheet.style.width = fit() + 'px';
