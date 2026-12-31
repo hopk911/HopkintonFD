@@ -5,18 +5,69 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>ERG — Hopkinton Fire Department</title>
-<link href="styles.css" rel="stylesheet"/><link href="grid.css" rel="stylesheet"/><link href="mobile.css" rel="stylesheet"/>
+<link href="styles.css" rel="stylesheet"/><link href="grid.css" rel="stylesheet"/><link href="mobile.css" rel="stylesheet"/><link href="erg.css?v=1" rel="stylesheet"/>
 </head>
 <body class="page-erg">
 <div id="header-placeholder" data-src="/HopkintonFD/partials/header.html"></div>
-<main class="container">
-<h1 class="section-title"><a href="pdf/ERG2024.pdf">Emergency Response Guidebook (ERG)</a></h1>
-<section class="erg-viewer">
-<iframe height="800px" src="pdf/ERG2024.pdf" style="border:none;" width="100%">
-        This browser does not support PDFs. Please download the PDF to view it:
-        <a href="pdf/ERG2024.pdf">Download ERG PDF</a>.
-      </iframe>
+<main class="container erg">
+<h1 class="section-title">Emergency Response Guidebook (ERG)</h1>
+
+<section id="erg-home">
+<input id="erg-search" type="search" placeholder="ID number or material name" aria-label="Search by ID number or material name" autocomplete="off" autocapitalize="off" spellcheck="false">
+<p class="erg-hint">Use the 4-digit number on the placard, orange panel or shipping papers.</p>
+<div id="erg-results" aria-live="polite"></div>
+
+<div id="erg-start">
+<h2>Common materials</h2>
+<div class="erg-quick" id="erg-quick"></div>
+
+<h2>No number or name?</h2>
+<p class="erg-hint">Match the placard, rail car or trailer, then enter the circled guide number.</p>
+<form class="erg-guide-form" id="erg-guide-form"><label for="erg-guide-no">Guide number</label><input id="erg-guide-no" inputmode="numeric" maxlength="3" placeholder="111 to 174" autocomplete="off"><button type="submit">Open</button><span id="erg-guide-msg" role="status"></span></form>
+<details class="erg-box"><summary>Placards and labels</summary><p>Use this only when the ID number or shipping name is not available. If more than one placard applies, start with the most conservative guide. Use Guide 111 for a DANGER or DANGEROUS placard, or when the material is not known. (ERG page 7)</p><a href="images/erg/placards-1.png"><img loading="lazy" src="images/erg/placards-1.png" alt="Placard table, ERG page 8"></a><a href="images/erg/placards-2.png"><img loading="lazy" src="images/erg/placards-2.png" alt="Placard table, ERG page 9"></a></details>
+<details class="erg-box"><summary>Rail cars</summary><p>Last resort, if the material cannot be identified by any other means. (ERG page 10)</p><a href="images/erg/rail-1.png"><img loading="lazy" src="images/erg/rail-1.png" alt="Rail car chart, ERG page 10"></a><a href="images/erg/rail-2.png"><img loading="lazy" src="images/erg/rail-2.png" alt="Rail car chart, ERG page 11"></a><a href="images/erg/rail-3.png"><img loading="lazy" src="images/erg/rail-3.png" alt="Rail car chart, ERG page 12"></a></details>
+<details class="erg-box"><summary>Road trailers</summary><p>Last resort, if the material cannot be identified by any other means. (ERG page 13)</p><a href="images/erg/road-1.png"><img loading="lazy" src="images/erg/road-1.png" alt="Road trailer chart, ERG page 13"></a><a href="images/erg/road-2.png"><img loading="lazy" src="images/erg/road-2.png" alt="Road trailer chart, ERG page 14"></a><a href="images/erg/road-3.png"><img loading="lazy" src="images/erg/road-3.png" alt="Road trailer chart, ERG page 15"></a></details>
+
+<h2>Reference</h2>
+<details class="erg-box" id="erg-firstaid"><summary>General first aid</summary>
+<ul>
+<li>Call 911 or emergency medical service.</li>
+<li>Ensure that medical personnel are aware of the material(s) involved, take precautions to protect themselves and avoid contamination.</li>
+<li>Move victim to fresh air if it can be done safely.</li>
+<li>Administer oxygen if breathing is difficult.</li>
+<li>If victim is not breathing:
+<ul>
+<li>DO NOT perform mouth-to-mouth resuscitation; the victim may have ingested or inhaled the substance.</li>
+<li>If equipped and pulse detected, wash face and mouth, then give artificial respiration using a proper respiratory medical device (bag-valve mask, pocket mask equipped with a one-way valve or other device).</li>
+<li>If no pulse detected or no respiratory medical device available, provide continuous compressions. Conduct a pulse check every two minutes or monitor for any signs of spontaneous respirations.</li>
+</ul></li>
+<li>Remove and isolate contaminated clothing and shoes.</li>
+<li>For minor skin contact, avoid spreading material on unaffected skin.</li>
+<li>In case of contact with substance, remove immediately by flushing skin or eyes with running water for at least 20 minutes.</li>
+<li>For severe burns, immediate medical attention is required.</li>
+<li>Effects of exposure (inhalation, ingestion, or skin contact) to substance may be delayed.</li>
+<li>Keep victim calm and warm.</li>
+<li>Keep victim under observation.</li>
+<li>For further assistance, contact your local Poison Control Center.</li>
+<li>Note: Basic Life Support (BLS) and Advanced Life Support (ALS) should be done by trained professionals.</li>
+</ul><p class="erg-src">ERG page 150</p></details>
+<details class="erg-box" id="erg-phones"><summary>Emergency phone numbers</summary>
+<ul class="erg-phones">
+<li><span>CHEMTREC</span><a href="tel:+18004249300">1-800-424-9300</a></li>
+<li><span>CHEMTEL</span><a href="tel:+18882553924">1-888-255-3924</a></li>
+<li><span>INFOTRAC</span><a href="tel:+18005355053">1-800-535-5053</a></li>
+<li><span>Verisk 3E</span><a href="tel:+18004518346">1-800-451-8346</a></li>
+<li><span>National Response Center</span><a href="tel:+18004248802">1-800-424-8802</a></li>
+<li><span>Poison Control</span><a href="tel:+18002221222">1-800-222-1222</a></li>
+</ul><p class="erg-src">Use the number on the shipping papers first. ERG page 386 and inside back cover.</p></details>
+<details class="erg-box"><summary>BLEVE table for LPG tanks</summary><p>Use with caution. The data are approximate, and times can vary from situation to situation. (ERG pages 358 and 359)</p><a href="images/erg/bleve.png"><img loading="lazy" src="images/erg/bleve.png" alt="BLEVE table, ERG page 359"></a></details>
+<details class="erg-box"><summary>All guides, 111 to 174</summary><div id="erg-guides"></div></details>
+<p class="erg-pdf"><a href="pdf/ERG2024.pdf">Open the full 2024 ERG (PDF)</a></p>
+</div>
 </section>
+
+<section id="erg-view" hidden></section>
+<noscript><p><a href="pdf/ERG2024.pdf">Open the full 2024 ERG (PDF)</a></p></noscript>
 </main>
 <footer class="site-footer">
 <div class="container">
@@ -24,5 +75,7 @@
 </div>
 </footer>
 <script src="js/include-header.js"></script>
+<script src="js/erg-data.js?v=1"></script>
+<script src="js/erg.js?v=1"></script>
 </body>
 </html>
