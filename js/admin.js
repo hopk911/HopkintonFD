@@ -4,12 +4,17 @@
   const REPO = 'https://api.github.com/repos/hopk911/HopkintonFD';
   const RAW = 'https://raw.githubusercontent.com/hopk911/HopkintonFD/main/';
   const PAGES = [
-    { name: 'Ambulance 1', file: 'ambulance1-equipment.html', photos: 'images/ambulance1', kits: true },
     { name: 'Engine 1', file: 'engine1-equipment.html', photos: 'images/engine1', twin: 'Engine 2' },
     { name: 'Engine 2', file: 'engine2-equipment.html', photos: 'images/engine2', twin: 'Engine 1' },
     { name: 'Ladder 1', file: 'ladder1-equipment.html', photos: 'images/ladder1' },
+    { name: 'Tanker 3', file: 'tanker3-equipment.html', photos: 'images/tanker3', kits: true },
+    { name: 'Rescue 1', file: 'rescue1-equipment.html', photos: 'images/rescue1', kits: true },
     { name: 'Brush 6', file: 'brush6-equipment.html', photos: 'images/brush6', kits: true },
-    { name: 'Brush 11', file: 'Brush11-equipment.html', photos: 'images/brush11', kits: true }
+    { name: 'Brush 11', file: 'Brush11-equipment.html', photos: 'images/brush11', kits: true },
+    { name: 'Squad 1', file: 'squad1-equipment.html', photos: 'images/squad1', kits: true },
+    { name: 'Boats', file: 'boats-equipment.html', photos: 'images/boats', kits: true, sides: [] },
+    { name: 'Ambulance 1', file: 'ambulance1-equipment.html', photos: 'images/ambulance1', kits: true },
+    { name: 'Ambulance 2', file: 'ambulance2-equipment.html', photos: 'images/ambulance2', kits: true, sides: ['Driver\'s Side', 'Passenger Side'] }
   ];
   const LABELS = ['Min Quantity', 'Quantity'];
   const EMPTY = '<p>Supplies for this cabinet will be added soon.</p>\n';
@@ -277,6 +282,7 @@
 
   /* ---------- Editor state ---------- */
   let page = PAGES[0];
+  let open = '';        // address name of the page being edited, empty on the start screen
   let base = null;      // { sha, html, cabinets } as last read from or saved to GitHub
   let cabinets = [];    // what is on screen
   let current = '';     // id of the open cabinet
@@ -415,7 +421,7 @@
     for (let n = 2; taken.has(id.toLowerCase()); n++) id = stem + '-' + n;
     return id;
   }
-  const sideNames = () => cabinets.length ? Array.from(new Set(cabinets.map(c => c.tab))) : ['Driver\'s Side', 'Officer\'s Side', 'Front & Rear', 'Cab & Top'];
+  const sideNames = () => cabinets.length ? Array.from(new Set(cabinets.map(c => c.tab))) : page.sides || ['Driver\'s Side', 'Officer\'s Side', 'Front & Rear', 'Cab & Top'];
   function openCabinetBox(c) {
     $('cab-title').textContent = c ? 'Move ' + tidy(c.button) + ' to another side' : 'Add cabinet';
     $('cab-name-row').hidden = !!c;
@@ -423,7 +429,7 @@
     $('cab-side').replaceChildren(...sideNames().map(t => el('option', { value: t, textContent: t })), el('option', { value: '', textContent: 'New side…' }));
     if (c) $('cab-side').value = c.tab;
     $('cab-new').value = '';
-    $('cab-new-row').hidden = true;
+    $('cab-new-row').hidden = !!$('cab-side').value;
     $('cab-msg').textContent = '';
     $('cab-ok').textContent = c ? 'Move' : 'Add';
     $('cab-form').onsubmit = e => {
@@ -437,7 +443,7 @@
       change(() => {
         if (c) {
           cabinets = regroup([...cabinets.filter(x => x !== c), c]);
-          c.tab = side;
+          setSide(c, side);
           cabinets = regroup(cabinets);
           return;
         }
@@ -454,6 +460,29 @@
     };
     $('cabinet-box').showModal();
     if (!c) $('cab-name').focus();
+  }
+  // "Driver's Side: Trauma Cabinet" follows when Driver's Side gets a new name
+  function setSide(c, side) {
+    const plain = x => x.replace(/’/g, "'").toLowerCase();
+    if (!c.locked && plain(c.title).startsWith(plain(c.tab)) && !/^\w/.test(c.title.slice(c.tab.length))) c.title = side + c.title.slice(c.tab.length);
+    c.tab = side;
+  }
+  function openSideBox(old) {
+    $('side-title').textContent = 'Rename ' + old;
+    $('side-name').value = old;
+    $('side-msg').textContent = '';
+    $('side-form').onsubmit = e => {
+      e.preventDefault();
+      const name = tidy($('side-name').value);
+      const taken = cabinets.some(c => c.tab !== old && c.tab.toLowerCase() === name.toLowerCase());
+      if (!name || taken) { $('side-msg').textContent = name ? 'There is already a side with that name.' : 'Type a name.'; return; }
+      $('side-box').close();
+      if (name === old) return;
+      change(() => cabinets.forEach(c => { if (c.tab === old) setSide(c, name); }));
+      say('Renamed ' + old + ' to ' + name + '. Press Save to put it on the site.', true);
+    };
+    $('side-box').showModal();
+    $('side-name').select();
   }
   function deleteCabinet(c) {
     const count = c.tables.reduce((n, t) => n + t.groups.reduce((m, g) => m + g.items.length, 0), 0);
@@ -472,7 +501,8 @@
     return el('div', { className: 'ad-row' },
       button('← Move earlier', '', () => change(() => swap(cabinets, i, i - 1)), !near(i - 1)),
       button('Move later →', '', () => change(() => swap(cabinets, i, i + 1)), !near(i + 1)),
-      button('Change side', '', () => openCabinetBox(c)),
+      button('Move to another side', '', () => openCabinetBox(c)),
+      button('Rename “' + c.tab + '”', '', () => openSideBox(c.tab)),
       button('Delete cabinet', '', () => deleteCabinet(c)));
   }
   function draw(movedId) {
@@ -497,7 +527,7 @@
       return;
     }
     work.append(el('div', { className: 'ad-card ad-cab' }, photoButton(c.photo, tidy(c.title)),
-      el('div', { className: 'ad-cab-fields' }, field('Heading', c, 'title'), field('Button name', c, 'button'),
+      el('div', { className: 'ad-cab-fields' }, field('Heading', c, 'title'), field('Cabinet name (on its button)', c, 'button'),
         ...(c.photo.note === null ? [] : [field('Words under the photo', c.photo, 'note')])), cabinetTools(c)));
     c.tables.forEach((t, i) => {
       const count = t.groups.reduce((n, g) => n + g.items.length, 0);
@@ -722,12 +752,69 @@
     key = value;
     // Every key can read a public site, so test writing with a scrap that never appears on the site
     await api('/git/blobs', { content: 'Admin page sign-in check', encoding: 'utf-8' });
-    await load();
     sessionStorage.setItem(store, key);
     if (keep) localStorage.setItem(store, key);
     $('signin').hidden = true;
+    $('signout').hidden = false;
+    await route();
+  }
+
+  /* ---------- Start screen and moving between pages ---------- */
+  const slug = p => p.name.toLowerCase().replace(/\s+/g, '');
+  const back = document.querySelector('.back-btn'); // made by js/include-header.js
+  function showList(message) {
+    open = '';
+    base = null;
+    cabinets = [];
+    undo = [];
+    $('list-msg').textContent = message || '';
+    $('editor').hidden = true;
+    $('list').hidden = false;
+    if (back) back.hidden = true;
+  }
+  // The address decides what is open (admin.html#engine1), so the browser's own Back button works too
+  async function route() {
+    if (!key) return;
+    const want = PAGES.find(p => '#' + slug(p) === location.hash.toLowerCase());
+    const name = want ? slug(want) : '';
+    if (name === open && (name || !$('list').hidden)) return;
+    if (busy || (dirty() && !confirm('Leave this page and lose the changes you have not saved?'))) {
+      history.pushState(null, '', '#' + open);
+      $('page').value = PAGES.indexOf(page);
+      return;
+    }
+    clearTimeout(liveTimer);
+    document.querySelectorAll('dialog[open]').forEach(d => d.close());
+    say('');
+    if (!want) { showList(); window.scrollTo(0, 0); return; }
+    page = want;
+    photoList = null;
+    current = '';
+    // Nothing can be edited until the new page is in, so a change can't land on the wrong truck
+    busy = true;
+    $('list').inert = true;
+    $('list-msg').textContent = '';
+    refreshBar('Loading…');
+    let failed = '';
+    try { await load(); } catch (e) { failed = page.name + ' could not be opened. ' + e.message; }
+    busy = false;
+    $('list').inert = false;
+    if (failed) { history.replaceState(null, '', location.pathname); showList(failed); return; }
+    open = name;
+    $('page').value = PAGES.indexOf(page);
+    $('list').hidden = true;
     $('editor').hidden = false;
+    if (back) back.hidden = false;
     draw();
+    window.scrollTo(0, 0);
+    // The address may have changed while the page was loading
+    route();
+  }
+  window.addEventListener('hashchange', route);
+  if (back) {
+    back.hidden = true;
+    back.href = '#';
+    back.textContent = '← All apparatus';
   }
   function signOut() {
     if (dirty() && !confirm('Sign out and lose the changes you have not saved?')) return;
@@ -749,22 +836,13 @@
   });
 
   /* ---------- Buttons ---------- */
-  PAGES.forEach((p, i) => $('page').append(el('option', { value: i, textContent: p.name })));
-  $('page').onchange = async () => {
-    const back = PAGES.indexOf(page);
-    if (dirty() && !confirm('Leave this page and lose the changes you have not saved?')) { $('page').value = back; return; }
-    page = PAGES[$('page').value];
-    photoList = null;
-    clearTimeout(liveTimer);
-    say('');
-    current = '';
-    // Nothing can be edited until the new page is in, so a change can't land on the wrong truck
-    busy = true;
-    refreshBar('Loading…');
-    try { await load(); } catch (e) { page = PAGES[back]; $('page').value = back; say(e.message); }
-    busy = false;
-    draw();
-  };
+  PAGES.forEach((p, i) => {
+    $('page').append(el('option', { value: i, textContent: p.name }));
+    const label = el('div', { className: 'town-card__label', textContent: p.name });
+    $('list-grid').append(el('a', { className: 'town-card', href: '#' + slug(p) },
+      el('div', { className: 'town-card__media' }, el('img', { alt: '', src: 'images/' + slug(p) + '.jpg' })), label));
+  });
+  $('page').onchange = () => { location.hash = slug(PAGES[$('page').value]); };
   $('cabinet').onchange = () => { current = $('cabinet').value; say(''); draw(); };
   $('save').onclick = save;
   $('undo').onclick = () => { if (undo.length) { cabinets = JSON.parse(undo.pop()); typing = null; say(''); draw(); } };

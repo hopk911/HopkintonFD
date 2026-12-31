@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https://raw.githubusercontent.com; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Site Admin — Hopkinton Fire Department</title>
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="admin.css?v=3">
+<link rel="stylesheet" href="admin.css?v=4">
 </head>
 <body class="admin">
 <div id="header-placeholder" data-src="/HopkintonFD/partials/header.html"></div>
@@ -37,6 +37,12 @@
 </details>
 </section>
 
+<section id="list" hidden>
+<p class="ad-lead">Pick what you want to edit.</p>
+<p id="list-msg" class="ad-msg" role="alert"></p>
+<div id="list-grid" class="town-grid"></div>
+</section>
+
 <section id="editor" hidden>
 <div class="ad-bar">
 <strong id="state" role="status"></strong>
@@ -57,9 +63,9 @@
 <div class="ad-foot">
 <button id="history" class="ad-btn" type="button">Earlier versions</button>
 <a id="view" class="ad-btn" target="_blank" rel="noopener">View live page</a>
-<button id="signout" class="ad-btn" type="button">Sign out</button>
 </div>
 </section>
+<div class="ad-foot"><button id="signout" class="ad-btn" type="button" hidden>Sign out</button></div>
 </main>
 
 <dialog id="history-box" class="ad-dialog">
@@ -72,10 +78,19 @@
 <h2 id="cab-title">Add cabinet</h2>
 <form id="cab-form">
 <div id="cab-name-row"><label for="cab-name">Cabinet name</label><input id="cab-name" type="text" maxlength="40" autocomplete="off"></div>
-<div><label for="cab-side">Side of the truck</label><select id="cab-side"></select></div>
-<div id="cab-new-row"><label for="cab-new">Name of the new side</label><input id="cab-new" type="text" maxlength="30" autocomplete="off"></div>
+<div><label for="cab-side">Side or section</label><select id="cab-side"></select></div>
+<div id="cab-new-row"><label for="cab-new">Name of the new side or section</label><input id="cab-new" type="text" maxlength="30" autocomplete="off"></div>
 <p id="cab-msg" class="ad-msg" role="alert"></p>
 <div class="ad-row"><button id="cab-ok" class="ad-btn ad-primary" type="submit">Add</button><button class="ad-btn" type="button" data-close>Cancel</button></div>
+</form>
+</dialog>
+<dialog id="side-box" class="ad-dialog">
+<h2 id="side-title">Rename side</h2>
+<form id="side-form">
+<label for="side-name">New name</label><input id="side-name" type="text" maxlength="30" autocomplete="off">
+<p>This changes the tab at the top of the page, and the heading of each cabinet that starts with the old name.</p>
+<p id="side-msg" class="ad-msg" role="alert"></p>
+<div class="ad-row"><button class="ad-btn ad-primary" type="submit">Rename</button><button class="ad-btn" type="button" data-close>Cancel</button></div>
 </form>
 </dialog>
 <dialog id="photo-box" class="ad-dialog">
@@ -90,6 +105,6 @@
 <input id="file" type="file" accept="image/jpeg,image/png,image/webp" hidden>
 
 <script src="js/include-header.js"></script>
-<script src="js/admin.js?v=3"></script>
+<script src="js/admin.js?v=4"></script>
 </body>
 </html>

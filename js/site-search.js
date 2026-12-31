@@ -1,6 +1,6 @@
 // Home page search: reads the equipment and SOP pages, so results stay current when those pages change.
 (function () {
-  const TRUCKS = [['Engine 1', 'engine1-equipment.html'], ['Engine 2', 'engine2-equipment.html'], ['Ladder 1', 'ladder1-equipment.html'], ['Ambulance 1', 'ambulance1-equipment.html'], ['Brush 6', 'brush6-equipment.html'], ['Brush 11', 'Brush11-equipment.html']];
+  const TRUCKS = [['Engine 1', 'engine1-equipment.html'], ['Engine 2', 'engine2-equipment.html'], ['Ladder 1', 'ladder1-equipment.html'], ['Tanker 3', 'tanker3-equipment.html'], ['Rescue 1', 'rescue1-equipment.html'], ['Brush 6', 'brush6-equipment.html'], ['Brush 11', 'Brush11-equipment.html'], ['Squad 1', 'squad1-equipment.html'], ['Boats', 'boats-equipment.html'], ['Ambulance 1', 'ambulance1-equipment.html'], ['Ambulance 2', 'ambulance2-equipment.html']];
   const box = document.getElementById('site-search');
   const out = document.getElementById('search-results');
   if (!box || !out) return;

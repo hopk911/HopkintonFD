@@ -62,3 +62,4 @@
   .ad-item .ad-photo:has(~ .ad-link) { grid-row:1; }
   .ad-tools, .ad-link { grid-column:1 / -1; }
 }
+.ad-lead { text-align:center; margin:0 0 16px; }

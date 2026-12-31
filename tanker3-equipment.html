@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Tanker 3 Equipment — Hopkinton Fire Department</title>
+<link href="styles.css" rel="stylesheet"/><link href="ambulance.css" rel="stylesheet"/>
+</head>
+<body>
+<div id="header-placeholder" data-src="/HopkintonFD/partials/header.html"></div>
+<main>
+
+<section class="container">
+<h1 class="section-title">Tanker 3 Equipment</h1>
+<nav aria-label="Compartment navigation" class="compartment-nav">
+<ul class="comp-links">
+</ul>
+</nav>
+<hr class="section-divider"/>
+<p class="no-cabinets" style="text-align:center">Equipment for this truck will be added soon.</p>
+<div id="compartment-frame">
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="site-footer">
+<div class="container">
+<p><strong>© Hopkinton Fire Department</strong></p>
+</div>
+</footer>
+<!-- Image Modal -->
+<div class="modal" id="imgModal">
+<div class="modal-content-wrapper">
+<span class="close"></span>
+<img alt="" class="modal-content" id="modalImage"/>
+<div id="caption"></div>
+</div>
+</div>
+<!-- JavaScript -->
+<script>
+			// Modal
+			const modal = document.getElementById("imgModal");
+			const modalImg = document.getElementById("modalImage");
+			const captionText = document.getElementById("caption");
+			const spanClose = document.querySelector(".close");
+
+			function attachImageHandlers(scope=document){
+				scope.querySelectorAll(".info-table img, .comp-photo img").forEach(img => {
+					img.addEventListener("click", function() {
+						modal.style.display = "block";
+						modalImg.src = this.src;
+						captionText.textContent = this.alt;
+					});
+				});
+			}
+
+			spanClose.onclick = () => modal.style.display = "none";
+			window.onclick = (e) => { if (e.target === modal) modal.style.display = "none"; };
+
+			// -------- Compartment switching --------
+			const frame = document.getElementById("compartment-frame");
+			const sections = Array.from(frame.querySelectorAll(".comp-section"));
+
+			function showSection(id){
+				sections.forEach(sec => { sec.hidden = (sec.id !== id); });
+				document.querySelectorAll("[data-target]").forEach(a =>
+				a.classList.toggle("active", a.dataset.target === id)
+				);
+				document.querySelectorAll(".comp-menu a[data-target]").forEach(a => {
+					const isCurrent = a.dataset.target === id;
+					a.classList.toggle("current", isCurrent);
+					if (isCurrent) a.setAttribute("aria-current", "page");
+					else a.removeAttribute("aria-current");
+				});
+				attachImageHandlers(document.getElementById(id));
+			}
+
+			// The "added soon" line goes away once the page has cabinets
+			if (sections.length) document.querySelector(".no-cabinets").remove();
+
+			// No default view on load
+			sections.forEach(sec => sec.hidden = true);
+
+			// Click delegation for nav
+			document.addEventListener("click", (e) => {
+				const el = e.target.closest("[data-target]");
+				if (!el) return;
+				e.preventDefault();
+				const target = el.getAttribute("data-target");
+				showSection(target);
+
+				// auto close dropdown if inside one
+				const dropdown = el.closest(".comp-dropdown");
+				if (dropdown){
+					dropdown.classList.remove("open");
+					dropdown.querySelector(".comp-btn").setAttribute("aria-expanded", "false");
+				}
+			});
+
+			// Dropdown toggle
+			document.querySelectorAll(".comp-btn").forEach(btn => {
+				btn.addEventListener("click", () => {
+					const expanded = btn.getAttribute("aria-expanded") === "true";
+					document.querySelectorAll(".comp-btn").forEach(b => b.setAttribute("aria-expanded", "false"));
+					document.querySelectorAll(".comp-dropdown").forEach(li => li.classList.remove("open"));
+					if (!expanded){
+						btn.setAttribute("aria-expanded", "true");
+						btn.parentElement.classList.add("open");
+					}
+				});
+			});
+
+			// Close dropdown when clicking outside
+			document.addEventListener("click", (e) => {
+				if (!e.target.closest(".comp-dropdown")){
+					document.querySelectorAll(".comp-btn").forEach(b => b.setAttribute("aria-expanded", "false"));
+					document.querySelectorAll(".comp-dropdown").forEach(li => li.classList.remove("open"));
+				}
+			});
+		</script>
+<script src="js/include-header.js"></script>
+</body>
+</html>
