@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https://raw.githubusercontent.com; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Site Admin — Hopkinton Fire Department</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin">
+<div id="header-placeholder" data-src="/HopkintonFD/partials/header.html"></div>
+<main class="container">
+<h1 class="section-title">Site Admin</h1>
+
+<section id="signin" class="ad-card" hidden>
+<h2>Sign in</h2>
+<p>Paste your GitHub key to edit the site. The key is kept in this browser and is only sent to GitHub.</p>
+<form id="signin-form">
+<label for="key">GitHub key</label>
+<input id="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…" required>
+<label class="ad-check"><input id="remember" type="checkbox"> Keep me signed in on this device</label>
+<button class="ad-btn ad-primary" type="submit">Sign in</button>
+</form>
+<p id="signin-msg" class="ad-msg" role="alert"></p>
+<details>
+<summary>How to get a key</summary>
+<ol>
+<li>Open <a href="https://github.com/settings/personal-access-tokens/new?name=HFD%20website%20admin&amp;description=Edits%20the%20crew%20website&amp;expires_in=366&amp;contents=write" target="_blank" rel="noopener">GitHub's new key page</a> and sign in as hopk911.</li>
+<li>Under <b>Repository access</b>, choose <b>Only select repositories</b>, then pick <b>HopkintonFD</b>.</li>
+<li>Under <b>Permissions</b>, check that <b>Contents</b> says <b>Read and write</b>. Leave everything else alone.</li>
+<li>Click <b>Generate token</b>, copy the key, and paste it above. GitHub shows it only once.</li>
+</ol>
+<p>Treat the key like a password. If it is ever lost or seen by someone else, delete it on GitHub and make a new one.</p>
+</details>
+</section>
+
+<section id="editor" hidden>
+<div class="ad-bar">
+<strong id="state" role="status"></strong>
+<button id="undo" class="ad-btn" type="button">Undo</button>
+<button id="save" class="ad-btn ad-primary" type="button">Save to site</button>
+<p id="msg" class="ad-msg" role="alert"></p>
+</div>
+<div class="ad-card ad-pick">
+<div><label for="page">Page</label><select id="page"></select></div>
+<div><label for="cabinet">Cabinet</label><select id="cabinet"></select></div>
+</div>
+<div id="work"></div>
+<div class="ad-foot">
+<button id="history" class="ad-btn" type="button">Earlier versions</button>
+<a id="view" class="ad-btn" target="_blank" rel="noopener">View live page</a>
+<button id="signout" class="ad-btn" type="button">Sign out</button>
+</div>
+</section>
+</main>
+
+<dialog id="history-box" class="ad-dialog">
+<h2>Earlier versions</h2>
+<p>Opening one loads it here to look over. The site does not change until you press Save.</p>
+<div id="history-list"></div>
+<button class="ad-btn" type="button" data-close>Close</button>
+</dialog>
+<dialog id="photo-box" class="ad-dialog">
+<h2>Change photo</h2>
+<button id="photo-upload" class="ad-btn ad-primary" type="button">Upload a new photo</button>
+<button id="photo-none" class="ad-btn" type="button">Use “no image”</button>
+<button class="ad-btn" type="button" data-close>Cancel</button>
+<h3>Or pick one already on the site</h3>
+<input id="photo-find" type="search" placeholder="Search photo names" aria-label="Search photo names">
+<div id="photo-grid"></div>
+</dialog>
+<input id="file" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+
+<script src="js/include-header.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
