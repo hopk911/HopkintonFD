@@ -1,0 +1,58 @@
+/* Run cards: main page and town pages */
+.rc { padding-bottom:24px; }
+.rc-search { width:100%; box-sizing:border-box; min-height:48px; padding:0 14px; font-size:16px; border:2px solid var(--ink); border-radius:8px; background:#fff; }
+.rc-heading { font-size:1.2rem; margin:22px 0 12px; padding-bottom:6px; border-bottom:3px solid var(--red); }
+.rc-none { text-align:center; padding:20px 0; font-weight:600; }
+.rc [hidden] { display:none !important; }
+
+.rc-panel { background:#fff; border:1px solid var(--line); border-radius:8px; margin:0 0 16px; overflow:hidden; }
+.rc-panel h2 { margin:0; padding:12px 14px; font-size:1.15rem; background:var(--ink); color:#fff; border-bottom:4px solid var(--red); }
+.rc-group { padding:10px 14px 12px; border-top:1px solid var(--line); }
+.rc-group:first-of-type { border-top:0; }
+.rc-group h3 { margin:0 0 6px; font-size:1rem; }
+.rc-group h3 a { color:var(--ink); }
+.rc-go { list-style:none; margin:0; padding:0; }
+.rc-go li { display:grid; grid-template-columns:9.5rem 11rem 7.5rem 1fr; gap:4px 12px; align-items:center; padding:5px 0; }
+.rc-go .when { font-weight:700; }
+.rc-go .unit { font-weight:700; }
+.rc-go .note { color:#555b66; font-size:.92rem; }
+.rc-tag { justify-self:start; padding:3px 9px; border-radius:12px; font-size:.82rem; font-weight:700; white-space:nowrap; }
+.rc-tag.scene { background:var(--red); color:#fff; }
+.rc-tag.cover { background:#1f4e8c; color:#fff; }
+.rc-go li.rc-calls { display:block; line-height:1.4; }
+.rc-foot { margin:0; padding:10px 14px; background:var(--bg); border-top:1px solid var(--line); font-size:.92rem; color:#444a54; }
+
+.rc-jump { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 16px; }
+.rc-jump a { display:flex; align-items:center; min-height:44px; padding:0 14px; background:#fff; border:1px solid var(--line); border-radius:6px; color:var(--ink); font-weight:700; text-decoration:none; }
+.rc-jump a:hover { border-color:var(--red); }
+
+.rc-card { margin:0 0 22px; background:#fff; border:1px solid var(--line); border-radius:8px; overflow:hidden; scroll-margin-top:10px; }
+.rc-card header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:2px 12px; padding:12px 14px; border-bottom:4px solid var(--red); }
+.rc-card h2 { margin:0; font-size:1.15rem; }
+.rc-date { color:#555b66; font-size:.92rem; }
+.rc-open { display:block; width:100%; padding:0; border:0; background:#fff; cursor:zoom-in; position:relative; }
+.rc-open .rc-hint { display:block; padding:9px; border-top:1px solid var(--line); background:var(--bg); color:var(--ink); font:700 .9rem system-ui,sans-serif; }
+.rc-crop { display:block; position:relative; overflow:hidden; width:100%; }
+.rc-crop img { position:absolute; max-width:none; height:auto; }
+
+/* Full screen card */
+.rc-view { position:fixed; inset:0; width:100%; height:100%; max-width:none; max-height:none; margin:0; padding:0; border:0; background:#17191d; overflow:hidden; }
+.rc-view[open] { display:flex; flex-direction:column; }
+.rc-bar { display:flex; align-items:center; gap:8px; padding:calc(8px + env(safe-area-inset-top, 0px)) 10px 8px; color:#fff; border-bottom:4px solid var(--red); }
+.rc-bar b { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.rc-bar button { min-width:44px; min-height:44px; padding:0 12px; border:0; border-radius:6px; background:#fff; color:var(--ink); font:700 1.05rem system-ui,sans-serif; cursor:pointer; }
+.rc-bar .rc-close { background:var(--red); color:#fff; }
+.rc-stage { flex:1; min-height:0; overflow:auto; display:flex; touch-action:pan-x pan-y; -webkit-overflow-scrolling:touch; cursor:grab; }
+.rc-stage .rc-crop { flex:none; margin:auto; background:#fff; user-select:none; -webkit-user-select:none; }
+
+@media (max-width:600px) {
+  .rc-go li { grid-template-columns:6.4rem 1fr auto; gap:1px 8px; padding:7px 0; }
+  .rc-go li + li { border-top:1px dashed var(--line); }
+  .rc-go .note { grid-column:2 / -1; font-size:.88rem; }
+  .rc-go .note:empty { display:none; }
+  .rc-tag { font-size:.76rem; padding:3px 8px; }
+  .rc-jump a { padding:0 11px; font-size:.92rem; }
+  .rc-towns.town-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+  .rc-towns .town-card__media { height:72px; aspect-ratio:auto; }
+  .rc-towns .town-card__label { font-size:.82rem; padding:8px 2px; }
+}
