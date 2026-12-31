@@ -1,0 +1,17 @@
+/* Run card editor */
+.ac-pick { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.ac-pick .ac-wide { grid-column:1 / -1; margin:0; }
+.admin textarea { width:100%; min-height:88px; padding:8px 10px; font:inherit; font-size:16px; color:var(--ink); background:#fff; border:1px solid #b9bec7; border-radius:6px; box-sizing:border-box; }
+.admin textarea:focus-visible { outline:3px solid #1556c0; outline-offset:1px; }
+#work .rc-g td { cursor:pointer; }
+#work .rc-g td:hover { box-shadow:inset 0 0 0 2px #1556c0; }
+#work .rc-g td:focus-visible { outline:3px solid #1556c0; outline-offset:-3px; }
+#work .rc-g td.changed { box-shadow:inset 0 0 0 3px #1a9a47; }
+#work .rc-foot { border-bottom:0; }
+.ac-colors { border:0; margin:12px 0 0; padding:0; }
+.ac-colors legend { font-size:.8rem; font-weight:700; color:#5b616b; padding:0; margin:0 0 6px; }
+#box-colors { display:flex; flex-wrap:wrap; gap:8px; }
+.ac-color { width:44px; height:44px; border:1px solid #777; border-radius:6px; cursor:pointer; font:700 1.1rem system-ui,sans-serif; }
+.ac-color[aria-pressed=true] { outline:3px solid #1556c0; outline-offset:2px; }
+.ac-rows { border-top:1px solid var(--line); padding-top:12px; }
+@media (max-width:600px) { .ac-pick { padding:12px; gap:10px; } }

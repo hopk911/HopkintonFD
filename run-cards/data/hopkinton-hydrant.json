@@ -1,0 +1,30 @@
+{"cards":[
+{"id":1,"t":"Hydrant area","b":"Hydrant","d":"12/1/2024",
+"pic":{"n":1,"s":[2200,1838],"c":[149,148,1895,1144]},
+"split":["A1:J2","A3:E16","B+F3:G16","B+H3:J16","A17:E19","F17:J19","A20:E21","F20:J21"],
+"w":[11,11,10,10,10,10,10,10,10,10],
+"st":[{"z":1},{},{"l":1},{"bg":"000000","fg":"FFFFFF"},{"bg":"D90000","fg":"FFFFFF"},{"bg":"E69625","fg":"FFFFFF","n":1},{"bg":"DCE8D4"},{"n":1},{"fg":"D00000","n":1},{"bg":"CBD6F5","fg":"D00000","n":1},{"bg":"CBD6F5","n":1},{"fg":"0000C8","n":1},{"bg":"DCE8D4","n":1},{"bg":"FFFF3E","n":1},{"nb":1},{"bg":"E2AF6D"},{"bg":"E2AF6D","n":1},{"bg":"ABC1F1"},{"bg":"ABC1F1","n":1},{"bg":"A2C27F"}],
+"rows":[
+[["Hopkinton Fire Department",0,10,1],null,null,null,null,null,null,null,null,null],
+[["Hydrant Area Run Card",1,7,1],null,null,null,null,null,null,["Date Approved: Decemebr 1, 2024",2,3,1],null,null],
+[["CAD ALARM LEVEL",1],["Alarms",1],["Engine Companies",3,3,1],null,null,["Ladder/Rescue",4,2,1],null,["Special Unit",5,2,1],null,["Cover Co.",6]],
+[["1",1],["1st Alarm",1],["Hopkinton",7],["Ashland (Auto Aid)",8],["Southborough (Auto Aid)",8],["Hopkinton",7],["Westborough Truck 1 (Auto Aid)",8],["Replace any unavailable Auto Aid unit an Upton Engine or Tower",9,2,1],null,["",6]],
+[["2",1],["Working Fire",1],["Upton (If not used to fill Auto Aid)",10],["",1],["Milford (RIT)",7],["",1],["",1],["Bellingham Ambulance",11],["Eversource Electric",7],["Hopedale",12]],
+[["3",1],["2nd Alarm",1],["Hopedale",7],["Bellingham",7],["",1],["Framingham",7],["",1],["Milford Air Supply",7],["Notify Water Department",7],["Medway",12]],
+[["4",1],["3th Alarm",1],["Medway",7],["Marlborough",7],["",1],["Grafton",7],["",1],["DFS REHAB",7],["Car 14",7],["Holliston",12]],
+[["Transfer All Mutual Aid Requests to District 14 Control",13,10,1],null,null,null,null,null,null,null,null,null],
+[["5",1],["4th Alarm",1],["Holliston",7],["Northborough",7],["",1],["Northbridge",7],["",1],["District 14 DAT",7],["",1],["Franklin",12]],
+[["6",1],["5th Alarm",1],["Franklin",7],["Sherborn",7],["",1],["",1],["",1],["",1],["",1],["Shrewsbury",12]],
+[["7",1],["6th Alarm",1],["Shrewsbury",7],["Natick",7],["",1],["",1],["",1],["",1],["",1],["Uxbridge",12]],
+[["8",1],["7th Alarm",1],["Uxbridge",7],["Sudbury",7],["",1],["Hudson",7],["",1],["",1],["",1],["Wayland",12]],
+[["9",1],["8th Alarm",1],["Wayland",7],["Auburn",7],["",1],["",1],["",1],["",1],["",1],["Mendon",12]],
+[["CAD Unit Recomendations up to 8th Alarm only",13,10,1],null,null,null,null,null,null,null,null,null],
+[["10",1],["9th Alarm",1],["Mendon",7],["Norfolk",7],["",1],["",1],["",1],["",1],["",1],["Sutton",12]],
+[["",14,10,1],null,null,null,null,null,null,null,null,null],
+[["Confrimed - MAYDAY (Trapped, Lost or Unaccounted Firefighter)",15,10,1],null,null,null,null,null,null,null,null,null],
+[["Dispatchers Mayday Instructions",15,1,2],["Upgrade to next Alarm",16,1,2],["Next arriving Engine will be the new RIT",16,1,2],["Framingham Rescue 1",16,1,2],["Milford Ambulance",16,1,2],["Worcester EMS\n508-421-5705",16,1,2],["Place Life Flight on Standby",16,1,2],["If Mayday is due structural collapse",17,3,1],null,null],
+[null,null,null,null,null,null,null,["Activate D-14 Tech. Rescue Team",18],["Hopkinton DPW Vac Truck",18],["Hopkinton DPW Backhoe",18]],
+[["Specialized Equipment That May Be Requested",19,10,1],null,null,null,null,null,null,null,null,null],
+[["Box 4 Worcester Canteen\n508-799-3473",7],["State Hazmat Team\n877-385-0822",7],["Incident Command Unit",7],["Grafton Truck 6 (Air Supply)",7],["Medway Dry Chemical Unit",7],["Sherbon Engine 2 (5,000' 5\")",7],["Boxborough Hose Wagon (5,000' 5\")",7],["Sutton (Mobile Vent Unit)",7],["Upton Foam Trailer",7],["Westborough Foam Trailer",7]]
+]}
+]}

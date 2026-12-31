@@ -865,6 +865,9 @@
     $('list-grid').append(el('a', { className: 'town-card', href: '#' + slug(p) },
       el('div', { className: 'town-card__media' }, el('img', { alt: '', src: 'images/' + slug(p) + '.jpg' })), label));
   });
+  // The run cards have an editor of their own, which uses the same key
+  $('list-grid').append(el('a', { className: 'town-card', href: 'admin-cards.html' },
+    el('div', { className: 'town-card__media' }, el('img', { alt: '', src: 'images/run-cards.jpg' })), el('div', { className: 'town-card__label', textContent: 'Run Cards' })));
   $('page').onchange = () => { location.hash = slug(PAGES[$('page').value]); };
   $('cabinet').onchange = () => { current = $('cabinet').value; say(''); draw(); };
   $('save').onclick = save;

@@ -1,4 +1,5 @@
-/* Run cards: builds the main page (run-cards.html) and each town page (run-card.html?town=...) from js/run-cards-data.js */
+/* Run cards: builds the main page (run-cards.html) and each town page (run-card.html?town=...).
+   Towns: js/run-cards-data.js. Cards: run-cards/data/TOWN.json. Tables: js/run-card-grid.js. */
 (function () {
   const TOWNS = window.RUN_CARDS || [];
   const el = (tag, cls, text) => {
@@ -21,7 +22,7 @@
       const img = el('img');
       img.loading = 'lazy';
       img.alt = '';
-      img.src = file(t, 'station.jpg');
+      img.src = t.noimg ? 'images/engine1/noimage.jpg' : file(t, 'station.jpg');
       media.append(img);
       a.append(media, el('div', 'town-card__label', t.name));
       (t.slug.startsWith('hopkinton') ? own : towns).append(a);
@@ -61,13 +62,13 @@
   }
   document.title = town.name + ' Run Cards — Hopkinton Fire Department';
   page.append(el('h1', 'section-title', town.name + ' Run Cards'));
+  const G = window.RunCardGrid;
+  const mark = !town.slug.startsWith('hopkinton');
 
-  const isMap = c => /map$/i.test(c.t);
-  const TAGS = { scene: 'To the scene', cover: 'Station cover' };
-
-  function crop(card, label) {
-    const [sw, sh] = card.s;
-    const [x, y, w, h] = card.c;
+  // The part of the original picture inside its white border
+  function crop(pic, label) {
+    const [sw, sh] = pic.s;
+    const [x, y, w, h] = pic.c;
     const box = el('span', 'rc-crop');
     box.style.aspectRatio = w + ' / ' + h;
     const img = el('img');
@@ -75,7 +76,7 @@
     img.width = sw;
     img.height = sh;
     img.loading = 'lazy';
-    img.src = file(town, town.pre + card.n + '.jpg');
+    img.src = file(town, town.pre + pic.n + '.jpg');
     img.style.width = (sw / w * 100) + '%';
     img.style.left = (-x / w * 100) + '%';
     img.style.top = (-y / h * 100) + '%';
@@ -91,180 +92,86 @@
     p.append(el('b', '', 'District 14 Control is now ' + window.D14_CONTROL.name + ', '), a, '. This card still lists ' + card.o + ' for District 14.');
     return p;
   }
+  const OLD = 'This is the original picture. Changes made since then are only on the text card. Hopkinton Engine 3 is now Tanker 3.';
 
-  // Text with phone numbers to tap
-  function rich(node, text) {
-    text.split(/(\d{3}-\d{3}-\d{4})/).forEach((part, i) => {
-      if (i % 2) {
-        const a = el('a', '', part);
-        a.href = 'tel:' + part;
-        node.append(a);
-      } else if (part) node.append(part);
-    });
-    return node;
-  }
-  // A card retyped as text in its original grid: one table on a computer, split into its parts on a phone
-  function typed(x) {
-    const td = (text, cls, span) => {
-      const n = rich(el('td', cls), text || '');
-      if (/hopk/i.test(text)) n.classList.add('hk');
-      if (span) n.colSpan = span;
-      return n;
-    };
-    const table = (cls, rows) => {
-      const t = el('table', 'rc-g ' + cls);
-      const b = el('tbody');
-      rows.forEach(cells => { const r = el('tr'); r.append(...cells); b.append(r); });
-      t.append(b);
-      return t;
-    };
-    const has = a => a.some(Boolean);
-    const COLOR = { rd: 'green red', y: 'yellow', b: 'blue', g: 'green', w: '' };
-    const wide = Math.max(...x.notes.map(n => n.length)) - 1;
-    const notes = ([c, ...t]) => {
-      while (t.length > 1 && /hopk/i.test(t[0]) && !t[t.length - 1]) t.pop();
-      return t.map((v, i) => td(v, COLOR[c], i === t.length - 1 ? wide - i : 0));
-    };
-    const half = (cells, side, alarm) => cells.map((v, i) => td(v, side === 0 && i === x.blue ? 'blue' : +alarm === x.yellow && x.yellow ? 'yellow' : ''));
-    const heads = side => x.head[side].map(v => td(v, 'head'));
-    const subs = side => x.sub[side].map((v, i) => td(v, 'small' + (side === 0 && i === x.blue ? ' blue' : '')));
-    const box = el('div', 'rc-text');
-
-    // Computer
-    const bar = () => td('', 'bar');
-    const info = x.info.flatMap(([l, v]) => [td(l, 'small'), td(v, /\d{3}-\d{4}/.test(v) ? 'num' : 'small')]);
-    const top = [td(x.name, 'name', 3), info[0], info[1], bar(), info[2]];
-    if (info[4]) { info[3].colSpan = 2; info[5].colSpan = wide; top.push(info[3], info[4], info[5]); }
-    else { info[3].colSpan = 3; top.push(info[3], td('', '', wide)); }
-    const rows = [top,
-      [td('DIST.14', 'small'), td(x.title[0], 'left', 4), bar(), td(x.title[1], 'left', 4), td('NOTES', '', wide)],
-      [td('ALARM', 'small'), ...heads(0), bar(), ...heads(1), ...notes(x.notes[0])],
-      [td(''), ...subs(0), bar(), ...subs(1), ...notes(x.notes[1])],
-      ...x.rows.map(([a, l, r], i) => [td(a, 'alarm'), ...half(l, 0, a), bar(), ...half(r, 1, a), ...notes(x.notes[i + 2])])];
-    x.foot.forEach((f, i) => rows.push([i === 0 ? td(x.note, 'left', 10) : td(i === 1 ? x.add : '', 'left green', 10), ...notes(f)]));
-    if (x.foot.length === 1) rows.push([td(x.add, 'left green', 10 + wide)]);
-    if (!x.dist) rows[1][0].textContent = '';
-    box.append(table('rc-full', rows));
-
-    // Phone: columns, rows and halves that are blank on the card are left out
-    const split = el('div', 'rc-split');
-    split.append(table('', [[td(x.name, 'name'), td(x.info[0].join('\n'), 'small')],
-      x.info.slice(1).map(([l, v]) => { const n = td(l + '\n' + v, 'small num2'); if (x.info.length === 2) n.colSpan = 2; return n; })]));
-    [0, 1].forEach(side => {
-      const used = x.head[side].map((h, i) => h || x.rows.some(r => r[side + 1][i]));
-      const keep = a => a.filter((v, i) => used[i]);
-      const live = x.rows.filter(r => has(r[side + 1]) || r[0]);
-      if (!x.rows.some(r => has(r[side + 1]))) {
-        split.append(table('', [[td(x.title[side], 'left')], [td('Blank on this card', 'small')]]));
-        return;
-      }
-      const n = used.filter(Boolean).length + 1;
-      const out = [[td(x.title[side], 'left', n)], [td(x.rows[0][0] ? '#' : '', 'small'), ...keep(heads(side))]];
-      if (has(x.sub[side])) out.push([td(''), ...keep(subs(side))]);
-      live.forEach(r => out.push([td(r[0], 'alarm'), ...keep(half(r[side + 1], side, r[0]))]));
-      split.append(table('rc-half n' + n, out));
-    });
-    const list = [...x.notes, ...x.foot].filter(n => has(n.slice(1)));
-    const last = [[td('NOTES', '', wide)], ...list.map(notes), [td(x.note, 'small', wide)]];
-    if (x.add) last.push([td(x.add, 'left small green', wide)]);
-    split.append(table('', last));
-    box.append(split);
-
-    if (x.more) box.append(table('rc-phones', x.more.map(r => r.map((v, i) => td(v, 'yellow' + (i ? ' left' : ''))))));
-    if (x.odd) box.append(el('p', 'rc-foot', x.odd));
-    return box;
+  let cards = [];
+  // Type size for the tables that are on screen now
+  function fitAll() {
+    page.querySelectorAll('.rc-card:not([hidden]) .rc-g').forEach(t => { if (t.offsetParent) G.fit(t, t.closest('.rc-full') ? 13.5 : 14, 7); });
   }
 
-  // When every card is text, buttons at the top show one card at a time
-  const tabs = town.cards.every(c => c.x);
-  if (tabs) page.classList.add('rc-wide');
-  let summary;
-
-  // When does Hopkinton go?
-  if (!town.slug.startsWith('hopkinton')) {
-    const panel = el('section', 'rc-panel');
-    panel.append(el('h2', '', 'When does Hopkinton go?'));
-    town.cards.filter(c => !isMap(c)).forEach(c => {
-      const g = el('div', 'rc-group');
-      const h = el('h3');
-      const a = el('a', '', c.t);
-      a.href = '#card-' + c.n;
-      h.append(a);
-      g.append(h);
-      if (c.h.length) {
-        const ul = el('ul', 'rc-go');
-        c.h.filter(r => r[2] !== 'call').forEach(([when, unit, where, note]) => {
-          const li = el('li');
-          li.append(el('span', 'when', when), el('span', 'unit', unit), el('span', 'rc-tag ' + where, TAGS[where]), el('span', 'note', note));
-          ul.append(li);
-        });
-        const calls = c.h.filter(r => r[2] === 'call').map(([when, unit, , note]) => {
-          const more = [when === 'Special call' ? '' : when, note].filter(Boolean).join(', ');
-          return unit + (more ? ' (' + more + ')' : '');
-        });
-        if (calls.length) {
-          const li = el('li', 'rc-calls');
-          li.append(el('b', '', 'If called: '), calls.join('; '));
-          ul.append(li);
-        }
-        g.append(ul);
-      } else g.append(el('div', 'note', 'Hopkinton is not named on this card.'));
-      panel.append(g);
-    });
-    panel.append(el('p', 'rc-foot', 'Copied from the run cards. If they ever differ, go by the original card.'));
-    if (tabs) summary = panel; else page.append(panel);
-  }
-
-  if (town.cards.length > 1) {
-    const nav = el('nav', tabs ? 'rc-jump rc-tabs' : 'rc-jump');
-    nav.setAttribute('aria-label', tabs ? 'Choose a card' : 'Jump to a card');
-    town.cards.forEach(c => {
-      const a = el('a', '', tabs ? c.x.b : c.t);
-      a.href = '#card-' + c.n;
-      nav.append(a);
-    });
-    page.append(nav);
-  }
-
-  town.cards.forEach(c => {
-    const s = el('section', 'rc-card');
-    s.id = 'card-' + c.n;
-    const head = el('header');
-    head.append(el('h2', '', c.t), el('span', 'rc-date', c.d ? 'Card dated ' + c.d : isMap(c) ? '' : 'No date on this card'));
-    const open = el('button', 'rc-open');
-    open.type = 'button';
-    open.setAttribute('aria-label', 'Open ' + c.t + ' full screen');
-    if (c.x) {
-      open.classList.add('plain');
-      open.append(el('span', 'rc-hint', 'See the original picture'));
-    } else open.append(crop(c, town.name + ' run card, ' + c.t), el('span', 'rc-hint', 'Tap to enlarge'));
-    open.addEventListener('click', () => show(c));
-    s.append(head);
-    if (c.o) s.append(d14(c));
-    if (c.x) s.append(typed(c.x));
-    s.append(open);
-    page.append(s);
-  });
-
-  if (summary) page.append(summary);
-  if (tabs) {
-    const pick = () => {
-      const now = town.cards.find(c => '#card-' + c.n === location.hash) || town.cards[0];
-      town.cards.forEach((c, i) => {
-        document.getElementById('card-' + c.n).hidden = c !== now;
-        const a = document.querySelectorAll('.rc-tabs a')[i];
-        if (c === now) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+  function build(data) {
+    cards = data.cards;
+    if (cards.some(c => c.rows)) page.classList.add('rc-wide');
+    if (cards.length > 1) {
+      const nav = el('nav', 'rc-jump rc-tabs');
+      nav.setAttribute('aria-label', 'Choose a card');
+      cards.forEach(c => {
+        const a = el('a', '', c.b);
+        a.href = '#card-' + c.id;
+        nav.append(a);
       });
+      page.append(nav);
+    }
+    cards.forEach(c => {
+      const s = el('section', 'rc-card');
+      s.id = 'card-' + c.id;
+      const head = el('header');
+      head.append(el('h2', '', c.t), el('span', 'rc-date', c.d ? 'Card dated ' + c.d : c.rows ? 'No date on this card' : ''));
+      s.append(head);
+      if (c.o) s.append(d14(c));
+      if (c.rows) {
+        const wide = el('div', 'rc-full');
+        wide.append(G.full(c, { mark }));
+        const small = el('div', 'rc-split');
+        G.split(c, { mark }).forEach(t => { const w = el('div'); w.append(t); small.append(w); });
+        s.append(wide, small);
+        if (c.m) s.append(el('p', 'rc-foot', c.m));
+      }
+      if (c.pic) {
+        const open = el('button', 'rc-open');
+        open.type = 'button';
+        open.setAttribute('aria-label', 'Open ' + c.t + ' full screen');
+        if (c.rows) {
+          open.classList.add('plain');
+          open.append(el('span', 'rc-hint', 'See the original picture'));
+        } else open.append(crop(c.pic, town.name + ' run card, ' + c.t), el('span', 'rc-hint', 'Tap to enlarge'));
+        open.addEventListener('click', () => show(c));
+        s.append(open);
+      }
+      page.append(s);
+    });
+    const pick = () => {
+      const now = cards.find(c => '#card-' + c.id === location.hash) || cards[0];
+      cards.forEach((c, i) => {
+        document.getElementById('card-' + c.id).hidden = c !== now;
+        const a = document.querySelectorAll('.rc-tabs a')[i];
+        if (a && c === now) a.setAttribute('aria-current', 'true'); else if (a) a.removeAttribute('aria-current');
+      });
+      fitAll();
     };
-    document.querySelectorAll('.rc-tabs a, .rc-panel a').forEach(a => a.addEventListener('click', e => {
+    document.querySelectorAll('.rc-tabs a').forEach(a => a.addEventListener('click', e => {
       e.preventDefault();
       history.replaceState(null, '', a.getAttribute('href'));
       pick();
-      if (a.closest('.rc-panel')) document.querySelector('.rc-tabs').scrollIntoView();
     }));
     window.addEventListener('hashchange', pick);
     pick();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
   }
+
+  // The cards are read fresh each time, so a change saved in the admin page shows on the next visit
+  const wait = page.appendChild(el('p', 'rc-none', 'Loading the run cards…'));
+  fetch('run-cards/data/' + town.slug + '.json', { cache: 'no-cache' })
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(data => { wait.remove(); build(data); })
+    .catch(() => {
+      wait.textContent = 'The run cards could not be loaded. Check your connection. ';
+      const a = el('a', '', 'Try again');
+      a.href = location.href;
+      a.addEventListener('click', e => { e.preventDefault(); location.reload(); });
+      wait.append(a);
+    });
 
   /* ===== Full screen, with zoom ===== */
   const view = el('dialog', 'rc-view');
@@ -288,7 +195,7 @@
   document.body.append(view);
 
   let sheet, card, scale = 1;
-  const fit = () => Math.min(stage.clientWidth, stage.clientHeight * card.c[2] / card.c[3]);
+  const fit = () => Math.min(stage.clientWidth, stage.clientHeight * card.pic.c[2] / card.pic.c[3]);
   // Change the size and keep the spot at (x, y) on the screen where it is
   function zoom(to, x, y) {
     const before = sheet.getBoundingClientRect();
@@ -304,17 +211,21 @@
     card = c;
     scale = 1;
     name.textContent = town.name + ': ' + c.t;
-    sheet = crop(c, town.name + ' run card, ' + c.t);
+    sheet = crop(c.pic, town.name + ' run card, ' + c.t);
     sheet.firstChild.draggable = false;
     stage.replaceChildren(sheet);
-    view.querySelector('.rc-d14')?.remove();
-    if (c.o) bar.after(d14(c));
+    view.querySelectorAll('.rc-d14').forEach(n => n.remove());
+    if (c.rows) bar.after(el('p', 'rc-d14', OLD));
     view.showModal();
     document.body.style.overflow = 'hidden';
     sheet.style.width = fit() + 'px';
   }
   view.addEventListener('close', () => { document.body.style.overflow = ''; stage.replaceChildren(); });
-  window.addEventListener('resize', () => { if (view.open) sheet.style.width = fit() * scale + 'px'; });
+  let width = innerWidth;
+  window.addEventListener('resize', () => {
+    if (view.open) sheet.style.width = fit() * scale + 'px';
+    if (innerWidth !== width) { width = innerWidth; fitAll(); }
+  });
 
   // Two fingers to zoom
   let pinch = null;
@@ -353,8 +264,4 @@
   });
   window.addEventListener('mouseup', () => { drag = null; });
   stage.addEventListener('wheel', e => { e.preventDefault(); zoom(scale * Math.exp(-e.deltaY / 400), e.clientX, e.clientY); }, { passive: false });
-
-  // The cards are built after the page loads, so go to the one named in the address
-  const target = location.hash && document.getElementById(location.hash.slice(1));
-  if (target && !tabs) target.scrollIntoView();
 })();

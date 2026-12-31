@@ -5,21 +5,6 @@
 .rc-none { text-align:center; padding:20px 0; font-weight:600; }
 .rc [hidden] { display:none !important; }
 
-.rc-panel { background:#fff; border:1px solid var(--line); border-radius:8px; margin:0 0 16px; overflow:hidden; }
-.rc-panel h2 { margin:0; padding:12px 14px; font-size:1.15rem; background:var(--ink); color:#fff; border-bottom:4px solid var(--red); }
-.rc-group { padding:10px 14px 12px; border-top:1px solid var(--line); }
-.rc-group:first-of-type { border-top:0; }
-.rc-group h3 { margin:0 0 6px; font-size:1rem; }
-.rc-group h3 a { color:var(--ink); }
-.rc-go { list-style:none; margin:0; padding:0; }
-.rc-go li { display:grid; grid-template-columns:9.5rem 11rem 7.5rem 1fr; gap:4px 12px; align-items:center; padding:5px 0; }
-.rc-go .when { font-weight:700; }
-.rc-go .unit { font-weight:700; }
-.rc-go .note { color:#555b66; font-size:.92rem; }
-.rc-tag { justify-self:start; padding:3px 9px; border-radius:12px; font-size:.82rem; font-weight:700; white-space:nowrap; }
-.rc-tag.scene { background:var(--red); color:#fff; }
-.rc-tag.cover { background:#1f4e8c; color:#fff; }
-.rc-go li.rc-calls { display:block; line-height:1.4; }
 .rc-foot { margin:0; padding:10px 14px; background:var(--bg); border-top:1px solid var(--line); font-size:.92rem; color:#444a54; }
 
 .rc-jump { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 16px; }
@@ -47,14 +32,6 @@
 
 @media (max-width:600px) {
   body > main.rc { width:auto; max-width:none; margin:0; padding-left:12px; padding-right:12px; box-sizing:border-box; }
-  .rc-go li { grid-template-columns:minmax(0,1fr) auto; gap:0 10px; padding:8px 0; }
-  .rc-go .when, .rc-go .unit, .rc-go .note { grid-column:1; overflow-wrap:anywhere; }
-  .rc-go .when { font-weight:500; }
-  .rc-go .rc-tag { grid-column:2; grid-row:1 / span 2; }
-  .rc-go .note { grid-column:1 / -1; }
-  .rc-go li + li { border-top:1px dashed var(--line); }
-  .rc-go .note:empty { display:none; }
-  .rc-tag { font-size:.76rem; padding:3px 8px; }
   .rc-jump a { padding:0 11px; font-size:.92rem; }
   .rc-towns.town-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
   .rc-towns .town-card__media { height:72px; aspect-ratio:auto; }
@@ -65,45 +42,32 @@
 .rc-d14 { margin:0; padding:10px 14px; background:#ffd54a; color:#17191d; line-height:1.4; }
 .rc-d14 a { color:inherit; font-weight:800; white-space:nowrap; }
 
-/* Cards retyped as text, in the grid and colors of the original */
-.rc-tabs { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; }
-.rc-tabs a, .rc .rc-tabs a { justify-content:center; padding:0 2px; font-size:.9rem; }
+/* Cards as text, in the grid and colors of the original. The type size is set by js/run-card-grid.js. */
+.rc-tabs { display:grid; grid-template-columns:repeat(auto-fit,minmax(88px,1fr)); gap:6px; }
+.rc-tabs a, .rc .rc-tabs a { justify-content:center; padding:0 4px; font-size:.9rem; text-align:center; line-height:1.15; }
 .rc-tabs a[aria-current] { background:var(--ink); border-color:var(--ink); color:#fff; }
-.rc-text { padding:10px; }
-.rc-g { width:100%; margin:0; border-collapse:separate; border-spacing:0; background:#fff; border:solid #000; border-width:2px 1px 1px 2px; }
-.rc .rc-g td { height:32px; padding:6px 5px; border:solid #000; border-width:0 1px 1px 0; color:#000; font-size:14px; font-weight:700; line-height:1.2; text-align:center; white-space:pre-line; }
-.rc .rc-g td a { color:inherit; white-space:nowrap; }
-.rc .rc-g .left, .rc .rc-g .name { text-align:left; }
-.rc .rc-g .name { font-size:21px; }
-.rc .rc-g .small { font-size:12px; }
-.rc .rc-g .num { font-size:18px; white-space:nowrap; }
-.rc .rc-g .num2 a { font-size:17px; }
-.rc .rc-g .head { background:#d40000; color:#fff; }
-.rc .rc-full .head { min-width:58px; box-sizing:border-box; }
-.rc .rc-g .alarm { background:#bfbfbf; font-size:16px; }
-.rc .rc-g .blue { background:#a8c9ff; }
-.rc .rc-g .yellow { background:#ffff3e; }
-.rc .rc-g .green { background:#dcffcc; }
-.rc .rc-g .red { color:#c40000; }
-.rc .rc-g .bar { width:9px; padding:0; background:#222; }
-.rc .rc-g .hk { box-shadow:inset 0 0 0 3px #d048d8; }
+.rc-full, .rc-split { padding:10px; }
 .rc-split { display:none; }
-.rc-phones { margin-top:12px; }
-.rc .rc-g.rc-phones { width:auto; }
+.rc-g { width:100%; margin:0; border-collapse:separate; border-spacing:0; background:#fff; border:solid #000; border-width:2px 1px 1px 2px; font-size:13px; font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; }
+.rc-g td, .rc .rc-g td { height:2.1em; padding:.35em .3em; border:solid #000; border-width:0 1px 1px 0; color:#000; font-size:1em; font-weight:700; line-height:1.2; text-align:center; vertical-align:middle; white-space:pre-line; }
+.rc-g td a { color:inherit; white-space:nowrap; }
+.rc-g td .nw { white-space:nowrap; }
+.rc-g td.n, .rc .rc-g td.n { font-weight:500; }
+.rc-g td.l, .rc .rc-g td.l { text-align:left; }
+.rc-g td.z, .rc .rc-g td.z { font-size:1.3em; }
+.rc-g td.nb, .rc .rc-g td.nb { border-color:transparent; }
+.rc-g td.v span { writing-mode:vertical-rl; margin:auto; }
+.rc-g td.hk { box-shadow:inset 0 0 0 3px #d048d8; }
 .rc-open.plain { cursor:pointer; }
 .rc-open.plain .rc-hint { min-height:44px; box-sizing:border-box; text-decoration:underline; }
 @media (min-width:1100px) { body > main.rc-wide { width:min(1240px,96%); max-width:none; } }
 @media (max-width:1099px) {
-  .rc-full { display:none; }
-  .rc-split { display:grid; gap:12px; }
+  .rc .rc-full { display:none; }
+  .rc-split { display:grid; gap:12px; grid-template-columns:minmax(0,1fr); }
 }
 @media (max-width:600px) {
   .rc-wide .rc-card { margin-left:-6px; margin-right:-6px; }
-  .rc-text { padding:4px; }
-  .rc .rc-half td { padding:7px 1px; font-size:min(3.08vw,13px); letter-spacing:-.3px; }
-  .rc .rc-half .head { font-size:min(2.8vw,12px); }
-  .rc .rc-half .alarm { padding:0 1px; font-size:14px; }
-  .rc .rc-half .left { padding-left:6px; font-size:14px; }
-  .rc .rc-half.n2 td, .rc .rc-half.n3 td, .rc .rc-half.n4 td { font-size:min(3.7vw,14px); }
-  .rc .rc-half.n4 .head { font-size:min(3.2vw,13px); }
+  .rc-split { padding:4px; }
+  .rc .rc-split .rc-g td { padding:.5em .1em; letter-spacing:-.2px; }
+  .rc .rc-split .rc-g td.l { padding-left:.35em; }
 }

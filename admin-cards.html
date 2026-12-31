@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Edit Run Cards — Hopkinton Fire Department</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="admin.css?v=4">
+<link rel="stylesheet" href="run-cards.css?v=6">
+<link rel="stylesheet" href="admin-cards.css?v=1">
+</head>
+<body class="admin">
+<div id="header-placeholder" data-src="/HopkintonFD/partials/header.html"></div>
+<main class="container rc rc-wide">
+<h1 class="section-title">Edit Run Cards</h1>
+
+<section id="signin" class="ad-card" hidden>
+<h2>Sign in first</h2>
+<p>Run cards use the same sign-in as the rest of the admin page.</p>
+<p id="signin-msg" class="ad-msg" role="alert"></p>
+<a class="ad-btn ad-primary" href="admin.html">Go to sign in</a>
+</section>
+
+<section id="list" hidden>
+<p class="ad-lead">Pick a town.</p>
+<p id="list-msg" class="ad-msg" role="alert"></p>
+<div id="list-grid" class="town-grid rc-towns"></div>
+</section>
+
+<section id="editor" hidden>
+<div class="ad-bar">
+<strong id="state" role="status"></strong>
+<button id="undo" class="ad-btn" type="button">Undo</button>
+<button id="save" class="ad-btn ad-primary" type="button">Save to site</button>
+<p id="msg" class="ad-msg" role="alert"></p>
+</div>
+<div class="ad-card ac-pick">
+<div><label for="town">Town</label><select id="town"></select></div>
+<div><label for="card">Card</label><select id="card"></select></div>
+<div><label for="title">Title above the card</label><input id="title" type="text" maxlength="60" autocomplete="off"></div>
+<div><label for="date">Card date</label><input id="date" type="text" maxlength="20" autocomplete="off" placeholder="No date"></div>
+<div class="ac-wide"><label for="note">Note under the card (optional)</label><input id="note" type="text" maxlength="200" autocomplete="off"></div>
+<label id="old-row" class="ad-check ac-wide"><input id="old" type="checkbox"> <span id="old-text"></span></label>
+</div>
+<p id="help" class="ad-lead">Tap any box on the card to change it.</p>
+<div id="work" class="rc-card"></div>
+<div class="ad-foot">
+<button id="history" class="ad-btn" type="button">Earlier versions</button>
+<a id="view" class="ad-btn" target="_blank" rel="noopener">View live card</a>
+<a id="picture" class="ad-btn" target="_blank" rel="noopener">Original picture</a>
+</div>
+</section>
+</main>
+
+<dialog id="box" class="ad-dialog">
+<h2 id="box-title">Change this box</h2>
+<form id="box-form">
+<label for="box-text">Text</label>
+<textarea id="box-text" rows="3"></textarea>
+<fieldset class="ac-colors"><legend>Box color</legend><div id="box-colors"></div></fieldset>
+<div class="ad-row"><button class="ad-btn ad-primary" type="submit">Done</button><button class="ad-btn" type="button" data-close>Cancel</button></div>
+<div class="ad-row ac-rows"><button id="row-add" class="ad-btn" type="button">+ Add a blank row below</button><button id="row-cut" class="ad-btn" type="button">Delete this row</button></div>
+</form>
+</dialog>
+<dialog id="history-box" class="ad-dialog">
+<h2>Earlier versions</h2>
+<p>Opening one loads all of this town's cards as they were then. The site does not change until you press Save.</p>
+<div id="history-list"></div>
+<button class="ad-btn" type="button" data-close>Close</button>
+</dialog>
+
+<script src="js/include-header.js"></script>
+<script src="js/run-cards-data.js?v=6"></script>
+<script src="js/run-card-grid.js?v=6"></script>
+<script src="js/admin-cards.js?v=1"></script>
+</body>
+</html>
