@@ -14,7 +14,7 @@
     { name: 'Squad 1', file: 'squad1-equipment.html', photos: 'images/squad1', kits: true },
     { name: 'Boats', file: 'boats-equipment.html', photos: 'images/boats', kits: true, sides: [] },
     { name: 'Ambulance 1', file: 'ambulance1-equipment.html', photos: 'images/ambulance1', kits: true },
-    { name: 'Ambulance 2', file: 'ambulance2-equipment.html', photos: 'images/ambulance2', kits: true, sides: ['Driver\'s Side', 'Passenger Side'] }
+    { name: 'Ambulance 2', file: 'ambulance2-equipment.html', photos: 'images/ambulance2', kits: true, copyFrom: 'Ambulance 1', sides: ['Driver\'s Side', 'Passenger Side'] }
   ];
   const LABELS = ['Min Quantity', 'Quantity'];
   const EMPTY = '<p>Supplies for this cabinet will be added soon.</p>\n';
@@ -442,9 +442,8 @@
       $('cabinet-box').close();
       change(() => {
         if (c) {
-          cabinets = regroup([...cabinets.filter(x => x !== c), c]);
           setSide(c, side);
-          cabinets = regroup(cabinets);
+          cabinets = regroup([...cabinets.filter(x => x !== c), c]); // last on its new side
           return;
         }
         const id = newId(name);
@@ -495,6 +494,27 @@
     });
     say('Deleted ' + tidy(c.button) + '. Press Undo to bring it back.', true);
   }
+  async function copyList() {
+    const from = PAGES.find(p => p.name === page.copyFrom);
+    busy = true;
+    say('');
+    refreshBar('Copying…');
+    let list = null;
+    try {
+      list = readPage((await readFile(from.file, 'main')).html);
+      if (list.some(c => c.locked)) throw new Error(from.name + ' has a locked cabinet, so it cannot be copied. Ask Claude to look at it.');
+    } catch (e) { say(e.message); list = null; }
+    busy = false;
+    if (!list) { refreshBar(); return; }
+    // Item photos are shared. Cabinet photos are not, because they show the other truck.
+    const none = page.photos + '/noimage.jpg';
+    list.forEach(c => {
+      [c.photo, ...c.tables.map(t => t.photo).filter(Boolean)].forEach(p => { p.src = none; p.alt = tidy(c.button) + ' cabinet photo not available yet'; });
+      holders(c).forEach(x => { if (x.src.endsWith('/noimage.jpg')) x.src = none; });
+    });
+    change(() => { cabinets = list; current = list[0].id; });
+    say('Copied ' + list.length + ' cabinets from ' + from.name + '. Rearrange them to match ' + page.name + ', then press Save.', true);
+  }
   function cabinetTools(c) {
     const i = cabinets.indexOf(c);
     const near = n => cabinets[n] && cabinets[n].tab === c.tab;
@@ -517,7 +537,9 @@
     const work = $('work');
     work.replaceChildren();
     if (!c) {
-      work.append(el('div', { className: 'ad-card' }, 'This page has no cabinets yet. Press “+ Add cabinet” to start.'));
+      const card = el('div', { className: 'ad-card' }, 'This page has no cabinets yet. Press “+ Add cabinet” to start.');
+      if (page.copyFrom) card.append(el('p', {}, 'Or start with a copy of ' + page.copyFrom + ' and rearrange it. Nothing goes on the site until you press Save.'), button('Copy the list from ' + page.copyFrom, '', copyList, false, 'ad-primary'));
+      work.append(card);
       refreshBar();
       return;
     }
@@ -572,7 +594,8 @@
       $('photo-grid').textContent = 'Loading photos…';
       try {
         const from = page;
-        const list = await listPhotos(page, 'main');
+        const also = PAGES.find(p => p.name === page.copyFrom);
+        const list = (await Promise.all([page, ...(also ? [also] : [])].map(p => listPhotos(p, 'main')))).flat();
         if (from !== page) return;
         photoList = list.map(f => f.path).filter(p => !p.endsWith('/noimage.jpg'));
       } catch (e) { $('photo-grid').textContent = e.message; return; }
