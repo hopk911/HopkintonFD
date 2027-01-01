@@ -251,3 +251,16 @@
 .map-search button:hover { background: #1e40af; }
 /* Match toolbar, map card, legend widths */
 .map-toolbar, .map-card, .map-legend { max-width: 900px; margin-left:auto; margin-right:auto; }
+
+/* Warning notes on map pins */
+.map-warning {
+  margin: 0 0 8px;
+  padding: 8px 10px;
+  background: #fef9c3;
+  border-left: 4px solid #ca8a04;
+  border-radius: 6px;
+  color: #111827;
+}
+.hydrant-popup, .cistern-popup { overflow-wrap: break-word; }
+.map-section .map-legend { display: flex; align-items: center; gap: 10px; font-size: 15px; line-height: 1.35; }
+.map-section .map-legend svg { flex: none; }

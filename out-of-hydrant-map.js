@@ -71,7 +71,7 @@ function HFD_getSearchQuery(){
   function isOutOfHydrant(props={}){
     const vals = Object.values(props).join(" ").toLowerCase();
     // match common labels/abbreviations
-    return /out[-\s]?of[-\s]?hydrant|out[-\s]?of[-\s]?district|\booh\b|no[-\s]?hydrant/.test(vals);
+    return /out[-\s]?of[-\s]?hydrant|out[-\s]?of[-\s]?district|out[-\s]?of[-\s]?water|\booh\b|no[-\s]?hydrant/.test(vals);
   }
 
   async function fetchGeoJSON(url){

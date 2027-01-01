@@ -164,13 +164,18 @@ const location  = pick("Location","location","street_location","street_loc","Add
       .replace(/^\s*$/,"");
 // -- Clean unwanted labels from description --
 let description = descMerged
+  .replace(/<img[^>]*>/gi, "")
   .replace(/ID:\s*\S+/gi, "")
   .replace(/Description:\s*/gi, "")
   .replace(/Latitude:[^<\n]*/gi, "")
   .replace(/Longitude:[^<\n]*/gi, "")
   .replace(/<br\s*\/?>/gi, " ")
   .replace(/\s{2,}/g, " ")
+  .replace(/^[\s\/]+|[\s\/]+$/g, "")
   .trim();
+// The same text is often stored twice; show it once
+const descParts = description.split(" / ").map(s => s.trim()).filter(Boolean);
+description = descParts.filter((s, i) => descParts.indexOf(s) === i).join(" / ");
 
 
     let lat = pick("Latitude","latitude"), lon = pick("Longitude","longitude");
@@ -206,7 +211,7 @@ addRow("Coordinates", coord);
                           "Year","year",
                           "Name","name",
                           "Description","description",
-                          "Latitude","latitude","Longitude","longitude"]);
+                          "Latitude","latitude","Longitude","longitude","gx_media_links"]);
     const otherRows = [];
     for (const [k,v] of Object.entries(p)) {
   if (used.has(k)) continue;
@@ -229,7 +234,7 @@ addRow("Coordinates", coord);
         </table>
       </div>
     `;
-    l.bindPopup(html);
+    l.bindPopup(html, {maxWidth: Math.min(300, map.getSize().x - 64), minWidth: 50, maxHeight: map.getSize().y - 80});
   }
 }).addTo(map);
 

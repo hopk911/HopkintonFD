@@ -126,6 +126,13 @@ function loadLayers(map){
     </svg>`
   });
 
+  // Hydrants whose note on file says not to use them get a warning pin
+  const warnIcon = L.divIcon({
+    className:"hydrant-pin hydrant-pin--warn", iconSize:[30,30], iconAnchor:[15,15], popupAnchor:[0,-10],
+    html:`<svg viewBox="0 0 32 32" width="30" height="30"><path d="M16 3 30.5 28.5h-29z" fill="#facc15" stroke="#111827" stroke-width="2.5" stroke-linejoin="round"/><rect x="14.4" y="11" width="3.2" height="9" rx="1" fill="#111827"/><circle cx="16" cy="24" r="2" fill="#111827"/></svg>`
+  });
+  const hasWarning = p => /do not use|out of service|\boos\b/i.test(String(p?.name ?? p?.Name ?? ""));
+
   // ---- Landing Zone detector ----
   function isLandingZone(p = {}){
     const id   = String(p.hydi_id ?? p.hyd_id ?? p.ID ?? "").trim().toUpperCase();
@@ -154,7 +161,9 @@ function loadLayers(map){
         if (!keep) removed++;
         return keep;
       },
-      pointToLayer: (_, latlng) => L.marker(latlng, {icon}),
+      pointToLayer: (f, latlng) => hasWarning(f.properties)
+        ? L.marker(latlng, {icon: warnIcon, zIndexOffset: 1000})
+        : L.marker(latlng, {icon}),
 onEachFeature: (f, l) => {
   const p = f.properties || {};
 
@@ -217,6 +226,7 @@ onEachFeature: (f, l) => {
 
   const html = `
     <div class="hydrant-popup">
+      ${hasWarning(p) ? `<div class="map-warning"><b>⚠ Warning note on file:</b> “${esc(notes)}”<br>Current status not confirmed.</div>` : ""}
       <div><b>Hydrant ID:</b> ${esc(hydrantId)}</div>
       <div><b>Notes:</b> ${esc(notes) || "—"}</div>
       <div><b>Street Location:</b> ${esc(street) || "—"}</div>
@@ -227,7 +237,7 @@ onEachFeature: (f, l) => {
       <div><b>Latitude Longitude:</b> ${esc(latlon)}</div>
     </div>
   `;
-  l.bindPopup(html);
+  l.bindPopup(html, {maxWidth: Math.min(300, map.getSize().x - 64), minWidth: 50, maxHeight: map.getSize().y - 80});
 }
     }).addTo(map);
 

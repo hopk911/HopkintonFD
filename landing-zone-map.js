@@ -233,6 +233,15 @@ function HFD_getSearchQuery(){
     return "";
   }
 
+  // Notes on file that say a landing zone is out of service or cannot be reached
+  function lzWarning(p){
+    const name = String(p.name || p.Name || "");
+    if (/\boos\b|out of service/i.test(name)) return `“${esc(name)}”<br>Current status not confirmed.`;
+    const d = String(p.Description || "");
+    if (/no access/i.test(d)) return `“${esc(d)}”`;
+    return "";
+  }
+
   function buildPopup(feature){
     const p = feature.properties || {};
     const parsed = parseDescriptionBlob(p.description || p.Description || "");
@@ -246,13 +255,18 @@ function HFD_getSearchQuery(){
     const cautions = extractCautions(p);
     const coords = getCoords(feature);
     const coordHtml = coords ? `${coords.lat.toFixed(6)}, ${coords.lon.toFixed(6)}` : "–";
-    const nameOrDesc = nameRaw ? esc(nameRaw) : (descr ? esc(String(descr).slice(0,300)) : "");
+    const warning = lzWarning(p);
+    // Skip the details row when the warning already quotes the same text
+    const text = p.Description ? esc(p.Description) : "";
+    const details = warning.includes(text) ? "" : text;
 
-    return `<div style="font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; min-width:240px;">
+    return `<div style="font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;">
       <h3 style="margin:0 0 6px; font-size:1.1rem; color:#1e3a8a;">${title}</h3>
+      ${warning ? `<div class="map-warning"><b>⚠ Warning note on file:</b> ${warning}</div>` : ""}
       <table style="width:100%; border-collapse: collapse; font-size:0.92rem;">
         <tr><td style="padding:4px 6px; color:#374151;"><strong>Coordinates</strong></td><td style="padding:4px 6px;">${coordHtml}</td></tr>
         <tr><td style="padding:4px 6px; color:#374151;"><strong>Cautions</strong></td><td style="padding:4px 6px;">${cautions ? esc(cautions) : "–"}</td></tr>
+        ${details ? `<tr><td style="padding:4px 6px; color:#374151;"><strong>Details</strong></td><td style="padding:4px 6px;">${details}</td></tr>` : ""}
         ${idRaw ? `<tr><td style="padding:4px 6px; color:#374151;"><strong>ID</strong></td><td style="padding:4px 6px;">${esc(idRaw)}</td></tr>` : ""}
       </table></div>`;
   }
@@ -291,6 +305,11 @@ L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19, at
 </svg>`
     });
 
+    const warnIcon = L.divIcon({
+      className:"lz-pin lz-pin--warn", iconSize:[30,30], iconAnchor:[15,15], popupAnchor:[0,-10],
+      html:`<svg viewBox="0 0 32 32" width="30" height="30"><path d="M16 3 30.5 28.5h-29z" fill="#facc15" stroke="#111827" stroke-width="2.5" stroke-linejoin="round"/><rect x="14.4" y="11" width="3.2" height="9" rx="1" fill="#111827"/><circle cx="16" cy="24" r="2" fill="#111827"/></svg>`
+    });
+
     fetchAny(lzSources()).then(data => {
       const all = flattenFeatures(data);
       console.log(`[LZ] total features found (flattened): ${all.length}`);
@@ -315,8 +334,10 @@ L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19, at
       }
 
       const layer = L.geoJSON({type:"FeatureCollection", features:markers}, {
-        pointToLayer: (feature, latlng) => L.marker(latlng, {icon}),
-        onEachFeature: (feature, lyr)=> lyr.bindPopup(buildPopup(feature))
+        pointToLayer: (feature, latlng) => lzWarning(feature.properties || {})
+          ? L.marker(latlng, {icon: warnIcon, zIndexOffset: 1000})
+          : L.marker(latlng, {icon}),
+        onEachFeature: (feature, lyr)=> lyr.bindPopup(buildPopup(feature), {maxWidth: Math.min(300, map.getSize().x - 64), minWidth: 50, maxHeight: map.getSize().y - 80})
       }).addTo(map);
       try{ map.fitBounds(layer.getBounds(), {padding:[20,20]}); }catch{}
       console.log("[LZ] rendered markers:", layer.getLayers().length);

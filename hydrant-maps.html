@@ -7,7 +7,7 @@
 <title>Hydrant Map</title>
 <!-- Site styles -->
 <link href="styles.css" rel="stylesheet"/>
-<link href="maps-shared.css" rel="stylesheet"/>
+<link href="maps-shared.css?v=3" rel="stylesheet"/>
 <!-- Leaflet CSS (no integrity to avoid SRI blocks) -->
 <link crossorigin="" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet"/><link href="grid.css" rel="stylesheet"/><link href="mobile.css" rel="stylesheet"/>
 </head>
@@ -27,16 +27,17 @@
 <div aria-label="Hydrant map" class="map-viewport" id="map"></div>
 </div>
 </div>
+<div class="map-legend"><svg viewBox="0 0 32 32" width="30" height="30"><path d="M16 3 30.5 28.5h-29z" fill="#facc15" stroke="#111827" stroke-width="2.5" stroke-linejoin="round"/><rect x="14.4" y="11" width="3.2" height="9" rx="1" fill="#111827"/><circle cx="16" cy="24" r="2" fill="#111827"/></svg><div>A note on file says do not use or out of service. Current status is not confirmed.</div></div>
 </div></main>
 <!-- Keep your existing script tags as-is, in the same order as cistern -->
 <footer class="site-footer">
-<div class="container"><p>Â© Hopkinton Fire Department</p></div>
+<div class="container"><p>© Hopkinton Fire Department</p></div>
 </footer>
 <!-- Leaflet JS must load BEFORE your map scripts -->
 <script crossorigin="" src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <!-- Your scripts -->
 <script defer="" src="maps-boot.js"></script>
-<script defer="" src="hydrant-map.js"></script>
+<script defer="" src="hydrant-map.js?v=3"></script>
 <script src="js/include-header.js"></script>
 </body>
 </html>

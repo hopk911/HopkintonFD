@@ -7,7 +7,7 @@
 <title>Landing Zone Map - Hopkinton Fire Department</title>
 <link href="styles.css?v=2" rel="stylesheet"/>
 <link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet"/>
-<link href="maps-shared.css?v=2" rel="stylesheet"/><link href="styles.css" rel="stylesheet"/><link href="grid.css" rel="stylesheet"/><link href="mobile.css" rel="stylesheet"/>
+<link href="maps-shared.css?v=3" rel="stylesheet"/><link href="styles.css" rel="stylesheet"/><link href="grid.css" rel="stylesheet"/><link href="mobile.css" rel="stylesheet"/>
 </head>
 <body>
 <div id="header-placeholder" data-src="/HopkintonFD/partials/header.html"></div>
@@ -25,10 +25,11 @@
 <div aria-label="Landing Zone map" class="map-viewport" id="map"></div>
 </div>
 </div>
+<div class="map-legend"><svg viewBox="0 0 32 32" width="30" height="30"><path d="M16 3 30.5 28.5h-29z" fill="#facc15" stroke="#111827" stroke-width="2.5" stroke-linejoin="round"/><rect x="14.4" y="11" width="3.2" height="9" rx="1" fill="#111827"/><circle cx="16" cy="24" r="2" fill="#111827"/></svg><div>A note on file says this landing zone is out of service or has no access. Tap the pin to read it.</div></div>
 </div></main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="maps-boot.js"></script>
-<script defer="" src="landing-zone-map.js?v=2"></script>
+<script defer="" src="landing-zone-map.js?v=3"></script>
 <script>
     document.addEventListener("DOMContentLoaded", () => {
       const el = document.getElementById("map");
