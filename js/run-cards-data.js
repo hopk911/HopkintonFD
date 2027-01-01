@@ -1,5 +1,5 @@
 /* Run cards: the list of towns. The cards of each town are in run-cards/data/SLUG.json; change them in the admin page.
-   dir / pre = folder and first part of the picture names, noimg = no station photo yet. */
+   dir / pre = folder and first part of the picture names. */
 window.D14_CONTROL = { name: 'Holbrook Regional Comms Center', phone: '781-767-6820' };
 window.RUN_CARDS = [
 {"slug":"hopkinton-hydrant","name":"Hopkinton Hydrant District","dir":"hopkinton hydrant district","pre":"hopkinton"},
@@ -13,7 +13,7 @@ window.RUN_CARDS = [
 {"slug":"grafton","name":"Grafton","dir":"grafton","pre":"grafton"},
 {"slug":"holliston","name":"Holliston","dir":"holliston","pre":"holliston"},
 {"slug":"hopedale","name":"Hopedale","dir":"hopedale","pre":"hopedale"},
-{"slug":"hudson","name":"Hudson","dir":"hudson","pre":"hudson","noimg":1},
+{"slug":"hudson","name":"Hudson","dir":"hudson","pre":"hudson"},
 {"slug":"marlborough","name":"Marlborough","dir":"marlborough","pre":"marlborough"},
 {"slug":"maynard","name":"Maynard","dir":"maynard","pre":"maynard"},
 {"slug":"medway","name":"Medway","dir":"medway","pre":"medway"},
@@ -26,7 +26,7 @@ window.RUN_CARDS = [
 {"slug":"sherborn","name":"Sherborn","dir":"sherborn","pre":"sherborn"},
 {"slug":"shrewsbury","name":"Shrewsbury","dir":"shrewsbury","pre":"shrewsbury"},
 {"slug":"southborough","name":"Southborough","dir":"southborough","pre":"southborough"},
-{"slug":"stow","name":"Stow","dir":"stow","pre":"stow","noimg":1},
+{"slug":"stow","name":"Stow","dir":"stow","pre":"stow"},
 {"slug":"sudbury","name":"Sudbury","dir":"sudbury","pre":"sudbury"},
 {"slug":"upton","name":"Upton","dir":"upton","pre":"upton"},
 {"slug":"wayland","name":"Wayland","dir":"wayland","pre":"wayland"},

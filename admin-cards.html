@@ -8,9 +8,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Edit Run Cards — Hopkinton Fire Department</title>
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="admin.css?v=4">
-<link rel="stylesheet" href="run-cards.css?v=6">
-<link rel="stylesheet" href="admin-cards.css?v=1">
+<link rel="stylesheet" href="admin.css?v=5">
+<link rel="stylesheet" href="run-cards.css?v=7">
+<link rel="stylesheet" href="admin-cards.css?v=2">
 </head>
 <body class="admin">
 <div id="header-placeholder" data-src="/HopkintonFD/partials/header.html"></div>
@@ -27,7 +27,7 @@
 <section id="list" hidden>
 <p class="ad-lead">Pick a town.</p>
 <p id="list-msg" class="ad-msg" role="alert"></p>
-<div id="list-grid" class="town-grid rc-towns"></div>
+<div id="list-grid" class="ad-list"></div>
 </section>
 
 <section id="editor" hidden>
@@ -36,6 +36,12 @@
 <button id="undo" class="ad-btn" type="button">Undo</button>
 <button id="save" class="ad-btn ad-primary" type="button">Save to site</button>
 <p id="msg" class="ad-msg" role="alert"></p>
+</div>
+<div class="ad-card ac-photo">
+<div class="town-card__media"><img id="photo" alt="Station photo"></div>
+<div><p><b>Station photo</b><br>This is how it shows on the Run Cards page.</p>
+<button id="photo-change" class="ad-btn" type="button">Change photo</button></div>
+<input id="file" type="file" accept="image/jpeg,image/png,image/webp" hidden>
 </div>
 <div class="ad-card ac-pick">
 <div><label for="town">Town</label><select id="town"></select></div>
@@ -73,8 +79,8 @@
 </dialog>
 
 <script src="js/include-header.js"></script>
-<script src="js/run-cards-data.js?v=6"></script>
-<script src="js/run-card-grid.js?v=6"></script>
-<script src="js/admin-cards.js?v=1"></script>
+<script src="js/run-cards-data.js?v=7"></script>
+<script src="js/run-card-grid.js?v=7"></script>
+<script src="js/admin-cards.js?v=2"></script>
 </body>
 </html>

@@ -7,6 +7,7 @@
   const $ = id => document.getElementById(id);
   const copy = x => JSON.parse(JSON.stringify(x));
   const fileOf = t => 'run-cards/data/' + t.slug + '.json';
+  const photoOf = t => 'run-cards/' + t.dir + '/station.jpg';
 
   /* ---------- The file: one line for each row of a card, so changes are easy to follow on GitHub ---------- */
   function write(cards) {
@@ -77,10 +78,12 @@
   let undo = [];
   let busy = false;
   let typing = null;  // the field being typed in, so one field is one undo step
+  let photo = null;   // a new station photo that is not saved yet { data, url }
+  const saved = {};   // photos saved on this visit, because the live site needs a few minutes to show them
   let target = null;  // the box open in the dialog
   let liveTimer = 0;
   const card = () => cards[current];
-  const dirty = () => !!base && write(cards) !== write(base.cards);
+  const dirty = () => !!base && (!!photo || write(cards) !== write(base.cards));
 
   function say(message, good) {
     $('msg').textContent = message || '';
@@ -91,10 +94,10 @@
     $('state').textContent = label || (busy ? 'Working…' : changed ? 'Changes not saved yet' : 'No unsaved changes');
     $('save').disabled = busy || !changed;
     $('undo').disabled = busy || !undo.length;
-    ['town', 'card', 'title', 'date', 'note', 'old', 'history'].forEach(id => { $(id).disabled = busy; });
+    ['town', 'card', 'title', 'date', 'note', 'old', 'history', 'photo-change'].forEach(id => { $(id).disabled = busy; });
     $('work').inert = busy;
   }
-  function remember() { undo.push(JSON.stringify({ cards, current })); if (undo.length > 100) undo.shift(); }
+  function remember() { undo.push({ text: JSON.stringify({ cards, current }), photo }); if (undo.length > 100) undo.shift(); }
   function change(fn) {
     remember();
     fn();
@@ -115,6 +118,8 @@
   }
   function draw() {
     const c = card();
+    const src = photo ? photo.url : photoSrc(town);
+    if ($('photo').getAttribute('src') !== src) showPhoto($('photo'), src);
     $('card').replaceChildren(...cards.map((x, i) => el('option', { value: i, textContent: x.t })));
     $('card').value = current;
     $('title').value = c.t;
@@ -151,6 +156,30 @@
       fit();
     }
     refreshBar();
+  }
+
+  /* ---------- Station photo ---------- */
+  const photoSrc = t => saved[t.slug] || photoOf(t).split('/').map(encodeURIComponent).join('/');
+  function showPhoto(img, src) {
+    img.onerror = () => { img.onerror = null; img.src = 'images/engine1/noimage.jpg'; };
+    img.src = src;
+  }
+  // Shrinks the photo and redraws it, which also drops the location a phone stores inside it
+  async function choosePhoto(file) {
+    say('');
+    let bmp;
+    try { bmp = await createImageBitmap(file); } catch (e) {
+      say('That file could not be opened as a photo. Use a JPG or PNG. An iPhone HEIC photo has to be exported as JPG first.');
+      return;
+    }
+    const scale = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+    const canvas = el('canvas', { width: Math.max(1, Math.round(bmp.width * scale)), height: Math.max(1, Math.round(bmp.height * scale)) });
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(bmp, 0, 0, canvas.width, canvas.height);
+    const url = canvas.toDataURL('image/jpeg', 0.86);
+    change(() => { photo = { url, data: url.split(',')[1] }; });
   }
 
   /* ---------- Changing a box ---------- */
@@ -242,6 +271,7 @@
   /* ---------- Loading, saving, history ---------- */
   function adopt(sha, list) {
     base = { sha, cards: copy(list) };
+    photo = null;
     cards = list;
     undo = [];
     typing = null;
@@ -252,6 +282,9 @@
     const list = copy(cards);
     const text = write(list);
     const changed = list.filter(c => !same(c, base.cards.find(b => b.id === c.id))).map(c => c.t);
+    const cardsChanged = text !== write(base.cards);
+    const pic = photo;
+    if (pic) changed.push('station photo');
     clearTimeout(liveTimer);
     busy = true;
     say('');
@@ -261,9 +294,16 @@
       const file = fileOf(town);
       const head = await headCommit();
       if ((await readFile(file, head)).sha !== base.sha) throw new Error('These run cards were changed somewhere else since you opened them, so nothing was saved. Copy anything you need, then reload this page to get the newest version.');
-      const blob = await api('/git/blobs', { content: text, encoding: 'utf-8' });
+      const entries = [];
+      const blob = async (path, content, encoding) => {
+        const sha = (await api('/git/blobs', { content, encoding })).sha;
+        entries.push({ path, mode: '100644', type: 'blob', sha });
+        return sha;
+      };
+      const sha = cardsChanged ? await blob(file, text, 'utf-8') : base.sha;
+      if (pic) await blob(photoOf(town), pic.data, 'base64');
       const parent = await api('/git/commits/' + head);
-      const tree = await api('/git/trees', { base_tree: parent.tree.sha, tree: [{ path: file, mode: '100644', type: 'blob', sha: blob.sha }] });
+      const tree = await api('/git/trees', { base_tree: parent.tree.sha, tree: entries });
       const commit = await api('/git/commits', { message: 'Admin page: ' + town.name + ' run cards (' + changed.join(', ') + ')', tree: tree.sha, parents: [head] });
       try {
         await api('/git/refs/heads/main', { sha: commit.sha, force: false }, 'PATCH');
@@ -271,20 +311,30 @@
         if (e.status === 409 || e.status === 422) throw new Error('The site was updated somewhere else at the same moment, so nothing was saved. Press Save again.');
         throw e;
       }
-      adopt(blob.sha, list);
+      adopt(sha, list);
+      if (pic) {
+        saved[town.slug] = pic.url;
+        $('list-grid').querySelector('a[href="#' + town.slug + '"] img').src = pic.url;
+      }
       say('Saved. The live site usually updates within a few minutes.', true);
-      watchLive(file, text, 0);
+      watchLive([...(cardsChanged ? [[file, btoa(unescape(encodeURIComponent(text)))]] : []), ...(pic ? [[photoOf(town), pic.data]] : [])], 0);
     } catch (e) { say(e.message); }
     busy = false;
     draw();
   }
-  // Checks the live file until it shows what was just saved
-  function watchLive(file, text, tries) {
+  // Checks the live files until they show what was just saved. files = [path, content as base64]
+  const isLive = async ([path, data]) => {
+    const res = await fetch(path.split('/').map(encodeURIComponent).join('/') + '?check=' + Date.now(), { cache: 'no-store' });
+    const bytes = new Uint8Array(await res.arrayBuffer());
+    const want = atob(data);
+    return res.ok && bytes.length === want.length && bytes.every((b, i) => b === want.charCodeAt(i));
+  };
+  function watchLive(files, tries) {
     liveTimer = setTimeout(async () => {
-      let live = '';
-      try { live = await (await fetch(file + '?check=' + Date.now(), { cache: 'no-store' })).text(); } catch (e) { /* try again */ }
-      if (live === text) say('Saved, and the live site is updated. A page that is already open needs a refresh.', true);
-      else if (tries < 30) watchLive(file, text, tries + 1);
+      let live = false;
+      try { live = (await Promise.all(files.map(isLive))).every(Boolean); } catch (e) { /* try again */ }
+      if (live) say('Saved, and the live site is updated. A page that is already open needs a refresh.', true);
+      else if (tries < 30) watchLive(files, tries + 1);
       else say('Your change is saved on GitHub, but the live site has not updated after 10 minutes. Check again later.');
     }, 20000);
   }
@@ -315,6 +365,7 @@
     town = null;
     base = null;
     cards = [];
+    photo = null;
     undo = [];
     $('list-msg').textContent = message || '';
     $('editor').hidden = true;
@@ -362,8 +413,10 @@
   /* ---------- Buttons and fields ---------- */
   TOWNS.forEach(t => {
     $('town').append(el('option', { value: t.slug, textContent: t.name }));
+    const img = el('img', { alt: '', loading: 'lazy' });
+    showPhoto(img, photoSrc(t));
     $('list-grid').append(el('a', { className: 'town-card', href: '#' + t.slug },
-      el('div', { className: 'town-card__media' }, el('img', { alt: '', loading: 'lazy', src: t.noimg ? 'images/engine1/noimage.jpg' : 'run-cards/' + encodeURIComponent(t.dir) + '/station.jpg' })),
+      el('div', { className: 'town-card__media' }, img),
       el('div', { className: 'town-card__label', textContent: t.name })));
   });
   if (back) { back.href = 'admin.html'; back.textContent = '← Site Admin'; }
@@ -409,8 +462,10 @@
     $('box').close();
     change(() => cutRow(target.r));
   };
+  $('photo-change').onclick = () => $('file').click();
+  $('file').onchange = () => { const f = $('file').files[0]; $('file').value = ''; if (f && town && !busy) choosePhoto(f); };
   $('save').onclick = save;
-  $('undo').onclick = () => { if (undo.length) { ({ cards, current } = JSON.parse(undo.pop())); typing = null; say(''); draw(); } };
+  $('undo').onclick = () => { if (undo.length) { const last = undo.pop(); ({ cards, current } = JSON.parse(last.text)); photo = last.photo; typing = null; say(''); draw(); } };
   $('history').onclick = showHistory;
   document.querySelectorAll('[data-close]').forEach(b => { b.onclick = () => b.closest('dialog').close(); });
   window.addEventListener('beforeunload', e => { if (dirty()) e.preventDefault(); });

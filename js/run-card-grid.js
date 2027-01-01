@@ -18,11 +18,10 @@ window.RunCardGrid = (function () {
 
   // Text with phone numbers to tap
   function rich(node, text, plain) {
-    if (plain) { node.textContent = text; return; }
     text.split(PHONE).forEach((part, i) => {
       if (i % 2) {
-        const a = document.createElement('a');
-        a.href = 'tel:' + part.replace(/\D/g, '');
+        const a = document.createElement(plain ? 'span' : 'a');
+        if (plain) a.className = 'nw'; else a.href = 'tel:' + part.replace(/\D/g, '');
         a.textContent = part;
         node.append(a);
       } else part.split(/(?<=\/)/).forEach((bit, n) => { // long names such as Oakland/Mapleville may wrap at the slash

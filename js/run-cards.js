@@ -22,7 +22,8 @@
       const img = el('img');
       img.loading = 'lazy';
       img.alt = '';
-      img.src = t.noimg ? 'images/engine1/noimage.jpg' : file(t, 'station.jpg');
+      img.addEventListener('error', () => { img.src = 'images/engine1/noimage.jpg'; }, { once: true });
+      img.src = file(t, 'station.jpg');
       media.append(img);
       a.append(media, el('div', 'town-card__label', t.name));
       (t.slug.startsWith('hopkinton') ? own : towns).append(a);

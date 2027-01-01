@@ -15,3 +15,7 @@
 .ac-color[aria-pressed=true] { outline:3px solid #1556c0; outline-offset:2px; }
 .ac-rows { border-top:1px solid var(--line); padding-top:12px; }
 @media (max-width:600px) { .ac-pick { padding:12px; gap:10px; } }
+.ac-photo { display:flex; gap:16px; align-items:center; }
+.ac-photo .town-card__media { width:200px; flex:none; }
+.ac-photo p { margin:0 0 10px; }
+@media (max-width:600px) { .ac-photo { padding:12px; gap:12px; } .ac-photo .town-card__media { width:120px; } }

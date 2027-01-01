@@ -63,3 +63,14 @@
   .ad-tools, .ad-link { grid-column:1 / -1; }
 }
 .ad-lead { text-align:center; margin:0 0 16px; }
+/* Start screens: a compact list with thumbnails */
+.admin .ad-list { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:8px; }
+.admin .ad-list .town-card { display:flex; flex-direction:row; align-items:center; min-height:0; }
+.admin .ad-list .town-card__media { width:84px; height:60px; flex:none; aspect-ratio:auto; }
+.admin .ad-list .town-card__label { flex:1; min-width:0; justify-content:flex-start; padding:4px 10px; border:0; text-align:left; font-size:1rem; line-height:1.2; }
+@media (max-width:600px) {
+  .admin .ad-list { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
+  .admin .ad-list .town-card__media { width:46px; height:52px; }
+  .admin .ad-list .town-card__label { padding:2px 4px 2px 7px; font-size:.82rem; }
+}
+@media (max-width:380px) { .admin .ad-list .town-card__label { font-size:.74rem; letter-spacing:-.2px; } }

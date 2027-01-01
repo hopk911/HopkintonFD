@@ -71,3 +71,5 @@
   .rc .rc-split .rc-g td { padding:.5em .1em; letter-spacing:-.2px; }
   .rc .rc-split .rc-g td.l { padding-left:.35em; }
 }
+/* Long town names fit on small phones */
+@media (max-width:380px) { .rc-towns .town-card__label { font-size:.72rem; letter-spacing:-.2px; } }
