@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Mass Pike Map - Hopkinton Fire Department</title>
+<link href="styles.css" rel="stylesheet"/><link href="grid.css" rel="stylesheet"/><link href="mobile.css" rel="stylesheet"/>
+<link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet"/>
+<link href="highway-map.css?v=1" rel="stylesheet"/>
+</head>
+<body>
+<div id="header-placeholder" data-src="/HopkintonFD/partials/header.html"></div>
+<main class="container hw">
+<h1 class="page-title">Mass Pike Map</h1>
+<p class="hw-asof">Interchange shown as of December 31, 2026</p>
+<div class="hw-bar">
+<form id="mile-form"><input aria-label="Mile marker" id="mile-input" inputmode="decimal" placeholder="Mile marker, such as 106.4" required type="text"/><button type="submit">Find</button></form>
+<button data-zoom="42.2645,-71.5670,15" type="button">I-495 interchange</button><button data-whole type="button">Whole map</button>
+</div>
+<p aria-live="polite" id="mile-note"></p>
+<div class="map-card"><div aria-label="Mass Pike map" data-as-of="Dec 31, 2026" data-road="pike" id="map"></div></div>
+<ul class="hw-legend"><li><span class="hw-key" style="background:#0f766e"></span>Open ramp</li><li><span class="hw-key hw-key--dash"></span>Under construction</li><li><span class="hw-key" style="background:#22a33a"></span>I-495 north to the Pike westbound</li><li><span class="hw-key" style="background:#d3202f"></span>I-495 north to the Pike eastbound</li><li><span class="hw-key" style="background:#8e3bb0"></span>Route 85 to the DOT Station gate, then westbound</li><li><span class="hw-key" style="background:#1e88d8"></span>Wood Street snow gate, then eastbound</li><li><span class="hw-key" style="background:#ef7d1a"></span>Westborough Plaza snow gate, then westbound</li></ul>
+<section class="hw-box hw-box--warn" data-until="2027-01-08T04:00:00-05:00"><h2>Overnight Pike closures, 11:30 PM to 4 AM</h2>
+<p data-until="2027-01-06T04:00:00-05:00"><b>Westbound:</b> nights of Monday, January 4 and Tuesday, January 5. Traffic is sent off at Exit 106B, up I-495 north to Exit 59B (Route 9 west), then back down I-495 south to Exit 58.</p>
+<p><b>Eastbound:</b> nights of Wednesday, January 6 and Thursday, January 7. Traffic is sent off at Exit 106, up I-495 north to Exit 59B (Route 9 west), then back down I-495 south to Exit 58.</p>
+<p>MassDOT says these depend on weather and can change.</p></section>
+
+<section class="hw-box"><h2>Mile markers to know</h2>
+<table class="hw-table"><tbody>
+<tr><td>104.3</td><td>Westborough town line</td><td><button type="button" data-zoom="42.242935,-71.593217,16" aria-label="Show mile 104.3 on the map">Show</button></td></tr>
+<tr><td>104.9</td><td>Wood Street snow gate and Westborough service plaza</td><td><button type="button" data-zoom="42.249882,-71.586212,16" aria-label="Show mile 104.9 on the map">Show</button></td></tr>
+<tr><td>105.9</td><td>Exit 106 from the Pike east. Ramps from I-495 join the Pike west here.</td><td><button type="button" data-zoom="42.26136,-71.57525,16" aria-label="Show mile 105.9 on the map">Show</button></td></tr>
+<tr><td>106.5</td><td>I-495 bridge, and Exit 106A from the Pike west to I-495 south</td><td><button type="button" data-zoom="42.26682,-71.56439,16" aria-label="Show mile 106.5 on the map">Show</button></td></tr>
+<tr><td>107.0</td><td>Exit 106B from the Pike west to I-495 north</td><td><button type="button" data-zoom="42.26994,-71.55716,16" aria-label="Show mile 107.0 on the map">Show</button></td></tr>
+<tr><td>107.6</td><td>Southborough town line</td><td><button type="button" data-zoom="42.272858,-71.54556,16" aria-label="Show mile 107.6 on the map">Show</button></td></tr>
+<tr><td>109.2</td><td>DOT Station and old State Police barracks</td><td><button type="button" data-zoom="42.280388,-71.516242,16" aria-label="Show mile 109.2 on the map">Show</button></td></tr>
+</tbody></table></section>
+<section class="hw-box"><h2>I-495 and Mass Pike ramps</h2>
+<table class="hw-table"><tbody>
+<tr><td>Exit 106</td><td><b>Pike east to I-495, both ways.</b> Open. Leaves near mile 105.9.</td></tr>
+<tr><td>Exit 106B</td><td><b>Pike west to I-495 north.</b> Open, new ramp since September 19, 2026. Leaves near mile 107.0.</td></tr>
+<tr><td>Exit 106A</td><td><b>Pike west to I-495 south.</b> Open, new ramp since May 11, 2026. Leaves near mile 106.5.</td></tr>
+<tr><td>Exit 58</td><td><b>I-495 south to the Pike, both ways.</b> Open, in its new spot since August 4, 2026. Leaves near mile 58.0.</td></tr>
+<tr><td>Exit 58</td><td><b>I-495 north to the Pike, both ways.</b> Open in a temporary spot since December 21, 2026, about 1,000 feet north of the old exit. Leaves near mile 57.4. Due to stay through August 2027.</td></tr>
+</tbody></table>
+<p>The ramp from I-495 to the Pike eastbound is down to one lane until about mid-2027.</p></section>
+<section class="hw-box"><h2>Not open yet</h2>
+<p>These are the dashed lines on the map, with MassDOT's target dates.</p>
+<table class="hw-table"><tbody>
+<tr><td>Early summer 2027</td><td>New Pike east to I-495 north ramp</td></tr>
+<tr><td>Summer or fall 2027</td><td>New I-495 north and south ramps to the Pike west</td></tr>
+<tr><td>Spring 2028</td><td>New I-495 north to Pike east ramp</td></tr>
+</tbody></table></section>
+
+<section class="hw-box"><h2>Where this comes from</h2>
+<p>Open ramps, dates and closures: MassDOT, read December 31, 2026. Ramp shapes: OpenStreetMap, December 2026 edition. The I-495 northbound exit was moved to match MassDOT's December drawing. Mile markers: the department's map data.</p>
+<p>Lanes shift during construction, so a line here can be a little off. Follow the posted signs. <a href="https://www.mass.gov/info-details/traffic-impacts-i-495i-90-interchange-improvements">MassDOT's current closures</a></p></section>
+</main>
+<footer class="site-footer"><div class="container"><p>© Hopkinton Fire Department</p></div></footer>
+<script id="key-points" type="application/json">[{"mile": "104.3", "name": "Westborough town line", "at": [42.242935, -71.593217], "side": "left"}, {"mile": "104.9", "name": "Wood Street snow gate and Westborough service plaza", "at": [42.249882, -71.586212], "side": "right"}, {"mile": "105.9", "name": "Exit 106 from the Pike east. Ramps from I-495 join the Pike west here.", "at": [42.26136, -71.57525], "side": "left"}, {"mile": "106.5", "name": "I-495 bridge, and Exit 106A from the Pike west to I-495 south", "at": [42.26682, -71.56439], "side": "right"}, {"mile": "107.0", "name": "Exit 106B from the Pike west to I-495 north", "at": [42.26994, -71.55716], "side": "left"}, {"mile": "107.6", "name": "Southborough town line", "at": [42.272858, -71.54556], "side": "right"}, {"mile": "109.2", "name": "DOT Station and old State Police barracks", "at": [42.280388, -71.516242], "side": "left"}]</script>
+<script src="maps-boot.js"></script>
+<script src="highway-map.js?v=1"></script>
+<script src="js/include-header.js?v=2"></script>
+</body>
+</html>

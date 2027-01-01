@@ -1,0 +1,38 @@
+/* Mass Pike and I-495 map pages */
+.hw { max-width: 900px; }
+.hw-asof { text-align: center; margin: 0 0 12px; font-weight: 600; }
+.hw .map-card { background: #fff; border-radius: 14px; box-shadow: 0 6px 20px rgba(0,0,0,.08); padding: 10px; }
+.hw #map { width: 100%; height: clamp(400px, 66vh, 720px); min-height: 0; border-radius: 10px; overflow: hidden; background: #eef2f5; }
+.hw-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.hw-bar form { display: flex; gap: 8px; flex: 1 1 260px; }
+.hw-bar input { flex: 1; min-width: 0; min-height: 44px; padding: 0 14px; border: 1px solid #cfcfcf; border-radius: 8px; font-size: 16px; }
+.hw-bar button, .hw-table button { min-height: 44px; padding: 0 14px; border: 1px solid #cfcfcf; border-radius: 8px; background: #fff; color: #17191c; font: 700 .95rem system-ui, sans-serif; cursor: pointer; }
+.hw-bar form button { background: #b3261e; border-color: #b3261e; color: #fff; }
+#mile-note { margin: 0 0 10px; font-weight: 600; }
+#mile-note:empty { display: none; }
+.hw-box { margin: 18px 0 0; padding: 14px 16px; background: #fff; border: 1px solid #e3e3e3; border-radius: 10px; }
+.hw-box h2 { margin: 0 0 8px; font-size: 1.1rem; text-align: left; }
+.hw-box p { margin: 0 0 8px; line-height: 1.45; }
+.hw-box--warn { background: #fef9c3; border-color: #ca8a04; }
+.hw-table { width: 100%; border-collapse: collapse; }
+.hw-table td, .hw-table th { padding: 8px 8px 8px 0; border-top: 1px solid #e5e7eb; text-align: left; vertical-align: top; line-height: 1.35; }
+.hw-table tr:first-child > * { border-top: 0; }
+.hw-table td:first-child { white-space: nowrap; font-weight: 700; }
+.hw-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 10px 2px 0; padding: 0; list-style: none; font-size: .95rem; }
+.hw-legend li { display: flex; align-items: center; }
+.hw-key { display: inline-block; flex: none; width: 22px; height: 6px; margin-right: 7px; border-radius: 3px; vertical-align: middle; }
+.hw-key--dash { height: 0; border-top: 4px dashed #b45309; border-radius: 0; }
+.hw-badge { display: inline-block; width: 24px; height: 24px; border-radius: 50%; color: #fff; text-align: center; line-height: 24px; }
+.hw .leaflet-control-layers-expanded { max-width: 270px; line-height: 1.5; }
+.hw-mile, .hw-key-pin { white-space: nowrap; }
+.hw-mile i { position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; border-radius: 50%; background: #17191c; border: 1px solid #fff; box-sizing: border-box; }
+.hw-mile b { position: absolute; left: 7px; top: 1px; padding: 0 3px; border-radius: 3px; background: rgba(255,255,255,.88); color: #17191c; font: 600 11px/15px system-ui, sans-serif; }
+.hw-mile.hw-left b { left: auto; right: 7px; top: -16px; }
+.hw-key-pin::before { content: ""; position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; border-radius: 50%; background: #17191c; border: 2px solid #fff; box-sizing: border-box; }
+.hw-key-pin b { position: absolute; left: 9px; top: 2px; padding: 1px 6px; border-radius: 4px; background: #17191c; color: #fff; font: 700 13px/18px system-ui, sans-serif; }
+.hw-key-pin.hw-left b { left: auto; right: 9px; top: -22px; }
+.hw-ramp span { display: block; width: 24px; height: 24px; border-radius: 50%; border: 2px solid #fff; box-sizing: border-box; color: #fff; font: 700 13px/20px system-ui, sans-serif; text-align: center; }
+.hw-section.leaflet-tooltip { padding: 2px 8px; border: 0; color: #fff; font: 700 13px/18px system-ui, sans-serif; }
+.hw-section.leaflet-tooltip::before { display: none; }
+.hw-s1 { background: #c62f25; } .hw-s2 { background: #3d53a4; } .hw-s3 { background: #8e24aa; } .hw-s4 { background: #237a2d; }
+@media (max-width: 600px) { .hw { padding-left: 12px; padding-right: 12px; } .hw .map-card { padding: 6px; } .hw-table { font-size: .95rem; } }

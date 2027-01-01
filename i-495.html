@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>I-495 Map - Hopkinton Fire Department</title>
+<link href="styles.css" rel="stylesheet"/><link href="grid.css" rel="stylesheet"/><link href="mobile.css" rel="stylesheet"/>
+<link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet"/>
+<link href="highway-map.css?v=1" rel="stylesheet"/>
+</head>
+<body>
+<div id="header-placeholder" data-src="/HopkintonFD/partials/header.html"></div>
+<main class="container hw">
+<h1 class="page-title">I-495 Map</h1>
+<p class="hw-asof">Interchange shown as of December 31, 2026</p>
+<div class="hw-bar">
+<form id="mile-form"><input aria-label="Mile marker" id="mile-input" inputmode="decimal" placeholder="Mile marker, such as 54.2" required type="text"/><button type="submit">Find</button></form>
+<button data-zoom="42.2143,-71.5462,15.5" type="button">West Main Street</button><button data-zoom="42.2645,-71.5670,15" type="button">Mass Pike interchange</button><button data-whole type="button">Whole map</button>
+</div>
+<p aria-live="polite" id="mile-note"></p>
+<div class="map-card"><div aria-label="I-495 map" data-as-of="Dec 31, 2026" data-road="495" id="map"></div></div>
+<ul class="hw-legend"><li><span class="hw-key" style="background:#ef4136"></span>Section 1, north to the Pike</li><li><span class="hw-key" style="background:#3d53a4"></span>Section 2, south from the Pike</li><li><span class="hw-key" style="background:#8e24aa"></span>Section 3, south to Route 85</li><li><span class="hw-key" style="background:#3fae49"></span>Section 4, north from Route 85</li><li><span class="hw-key" style="background:#0f766e"></span>Open ramp</li><li><span class="hw-key hw-key--dash"></span>Under construction</li></ul>
+
+<section class="hw-box"><h2>Mile markers to know</h2>
+<table class="hw-table"><tbody>
+<tr><td>50.0</td><td>Exit 50 northbound, Route 85 in Milford</td><td><button type="button" data-zoom="42.164992,-71.504581,16" aria-label="Show mile 50.0 on the map">Show</button></td></tr>
+<tr><td>50.5</td><td>Exit 50 southbound, Route 85 in Milford</td><td><button type="button" data-zoom="42.168634,-71.513212,16" aria-label="Show mile 50.5 on the map">Show</button></td></tr>
+<tr><td>52.4</td><td>First Hopkinton marker, at the Milford town line</td><td><button type="button" data-zoom="42.190084,-71.535042,16" aria-label="Show mile 52.4 on the map">Show</button></td></tr>
+<tr><td>53.9</td><td>Exit 54A northbound, West Main Street east</td><td><button type="button" data-zoom="42.210714,-71.543953,16" aria-label="Show mile 53.9 on the map">Show</button></td></tr>
+<tr><td>54.4</td><td>Exit 54B southbound, West Main Street west</td><td><button type="button" data-zoom="42.217313,-71.548375,16" aria-label="Show mile 54.4 on the map">Show</button></td></tr>
+<tr><td>57.4</td><td>Exit 58 northbound to the Mass Pike, temporary spot</td><td><button type="button" data-zoom="42.2595,-71.56165,16" aria-label="Show mile 57.4 on the map">Show</button></td></tr>
+<tr><td>58.0</td><td>Exit 58 southbound to the Mass Pike, and the first Westborough marker</td><td><button type="button" data-zoom="42.26761,-71.56465,16" aria-label="Show mile 58.0 on the map">Show</button></td></tr>
+</tbody></table></section>
+<section class="hw-box"><h2>West Main Street ramps (Exit 54)</h2>
+<table class="hw-table"><tbody>
+<tr><td><span class="hw-badge" style="background:#8d6e63">1</span></td><td>W Main St WB to I-495 NB</td></tr>
+<tr><td><span class="hw-badge" style="background:#29a3e8">2</span></td><td>I-495 NB to W Main St WB (Exit 54B)</td></tr>
+<tr><td><span class="hw-badge" style="background:#3fae49">3</span></td><td>W Main St WB to I-495 SB</td></tr>
+<tr><td><span class="hw-badge" style="background:#5b7c8a">4</span></td><td>I-495 SB to W Main St WB (Exit 54B)</td></tr>
+<tr><td><span class="hw-badge" style="background:#8e24aa">5</span></td><td>W Main St EB to I-495 SB</td></tr>
+<tr><td><span class="hw-badge" style="background:#3949ab">6</span></td><td>I-495 SB to W Main St EB (Exit 54A)</td></tr>
+<tr><td><span class="hw-badge" style="background:#d81b60">7</span></td><td>W Main St EB to I-495 NB</td></tr>
+<tr><td><span class="hw-badge" style="background:#ef4136">8</span></td><td>I-495 NB to W Main St EB (Exit 54A)</td></tr>
+</tbody></table></section>
+<section class="hw-box"><h2>I-495 and Mass Pike ramps</h2>
+<table class="hw-table"><tbody>
+<tr><td>Exit 106</td><td><b>Pike east to I-495, both ways.</b> Open. Leaves near mile 105.9.</td></tr>
+<tr><td>Exit 106B</td><td><b>Pike west to I-495 north.</b> Open, new ramp since September 19, 2026. Leaves near mile 107.0.</td></tr>
+<tr><td>Exit 106A</td><td><b>Pike west to I-495 south.</b> Open, new ramp since May 11, 2026. Leaves near mile 106.5.</td></tr>
+<tr><td>Exit 58</td><td><b>I-495 south to the Pike, both ways.</b> Open, in its new spot since August 4, 2026. Leaves near mile 58.0.</td></tr>
+<tr><td>Exit 58</td><td><b>I-495 north to the Pike, both ways.</b> Open in a temporary spot since December 21, 2026, about 1,000 feet north of the old exit. Leaves near mile 57.4. Due to stay through August 2027.</td></tr>
+</tbody></table>
+<p>The ramp from I-495 to the Pike eastbound is down to one lane until about mid-2027.</p></section>
+<section class="hw-box"><h2>Not open yet</h2>
+<p>These are the dashed lines on the map, with MassDOT's target dates.</p>
+<table class="hw-table"><tbody>
+<tr><td>Early summer 2027</td><td>New Pike east to I-495 north ramp</td></tr>
+<tr><td>Summer or fall 2027</td><td>New I-495 north and south ramps to the Pike west</td></tr>
+<tr><td>Spring 2028</td><td>New I-495 north to Pike east ramp</td></tr>
+</tbody></table></section>
+
+<section class="hw-box"><h2>Where this comes from</h2>
+<p>Open ramps, dates and closures: MassDOT, read December 31, 2026. Ramp shapes: OpenStreetMap, December 2026 edition. The I-495 northbound exit was moved to match MassDOT's December drawing. Mile markers: the department's map data.</p>
+<p>Lanes shift during construction, so a line here can be a little off. Follow the posted signs. <a href="https://www.mass.gov/info-details/traffic-impacts-i-495i-90-interchange-improvements">MassDOT's current closures</a></p></section>
+</main>
+<footer class="site-footer"><div class="container"><p>© Hopkinton Fire Department</p></div></footer>
+<script id="key-points" type="application/json">[{"mile": "50.0", "name": "Exit 50 northbound, Route 85 in Milford", "at": [42.164992, -71.504581], "side": "right"}, {"mile": "50.5", "name": "Exit 50 southbound, Route 85 in Milford", "at": [42.168634, -71.513212], "side": "left"}, {"mile": "52.4", "name": "First Hopkinton marker, at the Milford town line", "at": [42.190084, -71.535042], "side": "right"}, {"mile": "53.9", "name": "Exit 54A northbound, West Main Street east", "at": [42.210714, -71.543953], "side": "right"}, {"mile": "54.4", "name": "Exit 54B southbound, West Main Street west", "at": [42.217313, -71.548375], "side": "left"}, {"mile": "57.4", "name": "Exit 58 northbound to the Mass Pike, temporary spot", "at": [42.2595, -71.56165], "side": "right"}, {"mile": "58.0", "name": "Exit 58 southbound to the Mass Pike, and the first Westborough marker", "at": [42.26761, -71.56465], "side": "left"}]</script>
+<script src="maps-boot.js"></script>
+<script src="highway-map.js?v=1"></script>
+<script src="js/include-header.js?v=2"></script>
+</body>
+</html>
