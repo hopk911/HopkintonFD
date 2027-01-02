@@ -120,7 +120,7 @@
 "rows":[
 [["ASHLAND",0,2,1],null,["",1],["NORMAL AVAILABILITY",2],["1 Engine OR 1 Ladder",1],["EMG. DISPATCH #",2],["508-881-2323",0,2,1],null,["",1],["",1],["",1]],
 [["DIST.14",1],["STRIKE TEAM RESPONSE",3,2,1],null,["",4],["",1],["STRIKE TEAM RESPONSE",3,2,1],null,["",4],["",4],["NOTES",0],["",1]],
-[["ALARM",1],["ENGINE",5],["ALT. ENGINE",5],["FORESTRY",5],["ALT. FORESTY",5],["EMS",5],["ALT. EMS",5],["",6],["",6],["DISPATCH FREQUENCY",7,2,1],null],
+[["ALARM",1],["ENGINE",5],["ALT. ENGINE",5],["FORESTRY",5],["ALT. FORESTRY",5],["EMS",5],["ALT. EMS",5],["",6],["",6],["DISPATCH FREQUENCY",7,2,1],null],
 [["",1],["",1],["",1],["",1],["",1],["",1],["",1],["",1],["",1],["FREQ.",8],["PL",8]],
 [["",1],["14-B",1],["14-A",1],["14-B",1],["14-A",1],["14-B",1],["14-A",1],["",1],["",1],["TRANSMIT 487.3875",9],["PL 123.0",9]],
 [["",1],["",1],["",1],["",1],["",1],["",1],["",1],["",1],["",1],["RECEIVE 484.3875",9],["PL 123.0",9]],

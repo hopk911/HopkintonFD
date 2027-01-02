@@ -6,7 +6,7 @@
 "st":[{"z":1},{},{"l":1},{"bg":"000000","fg":"FFFFFF"},{"bg":"0000F5","fg":"FFFFFF"},{"bg":"D80000"},{"bg":"E69625","fg":"000000","n":1},{"bg":"BED6A6"},{"n":1},{"fg":"D00000","n":1},{"bg":"CBD6F5"},{"bg":"DCE8D4"},{"bg":"FBF0CC","n":1},{"bg":"CBD6F5","n":1},{"fg":"0000C8","n":1},{"bg":"DCE8D4","n":1},{"bg":"FFFF3E","n":1},{"nb":1},{"bg":"E2AF6D"},{"bg":"969696"},{"bg":"E2AF6D","n":1},{"bg":"ABC1F1"},{"bg":"ABC1F1","n":1},{"bg":"A2C27F"}],
 "rows":[
 [["Hopkinton Fire Department",0,12,1],null,null,null,null,null,null,null,null,null,null,null],
-[["Non-Hydrant Area Run Card",1,9,1],null,null,null,null,null,null,null,null,["Date Approved: Decemebr 1, 2024",2,3,1],null,null],
+[["Non-Hydrant Area Run Card",1,9,1],null,null,null,null,null,null,null,null,["Date Approved: December 1, 2024",2,3,1],null,null],
 [["CAD ALARM LEVEL",1],["Alarms",1],["Engine Companies",3,3,1],null,null,["Tankers",4,2,1],null,["Ladders",5,2,1],null,["Special Units",6,2,1],null,["Cover Co.",7]],
 [["1",8],["1st Alarm",1],["Hopkinton",8],["Ashland (Auto Aid)",9],["Southborough (Auto Aid)",9],["Hopkinton Tanker 3",8],["Upton Tanker 1 (Auto Aid)",9],["Hopkinton",8],["Westborough Truck 1 (Auto Aid)",9],["",10,2,1],null,["",11]],
 [["2",1,1,2],["Working Fire",1,1,2],["Holliston 5\" (Fill Site)",12,1,2],["",1,1,2],["Milford Engine (RIT)",13,1,2],["Hopedale Tanker 2",8],["Northborough Engine 3",8],["",1,1,2],["",1,1,2],["Bellingham Ambulance",14,1,2],["Eversource Electric",8,1,2],["Bellingham",15,1,2]],
@@ -26,6 +26,6 @@
 [["Dispatchers Mayday Instructions",18,1,2],["Upgrade to next Alarm",20,1,2],["Next arriving Engine will be the new RIT",20,1,2],["Framingham Rescue 1",20,1,2],["Milford Ambulance",20,1,2],["Worcester EMS\n508-421-5705",20,1,2],["Place Life Flight on Standby",20,1,2],["If Mayday is due structural collapse",21,3,1],null,null,null,null],
 [null,null,null,null,null,null,null,["Activate D-14 Tech. Rescue Team",22],["Hopkinton DPW Vac Truck",22],["Hopkinton DPW Backhoe",22],null,null],
 [["Specialized Equipment That May Be Requested",23,10,1],null,null,null,null,null,null,null,null,null,null,null],
-[["Box 4 Worcester Canteen\n508-799-3473",8],["State Hazmat Team\n877-385-0822",8],["Incident Command Unit",8],["Grafton Truck 6 (Air Supply)",8],["Medway Dry Chemical Unit",8],["Sherbon Engine 2 (5,000' 5\")",8],["Boxborough Hose Wagon (5,000' 5\")",8],["Sutton (Mobile Vent Unit)",8],["Upton Foam Trailer",8],["Westborough Foam Trailer",8],null,null]
+[["Box 4 Worcester Canteen\n508-799-3473",8],["State Hazmat Team\n877-385-0822",8],["Incident Command Unit",8],["Grafton Truck 6 (Air Supply)",8],["Medway Dry Chemical Unit",8],["Sherborn Engine 2 (5,000' 5\")",8],["Boxborough Hose Wagon (5,000' 5\")",8],["Sutton (Mobile Vent Unit)",8],["Upton Foam Trailer",8],["Westborough Foam Trailer",8],null,null]
 ]}
 ]}

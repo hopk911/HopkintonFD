@@ -11,7 +11,7 @@
 [["TO FIRE",12],["1st Due",2],["2nd Due",2],["3rd Due",2],["",2],["",3],["Station 1 - 1055 Worcester Road Center Sta. Rte. 9 West Bound",13],["Station 3 - 10 Loring Drive Headquarters Downtown",13],["Station 5 - 520 Concord Street Rte. 126",13],["Station 7 - 789 Water Street Nobscot Area",13],["FREQ.",14],["PL",14]],
 [["1",15],["Framingham",2],["Framingham",2],["Framingham Heavy Rescue",13],["Framingham",16],["",3],["Framingham",17],["Framingham or Ashland",17],["Framingham or Natick",17],["Sudbury to Station 7",17],["TRANSMIT 486.7625",18],["PL 114.8",18]],
 [["2",15],["Framingham\n(W-Fire/R.I.T.)",19],["Framingham",2],["Framingham",2],["Framingham",16],["",10],["Southboro to Station 1",17],["Ashland to Station 3",17],["Natick to Station 5",17],["Sudbury to Station 7",17],["RECEIVE\n483.7625",18],["PL 114.8",18]],
-[["3",15],["From Coverage ***to Fire***",17],["Coverage ***to Fire***",17],["Framingham FD Will Provided",20],["Natick or Marlboro",16],["",10],["Southboro or (SUDBURY) or Westboro",17],["Ashland or Sherborn",17],["Natick or Hopkinton",17],["Sudbury or Marlboro",17],["ADDITIONAL LADDERS",11,2,1],null],
+[["3",15],["From Coverage ***to Fire***",17],["Coverage ***to Fire***",17],["Framingham FD Will Provide",20],["Natick or Marlboro",16],["",10],["Southboro or (SUDBURY) or Westboro",17],["Ashland or Sherborn",17],["Natick or Hopkinton",17],["Sudbury or Marlboro",17],["ADDITIONAL LADDERS",11,2,1],null],
 [["4-D14",21],["Westboro",22],["Hopkinton",22],["R.I.T. On All Alarms",20],["Westboro",23],["",10],["Call DFS-State ReHab Truck",22],["Car 14 Comm Unit",22],["All 5 Stations Will Be Covered",23],["Coverage Will Hold in Place",23],["",24],["NATICK or MARLBORO",11]],
 [["5",21],["WESTON*",2],["NEEDHAM*",2],["",20],["WELLESLEY*",16],["",10],["",2],["",2],["",2],["",2],["SPECIAL CALL :",11,2,1],null],
 [["6",21],["Hudson",2],["Holliston",2],["",20],["Hudson",16],["",3],["",2],["",2],["",2],["",2],["Wayland or Lincoln will cover Station 2 Saxonville Area on the W/F, 2nd, 3rd Alarms and above",17,2,1],null],
@@ -23,7 +23,7 @@
 [["Communities Responding to the Fire on the 5th Alarm Assignment (**) are from Metro Fire District 13",18,9,1],null,null,null,null,null,null,null,null,["",24],["R = DEDICATED RIT TEAM",27,2,1],null],
 [["ADDITIONAL COMPANIES OR RESOURCES: Requested Thru District 14",18,5,1],null,null,null,null,["",24],["",24],["",24],["",24],["",24],["",24],["",24]],
 [["All remaining District 14 resources should be used before an incoming Mutual Aid Task Force from another District can be requested.",18,11,1],null,null,null,null,null,null,null,null,null,null,["",24]],
-[["",24],["",24],["",24],["",24],["",24],["",24],["",24],["",24],["",24],["",24],["Reviwed:",0],["5/24/24",0]]
+[["",24],["",24],["",24],["",24],["",24],["",24],["",24],["",24],["",24],["",24],["Reviewed:",0],["5/24/24",0]]
 ]},
 {"id":2,"t":"Brush or forestry","b":"Brush","d":"1/1/18",
 "pic":{"n":2,"s":[2200,1359],"c":[102,108,1990,968]},

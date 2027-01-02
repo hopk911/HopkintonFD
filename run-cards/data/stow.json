@@ -23,7 +23,7 @@
 [["ADDITIONAL RESOURCES",10,10,1],null,null,null,null,null,null,null,null,null,["Communication Transfer to District 14",16,2,1],null],
 [["TANKERS",12,2,1],null,["Hopkinton, Northboro, Groton, Townsend, Hopedale, Fitchburg",17,8,1],null,null,null,null,null,null,null,["R = DEDICATED RIT TEAM",8,2,2],null],
 [["LADDERS",12,2,1],null,["Harvard, Lancaster, Westford, Weston, Devens, Lincoln",17,8,1],null,null,null,null,null,null,null,null,null],
-[["HOSE WAGGONS",12,2,1],null,["Boxboro, Pepperal",17,8,1],null,null,null,null,null,null,null,["UPDATED:",3],["5/7/21",0]]
+[["HOSE WAGONS",12,2,1],null,["Boxboro, Pepperell",17,8,1],null,null,null,null,null,null,null,["UPDATED:",3],["5/7/21",0]]
 ]},
 {"id":2,"t":"Structure, South","b":"Fire S","d":"5/7/21",
 "split":["A1:F1","G1:L1","A2:E16","A+F2:G16","A+I2:J16","K2:L20","A17:J20"],
@@ -49,7 +49,7 @@
 [["ADDITIONAL RESOURCES",10,10,1],null,null,null,null,null,null,null,null,null,["Communication Transfer to District 14",16,2,1],null],
 [["TANKERS",12,2,1],null,["Hopkinton, Northboro, Groton, Townsend, Hopedale, Fitchburg",17,8,1],null,null,null,null,null,null,null,["R = DEDICATED RIT TEAM",8,2,2],null],
 [["LADDERS",12,2,1],null,["Harvard, Lancaster, Westford, Weston, Devens, Lincoln",17,8,1],null,null,null,null,null,null,null,null,null],
-[["HOSE WAGGONS",12,2,1],null,["Boxboro, Pepperal",17,8,1],null,null,null,null,null,null,null,["UPDATED:",3],["5/7/21",0]]
+[["HOSE WAGONS",12,2,1],null,["Boxboro, Pepperell",17,8,1],null,null,null,null,null,null,null,["UPDATED:",3],["5/7/21",0]]
 ]},
 {"id":3,"t":"EMS, North","b":"EMS N","d":"7/1/21",
 "split":["A1:E1","F1:J1","A2:H15","I2:J19","A16:H18"],
@@ -113,7 +113,7 @@
 [["BOX",9],["Engine 19",6],["",1],["",1],["Stow Engine\n(Water Source)",6],["",3],["Stow",6],["",1],["Stow BLS",6],["TRANSMIT 453.4375",10],["107.2",10]],
 [["W/F",9],["Maynard",6],["",1],["Bolton",6],["Stow Engine\nStow Ambulance",6],["",3],["Stow",6],["",1],["Stow BLS",6,1,4],["RECEIVE 458.4375",10],["107.2",10]],
 [["2",9],["Acton",6],["Sudbury",6],["Boxboro",6],["DFS Rehab",6],["",3],["Harvard",6,1,3],["Hudson",6],null,["Utilities",11,2,1],null],
-[["3",9],["Hudson\n(From Cover)",6],["Bolton",6],["Harvard",6],["District Car 14",6],["",3],null,["Lancaster",6],null,["Building Inspector, Electrical Inspector, Plumbing Inespector",10,2,1],null],
+[["3",9],["Hudson\n(From Cover)",6],["Bolton",6],["Harvard",6],["District Car 14",6],["",3],null,["Lancaster",6],null,["Building Inspector, Electrical Inspector, Plumbing Inspector",10,2,1],null],
 [["4",9],["Lancaster\n(From Cover)",6],["Marlboro",6],["Berlin",6],["",1],["",3],null,["",1],null,["Hudson Light & Power\nEversource",10,2,1],null],
 [["5",9],["STRIKE TEAM ACTIVATION",12,4,1],null,null,null,["",3],["",13],["",13],["",13],["Comcast\nVerizon",10,2,1],null],
 [["6",9],["",1],["",1],["",1],["",1],["",3],["",1],["",1],["",1],["Special Call",11,2,1],null],
@@ -125,7 +125,7 @@
 [["ADDITIONAL RESOURCES",8,9,1],null,null,null,null,null,null,null,null,["Communication Transfer to\nDistrict 14",13,2,3],null],
 [["TANKERS",10,2,1],null,["Shirley Hopkinton, Northboro, Groton, Townsend, Hopedale, Fitchburg",15,7,1],null,null,null,null,null,null,null,null],
 [["BRUSH",10,2,1],null,["Boxboro, Harvard, Berlin",15,7,1],null,null,null,null,null,null,null,null],
-[["ENGINES",10,2,1],null,["Boxboro, Pepperal",15,7,1],null,null,null,null,null,null,["UPDATED:",16],["7/1/21",0]]
+[["ENGINES",10,2,1],null,["Boxboro, Pepperell",15,7,1],null,null,null,null,null,null,["UPDATED:",16],["7/1/21",0]]
 ]},
 {"id":6,"t":"Brush, South","b":"Brush S","d":"7/1/21",
 "split":["A1:E1","G1:K1","A2:E16","A+G2:I16","J2:K20","A17:I20"],
@@ -139,7 +139,7 @@
 [["BOX",9],["Engine 19",6],["",1],["",1],["Stow Engine\n(Water Source)",6],["",3],["Stow",6],["",1],["Stow BLS",6],["TRANSMIT 453.4375",10],["107.2",10]],
 [["W/F",9],["Maynard",6],["",1],["Bolton",6],["Stow Engine\nStow Ambulance",6],["",3],["Stow",6],["",1],["Stow BLS",6,1,4],["RECEIVE 458.4375",10],["107.2",10]],
 [["2",9],["Hudson",6],["Sudbury",6],["Boxboro",6],["DFS Rehab",6],["",3],["Harvard\n978-772-1900",6,1,3],["Acton",6],null,["Utilities",11,2,1],null],
-[["3",9],["Acton\n(From Cover)",6],["Bolton",6],["Harvard",6],["District Car 14",6],["",3],null,["Lancaster",6],null,["Building Inspector, Electrical Inspector, Plumbing Inespector",10,2,1],null],
+[["3",9],["Acton\n(From Cover)",6],["Bolton",6],["Harvard",6],["District Car 14",6],["",3],null,["Lancaster",6],null,["Building Inspector, Electrical Inspector, Plumbing Inspector",10,2,1],null],
 [["4",9],["Lancaster\n(From Cover)",6],["Marlboro",6],["Berlin",6],["",1],["",3],null,["",1],null,["Hudson Light & Power\nEversource",10,2,1],null],
 [["5",9],["STRIKE TEAM ACTIVATION",12,4,1],null,null,null,["",3],["",13],["",13],["",13],["Comcast\nVerizon",10,2,1],null],
 [["6",9],["",1],["",1],["",1],["",1],["",3],["",1],["",1],["",1],["Special Call",11,2,1],null],
@@ -151,6 +151,6 @@
 [["ADDITIONAL RESOURCES",8,9,1],null,null,null,null,null,null,null,null,["Communication Transfer to\nDistrict 14",13,2,3],null],
 [["TANKERS",10,2,1],null,["Shirley Hopkinton, Northboro, Groton, Townsend, Hopedale, Fitchburg",15,7,1],null,null,null,null,null,null,null,null],
 [["BRUSH",10,2,1],null,["Boxboro, Harvard, Berlin",15,7,1],null,null,null,null,null,null,null,null],
-[["ENGINES",10,2,1],null,["Boxboro, Pepperal",15,7,1],null,null,null,null,null,null,["UPDATED:",16],["7/1/21",0]]
+[["ENGINES",10,2,1],null,["Boxboro, Pepperell",15,7,1],null,null,null,null,null,null,["UPDATED:",16],["7/1/21",0]]
 ]}
 ]}

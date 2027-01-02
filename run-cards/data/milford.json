@@ -7,7 +7,7 @@
 "rows":[
 [["MILFORD - MASTER CARD",0,11,1],null,null,null,null,null,null,null,null,null,null],
 [["ALARM",1],["ENGINE",1],["ENGINE",1],["ENGINE",1],["RIT",1],["LADDER",1],["RESCUE",1],["SPECIAL CALLS",1],["CHIEF",1],["REHAB / EMS",1],["COVER ENGINE",1]],
-[["IST ALARM",2],["MILFORD",3],["MILFORD",3],["HOPEDALE",3],["HOPKINTON LADDER",3],["MILFORD",3],["MILFORD",3],["MFD AIR SUP MFD RECALL",3],["MILFORD",3],["COMM EMS",3],["MEDWAY",3]],
+[["1ST ALARM",2],["MILFORD",3],["MILFORD",3],["HOPEDALE",3],["HOPKINTON LADDER",3],["MILFORD",3],["MILFORD",3],["MFD AIR SUP MFD RECALL",3],["MILFORD",3],["COMM EMS",3],["MEDWAY",3]],
 [["NOTIFY DISTRICT 14 CONTROL 781-767-6820 THAT MILFORD HAS A WORKING FIRE",4,11,1],null,null,null,null,null,null,null,null,null,null],
 [["2ND ALARM",2],["MEDWAY",3],["BELLINGHAM",3],["FRANKLIN",3],["",2],["",2],["",2],["",2],["",2],["",2],["UPTON",3]],
 [["",5],["",5],["",5],["",5],["",5],["TRANSFER DISPATCH TO DISTRICT 14 CONTROL 781-767-6820",5,4,1],null,null,null,["",5],["",5]],
@@ -19,7 +19,7 @@
 [["8TH ALARM",2],["NORFOLK",3],["SHREWSBURY",3],["",2],["",2],["WRENTHAM",3],["",2],["",2],["",2],["",2],["PLAINVILLE",3]],
 [["9TH ALARM",2],["PLAINVILLE",3],["BLACKSTONE",3],["",2],["",2],["SUTTON",3],["",2],["",2],["",2],["",2],["SUDBURY",3]],
 [["10TH ALARM",2],["SUDBURY",3],["HUDSON",3],["",2],["",2],["FOXBORO",3],["",2],["",2],["",2],["",2],["MILLVILLE",3]],
-[["",6],["",6],["",6],["",6],["",6],["ACTIVE THE STATEWIDE FIRE MOBILIZATION PLAN FOR ADDITIONAL RESOURCES - 1-866-347-8714",6,6,1],null,null,null,null,null],
+[["",6],["",6],["",6],["",6],["",6],["ACTIVATE THE STATEWIDE FIRE MOBILIZATION PLAN FOR ADDITIONAL RESOURCES - 1-866-347-8714",6,6,1],null,null,null,null,null],
 [["",2],["",2],["",2],["",2],["",2],["",2],["",2],["",2],["",2],["",2],["",2]],
 [["",2],["DEPARTMENT",2],["PHONE",2],["",2],["",2],["",2],["",2],["",2],["",2],["",2],["",2]],
 [["",2],["",2],["",2],["",2],["",2],["Providence Canteen",7,2,1],null,["401-274-3348",3],["",2],["",2],["",2]],
