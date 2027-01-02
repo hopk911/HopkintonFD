@@ -209,3 +209,16 @@ document.querySelectorAll('#modal-phone-tree, #modal-checks-chores').forEach(dia
   const match = location.pathname.match(/-(hose|specifications)(\.html)?$/);
   if (match) document.body.classList.add('page-' + match[1]);
 })();
+
+/* ===== Printing: the Print button and the printed layout (js/print.js and print.css) ===== */
+(function () {
+  // These pages already have their own Print button, and the admin page is not for paper
+  if (document.body.classList.contains('admin') || document.querySelector('main.hs')) return;
+  const css = document.createElement('link');
+  css.rel = 'stylesheet';
+  css.href = 'print.css?v=1';
+  const js = document.createElement('script');
+  js.src = 'js/print.js?v=1';
+  css.onload = () => document.body.append(js);
+  document.head.append(css);
+})();

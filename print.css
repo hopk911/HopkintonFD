@@ -1,0 +1,156 @@
+/* Print button, the "what to print" box, and how pages look on paper. See js/print.js */
+.page-tools { display:flex; align-items:center; justify-content:space-between; gap:10px; padding-right:12px; }
+.print-btn { min-height:40px; margin:10px 0 0; padding:0 16px; background:#fff; border:1px solid var(--line); border-radius:6px; color:var(--ink); font:700 1rem system-ui,sans-serif; cursor:pointer; }
+.print-btn:hover { border-color:var(--red); }
+.print-pop { margin-left:auto; margin-right:8px; }
+.print-head { display:none; }
+#print-sheet { position:fixed; top:0; left:-9999px; width:720px; visibility:hidden; pointer-events:none; }
+#print-sheet.wide { width:960px; }
+
+.print-box { box-sizing:border-box; width:min(560px,94vw); max-height:90vh; max-height:90dvh; margin:auto; padding:0; border:0; border-top:6px solid var(--red); border-radius:10px; background:#fff; color:var(--ink); overflow:auto; }
+.print-box::backdrop { background:rgba(0,0,0,.6); }
+.print-box form { padding:16px 16px 0; }
+.print-box h2 { margin:0 0 12px; font-size:1.25rem; line-height:1.2; }
+.print-box h3 { margin:12px 0 6px; font-size:.9rem; color:#555b66; }
+.print-box button { min-height:44px; padding:0 16px; border:1px solid var(--line); border-radius:6px; background:#fff; color:var(--ink); font:700 1rem system-ui,sans-serif; cursor:pointer; }
+.print-quick { display:flex; gap:8px; }
+.print-ticks { display:grid; gap:6px; margin-top:8px; }
+.print-ticks.small { grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); margin-top:0; }
+.print-tick { display:flex; align-items:center; gap:10px; min-height:44px; padding:4px 10px; box-sizing:border-box; border:1px solid var(--line); border-radius:6px; font-weight:700; line-height:1.2; cursor:pointer; }
+.print-tick:has(input:checked) { border-color:var(--ink); background:var(--bg); }
+.print-tick:has(input:disabled) { color:#6b7078; cursor:default; }
+.print-tick input { flex:none; width:20px; height:20px; margin:0; accent-color:var(--red); }
+.print-tick small { display:block; margin-top:2px; font-size:.85rem; font-weight:500; color:#555b66; }
+.print-extra { margin-top:14px; padding-top:6px; border-top:1px solid var(--line); }
+.print-extra .print-tick:has(input) { border:0; background:none; padding:0; font-weight:600; }
+.print-bar { position:sticky; bottom:0; display:flex; justify-content:flex-end; gap:8px; margin:8px -16px 0; padding:12px 16px; background:#fff; border-top:1px solid var(--line); }
+.print-box .print-go { min-width:110px; background:var(--red); border-color:var(--red); color:#fff; }
+.print-box .print-go:disabled { opacity:.5; cursor:default; }
+@media (max-width:420px) { .print-ticks.small { grid-template-columns:1fr 1fr; } }
+
+@page { margin:.5in; }
+@media print {
+  /* Plain page, with the colors that mean something */
+  html, body { background:#fff !important; color:#000; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  html { font-size:12px; }
+  body { display:block !important; min-height:0; }
+  body > main, body > main .container, #print-sheet main { width:auto !important; max-width:none !important; margin:0 !important; padding:0 !important; }
+  a { color:inherit; }
+  img, svg, figure, tr, li, .foam-info, .foam-warn, .pc, .ip-warn, .ip-drug, .ip-cards > *, .sp-item, .hw-box tr, .day, .foam-tiles > div, .med-order, .med-caution, .med-note,
+  .ip-split, .ip-fig, .sa-flyer, .sp-hero, .mb-map, .cl-pics > *, .ev-light, .dg-sum { break-inside:avoid; }
+  h1, h2, h3, h4, caption { break-after:avoid; }
+
+  /* Things that only work on a screen */
+  #header-placeholder, .site-header, .page-tools, .back-btn, .to-top, .site-footer, .compartment-nav, .section-divider, #imgModal, .print-box, .rc-view,
+  .foam-jump, .sp-jump, .pc-jump, .rc-jump, .doc-jump, .erg-jump, .erg-back, .hose-link, #doc-search, .rc-search, .mb-search, .mb-tabs, .mb-zoom,
+  main iframe, main video, .sp-videos, .sp-video, .cl-video, .cl-pick, .cl-video + .sp-credit, #video, #videos, #videos + p, .sa-flyer .sa-btn, .map-toolbar, .hw-bar, .hw-table button, .leaflet-control-zoom, .leaflet-control-layers, .leaflet-control-fullscreen, .leaflet-bar, #mapToolbar, .sp-watch, .rc-open.plain, .rc-hint,
+  .modal__bar button, .med-bar button { display:none !important; }
+
+  /* Top of the first page */
+  .print-head { display:flex; justify-content:space-between; align-items:baseline; margin:0 0 10px; padding:0 0 5px; border-bottom:3px solid #b3141b; font-size:11px; }
+  .print-head b { font-size:13px; }
+  .section-title, .page-title { margin:0 0 10px; font-size:20px; }
+
+  /* Popups: js/print.js puts a copy on the sheet */
+  ::backdrop { display:none !important; }
+  dialog[open] { position:static !important; display:block !important; width:auto !important; max-width:none !important; max-height:none !important; margin:0 !important; overflow:visible !important; background:#fff !important; border-radius:0 !important; }
+  .modal__bar:not(#a#b), .med-bar:not(#a#b) { position:static !important; padding:0 0 6px !important; background:none !important; color:#000 !important; border:0 !important; }
+  .modal__title:not(#a#b) { color:#000 !important; padding:0; }
+  .modal__title, .med-bar h2 { font-size:18px !important; }
+  .chores-doc, .med-body { padding:0 !important; }
+  .day h3, .day.today h3 { padding:5px 8px; background:#e6e8ec !important; color:#000; }
+  .day h3::after { content:none !important; }
+  .day.today { border:1px solid #bbb; }
+  .day li { padding:3px 0; }
+
+  /* Chosen parts print instead of the page */
+  #print-sheet { display:none; }
+  body.print-sheet-on > :not(#print-sheet):not(.print-head), body.print-sheet-on > dialog[open]:not(#a#b) { display:none !important; }
+  body.print-sheet-on #print-sheet { display:block; position:static; width:auto; visibility:visible; }
+  #print-sheet > section + section { break-before:page; }
+
+  /* Equipment: three items across, and the cabinet name again on each page */
+  .pe { width:100%; table-layout:fixed; border-collapse:collapse; margin:0 0 18px; }
+  .pe thead { display:table-header-group; }
+  .pe th { padding:0 0 4px; border-bottom:2px solid #000; text-align:left; font-size:16px; }
+  .pe-truck { float:right; font-size:12px; font-weight:600; }
+  .pe td { padding:4px 6px 4px 0; border-bottom:1px solid #ccc; vertical-align:middle; font-size:11.5px; line-height:1.25; overflow-wrap:anywhere; }
+  .pe a { text-decoration:none; }
+  .pe-item { display:flex; align-items:center; gap:7px; }
+  .pe-item img { flex:none; width:62px; height:46px; object-fit:contain; }
+  .pe .pe-name { break-after:avoid; }
+  .pe .pe-name td { padding:8px 0 3px; border-bottom:2px solid #b3141b; font-size:13px; font-weight:800; }
+  .pe .pe-photo { break-after:avoid; }
+  .pe .pe-photo td { text-align:center; }
+  .pe-photos { display:flex; flex-wrap:wrap; justify-content:center; gap:4px 12px; margin:2px 0; }
+  .pe-photos img { width:auto; max-width:48%; height:auto; max-height:215px; object-fit:contain; }
+  .pe-photos figcaption { flex:1 1 100%; font-size:10.5px; color:#333; }
+  .no-photos .pe-photo { display:none; }
+  .no-photos .pe td { padding-top:6px; padding-bottom:6px; }
+  .apart .pe + .pe { break-before:page; }
+
+  /* The open cabinet, when the page is printed with Ctrl+P */
+  .comp-layout { display:block !important; }
+  .comp-section .info-table { width:100%; margin-bottom:10px; }
+  .comp-section .info-table td { padding:3px 6px; font-size:12px; }
+  .comp-section .img-cell img { width:70px; height:50px; margin-left:auto; }
+  .comp-photo img { width:auto !important; max-height:230px; margin:0 auto 6px !important; box-shadow:none; }
+
+  /* Specifications: a plain two-column table */
+  .page-specifications .info-table, .page-hose .info-table { display:table; width:100%; }
+  .page-specifications .info-table tbody, .page-hose .info-table tbody { display:table-row-group; }
+  .page-specifications .info-table tr, .page-hose .info-table tr { display:table-row; border:0; border-radius:0; }
+  .page-specifications .info-table td, .page-specifications .info-table td:first-child, .page-specifications .info-table td:first-child strong,
+  .page-hose .info-table td, .page-hose .info-table td:nth-child(n) { display:table-cell; width:auto; padding:7px 8px; border:0; border-bottom:1px solid #bbb; text-align:left; font-size:13px; font-weight:600; color:#000; }
+  .page-specifications .info-table td:first-child { width:38%; }
+  .page-specifications .info-table td:first-child strong { display:inline; padding:0; border:0; }
+  .page-specifications .info-table td:last-child { font-weight:800; }
+
+  /* Hose: one row for each line, with its color */
+  .page-hose .info-table thead { display:table-header-group; }
+  .page-hose .info-table th { padding:5px 8px; border-bottom:2px solid #000; text-align:left; font-size:12px; }
+  .page-hose .info-table td:nth-child(n)::before { content:none; }
+  .page-hose .info-table tr:not([data-hose]) td:first-child { background:none; color:#000; }
+  .page-hose .info-table td:first-child { font-weight:800; }
+
+  /* Foam, pump card and training pages */
+  .foam h2, .sp h2, .pump h2 { margin:14px 0 8px; font-size:15px; }
+  .foam-steps li { min-height:0; margin-bottom:4px; padding:5px 8px 5px 38px; font-size:12px; }
+  .foam-steps li::before { left:7px; top:4px; width:22px; height:22px; line-height:22px; }
+  .foam-tiles div { padding:6px 8px; }
+  .foam-info, .foam-warn { padding:7px 10px; }
+  .foam-pics { display:flex; flex-wrap:wrap; gap:10px; margin-top:6px; }
+  .foam-pics figure { max-width:170px; }
+  .foam-pics img { width:auto; max-width:100%; max-height:120px; }
+  .foam-head img { max-width:250px; }
+  .led { animation:none !important; }
+  details > summary { list-style:none; }
+  .mb-map svg { width:auto !important; max-width:100%; height:6.4in !important; margin:0 auto; }
+  .mb-map { width:auto; margin:0; }
+  .doc-section { border:0; }
+  .doc-section summary { padding:6px 8px; background:none !important; color:#000 !important; font-size:14px; }
+  .doc-section .doc-num { color:#b3141b !important; }
+  .doc-section li > a, .doc-section li > div { min-height:0; padding:3px 8px; }
+  .doc-section summary { break-after:avoid; }
+  .doc-section li:first-child { break-before:avoid; }
+  .doc-go, .doc-folder { display:none; }
+  .erg-title { background:none !important; color:#000 !important; border:2px solid #000; }
+
+  /* Maps: the view that was on the screen */
+  #map { width:var(--print-w,100%) !important; height:var(--print-h,600px) !important; zoom:var(--print-zoom,1); margin:0 auto; overflow:hidden !important; break-inside:avoid; }
+  .map-card { box-shadow:none !important; border:0 !important; padding:0 !important; overflow:visible; }
+
+  /* Run cards: the full card, one to a page */
+  .print-rc { zoom:var(--print-zoom,1); }
+  #print-sheet .rc-full { display:block !important; padding:6px 0; }
+  #print-sheet .rc-card { margin:0; border:0; border-radius:0; overflow:visible; }
+  #print-sheet .rc-card header { padding:4px 0; }
+  .print-town { margin:0; font-size:12px; font-weight:700; }
+
+  /* Contracts: one scanned page to a sheet */
+  .page:has(> img) { margin:0; break-inside:avoid; break-after:page; text-align:center; }
+  .page:has(> img):last-child { break-after:auto; }
+  .page > img { width:auto; max-width:100%; max-height:9.5in; margin:0 auto; }
+}
+/* The sheet is measured on the screen before a run card prints */
+#print-sheet .rc-full { display:block !important; }
