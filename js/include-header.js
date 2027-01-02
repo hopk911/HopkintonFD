@@ -216,9 +216,9 @@ document.querySelectorAll('#modal-phone-tree, #modal-checks-chores').forEach(dia
   if (document.body.classList.contains('admin') || document.querySelector('main.hs')) return;
   const css = document.createElement('link');
   css.rel = 'stylesheet';
-  css.href = 'print.css?v=1';
+  css.href = 'print.css?v=2';
   const js = document.createElement('script');
-  js.src = 'js/print.js?v=1';
+  js.src = 'js/print.js?v=2';
   css.onload = () => document.body.append(js);
   document.head.append(css);
 })();

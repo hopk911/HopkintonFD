@@ -47,8 +47,8 @@
   .modal__bar button, .med-bar button { display:none !important; }
 
   /* Top of the first page */
-  .print-head { display:flex; justify-content:space-between; align-items:baseline; margin:0 0 10px; padding:0 0 5px; border-bottom:3px solid #b3141b; font-size:11px; }
-  .print-head b { font-size:13px; }
+  .print-head { display:block; margin:0 0 6px; text-align:right; font-size:10px; color:#444; }
+  main [data-truck]::before { content:attr(data-truck) " "; }
   .section-title, .page-title { margin:0 0 10px; font-size:20px; }
 
   /* Popups: js/print.js puts a copy on the sheet */

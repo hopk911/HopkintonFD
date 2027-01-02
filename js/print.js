@@ -24,12 +24,16 @@
   const isEmpty = m => m.textContent.length < 400 && /(coming|added) soon/i.test(m.textContent);
   const iOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 
-  /* ===== Line at the top of the first printed page ===== */
+  /* ===== Small date at the top of the first printed page ===== */
   const head = el('div', 'print-head');
   const stamp = el('span');
-  const where = el('b');
-  head.append(where, stamp);
+  head.append(stamp);
   document.body.prepend(head);
+  // Headings such as "Hose" or "D1" do not say which truck, so the truck name is added on paper
+  const truckName = pageName(document).replace(/ (Hose|Equipment)$/, '');
+  if (truckName !== pageName(document)) {
+    main.querySelectorAll('.section-title').forEach(h => { if (!clean(h.textContent).startsWith(truckName)) h.dataset.truck = truckName; });
+  }
 
   /* ===== The sheet: pages put together for the printer, never seen on the screen ===== */
   const sheet = el('div');
@@ -58,8 +62,6 @@
   }
   function prepare() {
     popup();
-    const name = pageName(document);
-    where.textContent = 'Hopkinton Fire Department' + (/^(Hopkinton|HFD)\b/.test(name) ? '' : ': ' + name);
     stamp.textContent = 'Printed ' + new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
     // Folded sections print open, except on the ERG page, where they hold most of the book
     if (!document.body.classList.contains('page-erg')) {
